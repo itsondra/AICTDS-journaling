@@ -2883,6 +2883,661 @@ body[data-animations="off"] .tj-anim-radial {
     clip-path: none !important;
     opacity: 1 !important;
 }
+/* ===== STRUCTURED TAG CHIPS (SQUARES) & PRO JOURNALING PAGE ===== */
+.tag-picker-wrap {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+.tag-picker-box {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 6px;
+    padding: 7px 9px;
+    min-height: 44px;
+    border-radius: 11px;
+    background: var(--bg);
+    border: 1.5px solid var(--border-light);
+    box-shadow: 0 6px 18px rgba(16,24,40,0.03);
+    cursor: text;
+    transition: border-color 0.18s ease, box-shadow 0.18s ease;
+}
+.tag-picker-box:focus-within {
+    border-color: var(--accent);
+    box-shadow: 0 0 0 3px var(--accent-soft);
+}
+.tag-picker-box.correction:focus-within {
+    border-color: var(--positive);
+    box-shadow: 0 0 0 3px rgba(22, 163, 74, 0.14);
+}
+.tag-picker-box.mistakes:focus-within {
+    border-color: var(--negative);
+    box-shadow: 0 0 0 3px rgba(220, 38, 38, 0.14);
+}
+.tag-picker-input {
+    flex: 1 1 120px;
+    min-width: 110px;
+    border: none;
+    outline: none;
+    background: transparent;
+    color: var(--text);
+    font-family: inherit;
+    font-size: 13px;
+    font-weight: 600;
+    padding: 3px 4px;
+}
+.tag-picker-input::placeholder {
+    color: var(--muted);
+    font-weight: 500;
+}
+.tag-picker-add-btn {
+    border: 1px solid var(--border-light);
+    background: var(--panel);
+    color: var(--muted);
+    border-radius: 7px;
+    width: 26px;
+    height: 26px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    font-size: 11px;
+    transition: all 0.15s ease;
+    flex-shrink: 0;
+}
+.tag-picker-add-btn:hover {
+    color: var(--accent);
+    border-color: var(--accent);
+    background: var(--accent-soft);
+}
+
+/* Rounded square tag chips */
+.tag-chip {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    padding: 4px 9px;
+    border-radius: 8px;
+    font-size: 12px;
+    font-weight: 700;
+    line-height: 1.2;
+    letter-spacing: -0.01em;
+    background: var(--tag-bg);
+    color: var(--tag-color);
+    border: 1px solid rgba(106, 87, 255, 0.22);
+    user-select: none;
+    transition: transform 0.14s ease, filter 0.14s ease, background 0.15s ease;
+}
+.tag-chip.correction {
+    background: rgba(22, 163, 74, 0.13);
+    color: var(--positive);
+    border-color: rgba(22, 163, 74, 0.30);
+}
+.tag-chip.mistakes {
+    background: rgba(220, 38, 38, 0.13);
+    color: var(--negative);
+    border-color: rgba(220, 38, 38, 0.30);
+}
+.tag-chip.filter-active {
+    background: linear-gradient(135deg, var(--accent) 0%, #8b5cf6 100%);
+    color: #ffffff;
+    border-color: transparent;
+    box-shadow: 0 4px 12px rgba(106, 87, 255, 0.28);
+}
+.tag-chip.clickable {
+    cursor: pointer;
+}
+.tag-chip.clickable:hover {
+    transform: translateY(-1px);
+    filter: brightness(1.06);
+}
+.tag-chip-rm {
+    border: none;
+    background: transparent;
+    color: inherit;
+    opacity: 0.72;
+    cursor: pointer;
+    padding: 0 1px;
+    font-size: 13px;
+    line-height: 1;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    transition: opacity 0.14s ease, transform 0.14s ease;
+}
+.tag-chip-rm:hover {
+    opacity: 1;
+    transform: scale(1.18);
+}
+
+/* Quick-pick square buttons under Tag Chip Picker */
+.tag-quick-picks {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+}
+.tag-pick-btn {
+    padding: 4px 9px;
+    border-radius: 7px;
+    border: 1px solid var(--border-light);
+    background: var(--bg-subtle-light);
+    color: var(--muted);
+    font-family: inherit;
+    font-size: 11.5px;
+    font-weight: 700;
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    transition: all 0.16s ease;
+}
+.tag-pick-btn:hover {
+    color: var(--text);
+    border-color: var(--accent);
+    background: var(--accent-soft);
+    transform: translateY(-1px);
+}
+.tag-pick-btn.selected.correction {
+    background: rgba(22, 163, 74, 0.16);
+    color: var(--positive);
+    border-color: rgba(22, 163, 74, 0.42);
+}
+.tag-pick-btn.selected.mistakes {
+    background: rgba(220, 38, 38, 0.16);
+    color: var(--negative);
+    border-color: rgba(220, 38, 38, 0.42);
+}
+.tag-note-input {
+    font-size: 12.5px !important;
+    padding: 8px 10px !important;
+    min-height: 0 !important;
+}
+.card-tags-row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 5px;
+    align-items: center;
+}
+
+/* ===== PRO JOURNALING PAGE LAYOUT ===== */
+#viewJournaling {
+    padding-bottom: 56px;
+}
+.jn-filter-card {
+    background: var(--sp-surface);
+    border: 1px solid var(--sp-border);
+    box-shadow: var(--sp-glow);
+    border-radius: 20px;
+    padding: 20px 22px;
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+    margin-bottom: 18px;
+}
+.jn-controls-row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    align-items: center;
+}
+.jn-seg {
+    display: inline-flex;
+    gap: 4px;
+    padding: 4px;
+    border-radius: 11px;
+    background: var(--sp-surface-solid);
+    border: 1px solid var(--sp-border);
+}
+.jn-seg-btn {
+    border: none;
+    background: transparent;
+    color: var(--muted);
+    font-family: inherit;
+    font-size: 12.5px;
+    font-weight: 700;
+    padding: 6px 11px;
+    border-radius: 8px;
+    cursor: pointer;
+    transition: all 0.18s ease;
+    white-space: nowrap;
+}
+.jn-seg-btn:hover {
+    color: var(--accent);
+    background: var(--sp-tint);
+}
+.jn-seg-btn.active {
+    background: linear-gradient(135deg, var(--accent) 0%, #8b5cf6 100%);
+    color: #ffffff;
+    box-shadow: 0 4px 12px rgba(106, 87, 255, 0.28);
+}
+.jn-seg-btn.active.win {
+    background: linear-gradient(135deg, #16A34A 0%, #22c55e 100%);
+    box-shadow: 0 4px 12px rgba(22, 163, 74, 0.28);
+}
+.jn-seg-btn.active.loss {
+    background: linear-gradient(135deg, #DC2626 0%, #ef4444 100%);
+    box-shadow: 0 4px 12px rgba(220, 38, 38, 0.28);
+}
+.jn-seg-btn.active.be {
+    background: linear-gradient(135deg, #9333ea 0%, #a855f7 100%);
+    box-shadow: 0 4px 12px rgba(147, 51, 234, 0.28);
+}
+.jn-toggle-chip {
+    border: 1px solid var(--sp-border);
+    background: var(--sp-surface-solid);
+    color: var(--muted);
+    font-family: inherit;
+    font-size: 12.5px;
+    font-weight: 700;
+    padding: 8px 12px;
+    border-radius: 10px;
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    transition: all 0.18s ease;
+}
+.jn-toggle-chip:hover {
+    color: var(--accent);
+    border-color: var(--sp-border-hover);
+}
+.jn-toggle-chip.active {
+    background: linear-gradient(135deg, var(--accent) 0%, #8b5cf6 100%);
+    border-color: transparent;
+    color: #ffffff;
+    box-shadow: 0 4px 12px rgba(106, 87, 255, 0.28);
+}
+.jn-search-wrap {
+    position: relative;
+    flex: 1 1 200px;
+    min-width: 180px;
+}
+.jn-search-wrap i {
+    position: absolute;
+    left: 12px;
+    top: 50%;
+    transform: translateY(-50%);
+    color: var(--muted);
+    font-size: 12.5px;
+    pointer-events: none;
+}
+.jn-search-input {
+    width: 100%;
+    padding: 8px 12px 8px 34px;
+    border-radius: 10px;
+    border: 1px solid var(--sp-border);
+    background: var(--sp-surface-solid);
+    color: var(--text);
+    font-family: inherit;
+    font-size: 13px;
+    font-weight: 600;
+    outline: none;
+    transition: border-color 0.18s ease, box-shadow 0.18s ease;
+}
+.jn-search-input:focus {
+    border-color: var(--accent);
+    box-shadow: 0 0 0 3px var(--sp-tint-strong);
+}
+
+/* Multi-tag Filter Section */
+.jn-tags-section {
+    display: flex;
+    flex-direction: column;
+    gap: 11px;
+    padding-top: 14px;
+    border-top: 1px solid var(--sp-border);
+}
+.jn-tags-head {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 10px;
+}
+.jn-tags-label {
+    font-size: 11.5px;
+    font-weight: 800;
+    text-transform: uppercase;
+    letter-spacing: 0.7px;
+    color: var(--muted);
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+}
+.jn-tags-options {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    align-items: center;
+}
+.jn-active-tags-box {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 7px;
+    padding: 8px 11px;
+    min-height: 44px;
+    border-radius: 12px;
+    background: var(--sp-surface-solid);
+    border: 1.5px solid var(--sp-border);
+    cursor: text;
+    transition: border-color 0.18s ease, box-shadow 0.18s ease;
+}
+.jn-active-tags-box:focus-within {
+    border-color: var(--accent);
+    box-shadow: 0 0 0 3px var(--sp-tint-strong);
+}
+.jn-tag-bank {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 7px;
+}
+.jn-tag-btn {
+    padding: 6px 11px;
+    border-radius: 9px;
+    border: 1px solid var(--sp-border);
+    background: var(--sp-surface-solid);
+    color: var(--text);
+    font-family: inherit;
+    font-size: 12px;
+    font-weight: 700;
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    transition: all 0.16s ease;
+}
+.jn-tag-btn:hover {
+    border-color: var(--sp-border-hover);
+    background: var(--sp-tint);
+    transform: translateY(-1px);
+}
+.jn-tag-btn.active {
+    background: linear-gradient(135deg, var(--accent) 0%, #8b5cf6 100%);
+    color: #ffffff;
+    border-color: transparent;
+    box-shadow: 0 6px 16px rgba(106, 87, 255, 0.30);
+}
+.jn-tag-cnt {
+    font-size: 10.5px;
+    font-weight: 800;
+    padding: 1px 6px;
+    border-radius: 6px;
+    background: var(--bg-subtle-light);
+    color: var(--muted);
+    font-variant-numeric: tabular-nums;
+}
+.jn-tag-btn.active .jn-tag-cnt {
+    background: rgba(255, 255, 255, 0.22);
+    color: #ffffff;
+}
+@keyframes tagTapLowkey {
+    0% { transform: scale(1); }
+    38% { transform: scale(0.94); }
+    76% { transform: scale(1.025); }
+    100% { transform: scale(1); }
+}
+@keyframes chipPopLowkey {
+    0% { opacity: 0; transform: scale(0.92); }
+    100% { opacity: 1; transform: scale(1); }
+}
+.jn-tag-btn.tag-tapped,
+.tag-pick-btn.tag-tapped {
+    animation: tagTapLowkey 210ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+.tag-chip.chip-fresh {
+    animation: chipPopLowkey 170ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+body[data-animations="off"] .jn-tag-btn.tag-tapped,
+body[data-animations="off"] .tag-pick-btn.tag-tapped,
+body[data-animations="off"] .tag-chip.chip-fresh {
+    animation: none !important;
+}
+
+/* Filtered Summary Strip */
+.jn-summary-strip {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 14px;
+    margin-bottom: 20px;
+}
+.jn-sum-item {
+    background: var(--sp-surface);
+    border: 1px solid var(--sp-border);
+    box-shadow: var(--sp-glow);
+    border-radius: 15px;
+    padding: 12px 16px;
+    display: flex;
+    flex-direction: column;
+    gap: 3px;
+}
+.jn-sum-label {
+    font-size: 10.5px;
+    font-weight: 800;
+    text-transform: uppercase;
+    letter-spacing: 0.6px;
+    color: var(--muted);
+}
+.jn-sum-val {
+    font-size: 17px;
+    font-weight: 800;
+    color: var(--text);
+    font-variant-numeric: tabular-nums;
+}
+
+/* Upgraded Journal Cards + 3 Density Sizes (Large / Medium / Compact) */
+.journal-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 18px;
+}
+.journal-grid.size-large {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 18px;
+}
+.journal-grid.size-medium {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 14px;
+}
+.journal-grid.size-compact {
+    grid-template-columns: repeat(6, minmax(0, 1fr));
+    gap: 10px;
+}
+
+#viewJournaling .journal-card {
+    padding: 18px 20px;
+    gap: 12px;
+    min-width: 0;
+}
+
+/* Medium density (~16 trades on screen) */
+#viewJournaling .journal-grid.size-medium .journal-card {
+    padding: 13px 14px;
+    gap: 8px;
+    border-radius: 15px;
+    border-left-width: 4px;
+}
+#viewJournaling .journal-grid.size-medium .journal-symbol {
+    font-size: 14px !important;
+}
+#viewJournaling .journal-grid.size-medium .jn-dir-pill {
+    font-size: 9.5px;
+    padding: 2px 6px;
+}
+#viewJournaling .journal-grid.size-medium .sp-pnl-pill {
+    font-size: 11.5px;
+    padding: 3px 8px;
+}
+#viewJournaling .journal-grid.size-medium .jn-card-meta {
+    font-size: 11px;
+}
+#viewJournaling .journal-grid.size-medium .jn-card-image {
+    height: 110px;
+    border-radius: 9px;
+}
+#viewJournaling .journal-grid.size-medium .tag-chip {
+    font-size: 11px;
+    padding: 3px 7px;
+    border-radius: 6px;
+}
+#viewJournaling .journal-grid.size-medium .jn-card-notes {
+    font-size: 12.2px;
+    -webkit-line-clamp: 2;
+}
+
+/* Compact density (~24 trades on screen) */
+#viewJournaling .journal-grid.size-compact .journal-card {
+    padding: 9px 10px;
+    gap: 6px;
+    border-radius: 12px;
+    border-left-width: 3.5px;
+}
+#viewJournaling .journal-grid.size-compact .jn-card-top {
+    gap: 4px;
+    align-items: flex-start;
+    flex-wrap: wrap;
+}
+#viewJournaling .journal-grid.size-compact .jn-card-id {
+    gap: 5px;
+}
+#viewJournaling .journal-grid.size-compact .journal-symbol {
+    font-size: 12.5px !important;
+}
+#viewJournaling .journal-grid.size-compact .jn-dir-pill {
+    font-size: 8.5px;
+    padding: 2px 5px;
+    border-radius: 5px;
+}
+#viewJournaling .journal-grid.size-compact .sp-pnl-pill {
+    font-size: 11px;
+    padding: 2px 6px;
+    border-radius: 6px;
+}
+#viewJournaling .journal-grid.size-compact .jn-card-meta {
+    font-size: 10px;
+    flex-wrap: wrap;
+    gap: 4px;
+}
+#viewJournaling .journal-grid.size-compact .jn-card-image {
+    height: 66px;
+    border-radius: 7px;
+}
+#viewJournaling .journal-grid.size-compact .jn-card-tags {
+    gap: 4px;
+}
+#viewJournaling .journal-grid.size-compact .tag-chip {
+    font-size: 10px;
+    padding: 2px 6px;
+    border-radius: 5px;
+}
+#viewJournaling .journal-grid.size-compact .jn-card-notes {
+    font-size: 11px;
+    line-height: 1.35;
+    -webkit-line-clamp: 1;
+}
+#viewJournaling .journal-card.neutral {
+    border-left-color: var(--purple-be);
+}
+.jn-card-top {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 10px;
+}
+.jn-card-id {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    flex-wrap: wrap;
+}
+.jn-dir-pill {
+    font-size: 10.5px;
+    font-weight: 800;
+    padding: 3px 8px;
+    border-radius: 6px;
+    letter-spacing: 0.4px;
+}
+.jn-dir-pill.long {
+    background: rgba(22, 163, 74, 0.14);
+    color: var(--positive);
+}
+.jn-dir-pill.short {
+    background: rgba(220, 38, 38, 0.14);
+    color: var(--negative);
+}
+.jn-card-meta {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    font-size: 12px;
+    font-weight: 600;
+    color: var(--muted);
+}
+.jn-card-tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+}
+.jn-card-notes {
+    font-size: 13.5px;
+    line-height: 1.5;
+    color: var(--text);
+    opacity: 0.88;
+    font-weight: 500;
+    display: -webkit-box;
+    -webkit-line-clamp: 3;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+}
+.jn-card-image {
+    width: 100%;
+    height: 170px;
+    object-fit: cover;
+    border-radius: 11px;
+    border: 1px solid var(--sp-border);
+    transition: transform 0.25s ease;
+}
+#viewJournaling .journal-card:hover .jn-card-image {
+    transform: scale(1.015);
+}
+.jn-empty {
+    grid-column: 1 / -1;
+    background: var(--sp-surface);
+    border: 1px dashed var(--sp-border-hover);
+    border-radius: 20px;
+    padding: 52px 24px;
+    text-align: center;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 10px;
+    color: var(--muted);
+    font-weight: 600;
+}
+.jn-empty i {
+    font-size: 28px;
+    color: var(--accent);
+    opacity: 0.7;
+}
+@media(max-width: 1180px) {
+    .journal-grid.size-large { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .journal-grid.size-medium { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+    .journal-grid.size-compact { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+}
+@media(max-width: 900px) {
+    .jn-summary-strip { grid-template-columns: repeat(2, 1fr); }
+    .journal-grid.size-medium { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .journal-grid.size-compact { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+}
+@media(max-width: 600px) {
+    .jn-summary-strip { grid-template-columns: 1fr; }
+    .journal-grid,
+    .journal-grid.size-large,
+    .journal-grid.size-medium { grid-template-columns: 1fr; }
+    .journal-grid.size-compact { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
 </style>
 </head>
 <body data-theme="light">
@@ -3241,31 +3896,86 @@ body[data-animations="off"] .tj-anim-radial {
     </div>
 
     <div id="viewJournaling" class="view-section">
-        <div class="journal-header-row">
-            <h2 class="journal-title">Journaling Database</h2>
-            
-            <div class="filter-bar">
-                <select id="filterType" class="filter-select">
-                    <option value="all">Všechny trady</option>
-                    <option value="win">Pouze Win</option>
-                    <option value="loss">Pouze Loss</option>
+        <div class="sp-header-row" style="margin-bottom:18px;">
+            <div class="sp-title-group">
+                <h2 class="journal-title" data-i18n="jn_title">Journaling Database</h2>
+                <div class="sp-page-subtitle">
+                    <span data-i18n="jn_subtitle">Filtruj své obchody podle libovolné kombinace #štítků, směru, symbolu nebo výsledku</span>
+                    <span class="sp-hint-pill" id="jnCountPill">0 / 0</span>
+                </div>
+            </div>
+            <div class="st-action-grid" style="align-items:center;">
+                <div class="jn-seg" id="jnSizeQuickSeg" title="Velikost karet">
+                    <button type="button" class="jn-seg-btn" data-jn-size="large" title="Velké (~9)"><i class="fa-solid fa-th-large"></i></button>
+                    <button type="button" class="jn-seg-btn" data-jn-size="medium" title="Střední (~16)"><i class="fa-solid fa-table-cells"></i></button>
+                    <button type="button" class="jn-seg-btn" data-jn-size="compact" title="Kompaktní (~24)"><i class="fa-solid fa-grip"></i></button>
+                </div>
+                <button type="button" class="st-btn sm danger" id="jnClearFiltersBtn" style="display:none;">
+                    <i class="fa-solid fa-filter-circle-xmark"></i> <span data-i18n="jn_clear_filters">Reset filtrů</span>
+                </button>
+            </div>
+        </div>
+
+        <div class="jn-filter-card">
+            <div class="jn-controls-row">
+                <div class="jn-seg" id="jnResultSeg">
+                    <button type="button" class="jn-seg-btn active" data-val="all" data-i18n="jn_res_all">Vše</button>
+                    <button type="button" class="jn-seg-btn win" data-val="win">Win</button>
+                    <button type="button" class="jn-seg-btn be" data-val="neutral">B/E</button>
+                    <button type="button" class="jn-seg-btn loss" data-val="loss">Loss</button>
+                </div>
+
+                <div class="jn-seg" id="jnDirSeg">
+                    <button type="button" class="jn-seg-btn active" data-val="all" data-i18n="jn_dir_all">Vše</button>
+                    <button type="button" class="jn-seg-btn win" data-val="long">LONG</button>
+                    <button type="button" class="jn-seg-btn loss" data-val="short">SHORT</button>
+                </div>
+
+                <select id="jnSymbolFilter" class="filter-select" aria-label="Symbol filter">
+                    <option value="all">Všechny symboly</option>
                 </select>
-                <select id="filterSort" class="filter-select">
+
+                <select id="filterSort" class="filter-select" aria-label="Sort">
                     <option value="date-desc">Datum (Nejnovější)</option>
                     <option value="date-asc">Datum (Nejstarší)</option>
                     <option value="pnl-desc">PnL (Největší zisk)</option>
                     <option value="pnl-asc">PnL (Největší ztráta)</option>
+                    <option value="rr-desc">R:R (Nejvyšší)</option>
                 </select>
-                <div class="filter-input-wrapper">
-                    <input type="text" id="filterTag" class="filter-input" placeholder="Hledat hashtag...">
-                    <button class="hashtag-btn" onclick="toggleHashtagMenu('filterTag')">#</button>
-                    <div class="hashtag-popover" id="popover-filterTag"></div>
+
+                <button type="button" class="jn-toggle-chip" id="jnScreenshotBtn">
+                    <i class="fa-solid fa-camera"></i> <span data-i18n="jn_only_img">Screenshot</span>
+                </button>
+
+                <div class="jn-search-wrap">
+                    <i class="fa-solid fa-magnifying-glass"></i>
+                    <input type="text" id="jnSearchInput" class="jn-search-input" placeholder="Hledat v poznámkách, symbolu...">
                 </div>
+            </div>
+
+            <div class="jn-tags-section">
+                <div class="jn-tags-head">
+                    <span class="jn-tags-label"><i class="fa-solid fa-tags" style="color:var(--accent)"></i> <span data-i18n="jn_tag_filter_lbl">Filtr podle štítků (#)</span></span>
+                    <div class="jn-tags-options">
+                        <div class="jn-seg" id="jnTagScopeSeg" title="Kde hledat štítky">
+                            <button type="button" class="jn-seg-btn active" data-scope="all" data-i18n="jn_scope_all">Vše</button>
+                            <button type="button" class="jn-seg-btn loss" data-scope="mistakes">Mistakes</button>
+                            <button type="button" class="jn-seg-btn win" data-scope="right">Correction</button>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="jn-active-tags-box" id="jnActiveTagsBox">
+                    <input type="text" id="jnTagSearchInput" class="tag-picker-input" placeholder="Vyber štítek kliknutím níže nebo napiš a dej Enter...">
+                </div>
+
+                <div class="jn-tag-bank" id="jnTagBank"></div>
             </div>
         </div>
 
-        <div id="journalGrid" class="journal-grid">
-            </div>
+        <div class="jn-summary-strip" id="jnSummaryStrip"></div>
+
+        <div id="journalGrid" class="journal-grid"></div>
     </div>
 
     <div id="viewStatistics" class="view-section">
@@ -3718,7 +4428,7 @@ body[data-animations="off"] .tj-anim-radial {
             <span class="sp-section-divider-line"></span>
         </div>
 
-        <div class="st-grid-3">
+        <div class="st-grid-2">
             <div class="st-card" style="animation-delay:0.04s">
                 <div class="sp-card-header">
                     <div>
@@ -3812,6 +4522,29 @@ body[data-animations="off"] .tj-anim-radial {
                         <input type="checkbox" id="stExcludeGamble">
                         <span class="st-slider"></span>
                     </label>
+                </div>
+            </div>
+
+            <div class="st-card" style="animation-delay:0.14s">
+                <div class="sp-card-header">
+                    <div>
+                        <div class="sp-card-title">
+                            <span class="sp-title-icon"><i class="fa-solid fa-table-cells"></i></span>
+                            <span data-i18n="st_jn_size_title">Velikost karet v Journalingu</span>
+                        </div>
+                        <div class="sp-card-subtitle" data-i18n="st_jn_size_sub">Vyber hustotu zobrazení obchodů na stránce Journaling</div>
+                    </div>
+                </div>
+                <div class="st-segment" id="stJnSizeSegment">
+                    <button type="button" class="st-seg-btn" data-jn-size="large"><i class="fa-solid fa-th-large"></i> <span data-i18n="st_jn_size_l">Large (~9)</span></button>
+                    <button type="button" class="st-seg-btn" data-jn-size="medium"><i class="fa-solid fa-table-cells"></i> <span data-i18n="st_jn_size_m">Medium (~16)</span></button>
+                    <button type="button" class="st-seg-btn" data-jn-size="compact"><i class="fa-solid fa-grip"></i> <span data-i18n="st_jn_size_s">Compact (~24)</span></button>
+                </div>
+                <div class="st-row">
+                    <div class="st-row-text">
+                        <div class="st-row-title" data-i18n="st_jn_size_desc_title">Aktuální rozložení</div>
+                        <div class="st-row-desc" id="stJnSizeDesc">3 sloupce — velké detailní karty (~9 obchodů na obrazovku)</div>
+                    </div>
                 </div>
             </div>
         </div>
@@ -4160,18 +4893,28 @@ body[data-animations="off"] .tj-anim-radial {
           <div class="risk-presets" id="riskPresetsContainer"></div>
         </div>
 
-        <div class="section input-wrapper">
-          <div class="small-muted">Correction</div>
-          <button class="hashtag-btn" onclick="toggleHashtagMenu('formRight')">#</button>
-          <div class="hashtag-popover" id="popover-formRight"></div>
-          <textarea id="formRight" class="input" placeholder="Co jsem opravil / udělal dobře..."></textarea>
+        <div class="section">
+          <div class="small-muted">Correction (Štítky)</div>
+          <div class="tag-picker-wrap">
+            <div class="tag-picker-box correction" id="formRightTagsBox">
+              <input type="text" id="formRightTagInput" class="tag-picker-input" placeholder="Přidat štítek + Enter...">
+              <button type="button" class="tag-picker-add-btn" id="formRightTagAddBtn" title="Přidat štítek"><i class="fa-solid fa-plus"></i></button>
+            </div>
+            <div class="tag-quick-picks" id="formRightQuickPicks"></div>
+            <input type="text" id="formRight" class="input tag-note-input" placeholder="Volitelná poznámka ke korekci..." />
+          </div>
         </div>
 
-        <div class="section input-wrapper">
-          <div class="small-muted">Mistakes</div>
-          <button class="hashtag-btn" onclick="toggleHashtagMenu('formMistakes')">#</button>
-          <div class="hashtag-popover" id="popover-formMistakes"></div>
-          <textarea id="formMistakes" class="input" placeholder="Jaké chyby jsem udělal..."></textarea>
+        <div class="section">
+          <div class="small-muted">Mistakes (Štítky)</div>
+          <div class="tag-picker-wrap">
+            <div class="tag-picker-box mistakes" id="formMistakesTagsBox">
+              <input type="text" id="formMistakesTagInput" class="tag-picker-input" placeholder="Přidat štítek + Enter...">
+              <button type="button" class="tag-picker-add-btn" id="formMistakesTagAddBtn" title="Přidat štítek"><i class="fa-solid fa-plus"></i></button>
+            </div>
+            <div class="tag-quick-picks" id="formMistakesQuickPicks"></div>
+            <input type="text" id="formMistakes" class="input tag-note-input" placeholder="Volitelná poznámka k chybě..." />
+          </div>
         </div>
 
         <div class="section">
@@ -4256,6 +4999,7 @@ function getDefaultSettings() {
         beLimit: 50,
         language: 'cs',
         animations: 'on',
+        journalCardSize: 'large',
         imageQuality: 1,
         pageThemes: {},
         radarColor: null,
@@ -4292,6 +5036,7 @@ function loadAppSettings() {
             if (!Array.isArray(appSettings.profileSyncs)) appSettings.profileSyncs = [];
             if (typeof appSettings.syncEdits !== 'boolean') appSettings.syncEdits = true;
             if (typeof appSettings.syncDeletes !== 'boolean') appSettings.syncDeletes = true;
+            if (!['large', 'medium', 'compact'].includes(appSettings.journalCardSize)) appSettings.journalCardSize = 'large';
         }
     } catch (e) {
         appSettings = def;
@@ -4481,6 +5226,10 @@ function propagateTradeUpdate(originProfileId, updatedTrade) {
                 x.risk = updatedTrade.risk;
                 x.right = updatedTrade.right;
                 x.mistakes = updatedTrade.mistakes;
+                x.rightTags = Array.isArray(updatedTrade.rightTags) ? [...updatedTrade.rightTags] : [];
+                x.mistakeTags = Array.isArray(updatedTrade.mistakeTags) ? [...updatedTrade.mistakeTags] : [];
+                x.rightNote = updatedTrade.rightNote || '';
+                x.mistakeNote = updatedTrade.mistakeNote || '';
                 x.notes = updatedTrade.notes;
                 x.image = updatedTrade.image;
                 changed = true;
@@ -4768,9 +5517,30 @@ const slideCloseBtn = document.getElementById('slideCloseBtn');
 const slideBody = document.getElementById('slideBody');
 const slideEditBtn = document.getElementById('slideEditBtn');
 
-const filterType = document.getElementById('filterType');
 const filterSort = document.getElementById('filterSort');
-const filterTag = document.getElementById('filterTag');
+const jnSymbolFilter = document.getElementById('jnSymbolFilter');
+const jnSearchInput = document.getElementById('jnSearchInput');
+const jnTagSearchInput = document.getElementById('jnTagSearchInput');
+const jnActiveTagsBox = document.getElementById('jnActiveTagsBox');
+const jnTagBank = document.getElementById('jnTagBank');
+const jnScreenshotBtn = document.getElementById('jnScreenshotBtn');
+const jnClearFiltersBtn = document.getElementById('jnClearFiltersBtn');
+
+// Structured Tag State (Add New Trade Modal)
+let formRightTags = [];
+let formMistakeTags = [];
+
+// Journaling Filter State (Multi-Tag Chips + Pro Filters)
+const jnFilterState = {
+    result: 'all',      // 'all' | 'win' | 'neutral' | 'loss'
+    dir: 'all',         // 'all' | 'long' | 'short'
+    symbol: 'all',
+    onlyImage: false,
+    search: '',
+    tags: [],           // array of normalized '#tag'
+    tagScope: 'all',    // 'all' | 'mistakes' | 'right'
+    tagQuery: ''        // quick filter inside tag bank
+};
 
 const tradeImgInput = document.getElementById('tradeImgInput');
 const pasteImgBtn = document.getElementById('pasteImgBtn');
@@ -5506,49 +6276,214 @@ document.addEventListener('click', (e) => {
 });
 
 /* =====================================
-    HASHTAG LOGIC (SHARED)
+    STRUCTURED TAG CHIPS (SQUARES) ENGINE
     =====================================
 */
-function toggleHashtagMenu(targetId) {
-    const popover = document.getElementById('popover-' + targetId);
-    if (!popover) {
-        // Fallback for dynamic edit fields which dont have pre-rendered popovers
-        // Create dynamic popover if needed, but for now we stick to standard logic
-        // We will create popover on fly if it doesn't exist
-        return; 
-    }
-    const isOpen = popover.classList.contains('open');
-    document.querySelectorAll('.hashtag-popover').forEach(p => p.classList.remove('open'));
-    
-    if(!isOpen) {
-        popover.innerHTML = '';
-        (appSettings.tags || DEFAULT_TAGS).forEach(tag => {
-            const el = document.createElement('div');
-            el.className = 'popover-tag';
-            el.textContent = tag;
-            el.addEventListener('click', () => {
-                const inputEl = document.getElementById(targetId);
-                if(inputEl) {
-                    if(inputEl.tagName === 'INPUT') {
-                        inputEl.value = tag;
-                        const event = new Event('input', { bubbles: true });
-                        inputEl.dispatchEvent(event);
-                    } else {
-                        inputEl.value = inputEl.value + (inputEl.value.length > 0 ? ' ' : '') + tag + ' ';
-                    }
-                    popover.classList.remove('open');
-                    inputEl.focus();
-                }
-            });
-            popover.appendChild(el);
-        });
-        popover.classList.add('open');
-    }
+function escapeHtml(str) {
+    return String(str ?? '')
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;')
+        .replace(/'/g, '&#39;');
 }
-document.addEventListener('click', (e) => {
-    if(!e.target.closest('.input-wrapper') && !e.target.closest('.filter-input-wrapper')) {
-        document.querySelectorAll('.hashtag-popover').forEach(p => p.classList.remove('open'));
+
+function normalizeTag(raw) {
+    const cleaned = String(raw || '').trim().replace(/^#+/, '').replace(/[,;\s]+/g, '').toLowerCase();
+    return cleaned ? '#' + cleaned : '';
+}
+
+function getTradeTags(t, field) {
+    if (!t) return [];
+    const arrKey = field === 'right' ? 'rightTags' : 'mistakeTags';
+    const set = new Set();
+    if (Array.isArray(t[arrKey])) {
+        t[arrKey].forEach(x => {
+            const nt = normalizeTag(x);
+            if (nt) set.add(nt);
+        });
     }
+    const rawStr = String(t[field] || '');
+    if (rawStr) {
+        const matches = rawStr.match(/#[\wÀ-ɏ+-]+/gi);
+        if (matches) matches.forEach(m => {
+            const nt = normalizeTag(m);
+            if (nt) set.add(nt);
+        });
+    }
+    return [...set];
+}
+
+function getTradeCleanNote(t, field) {
+    if (!t) return '';
+    const noteKey = field === 'right' ? 'rightNote' : 'mistakeNote';
+    if (typeof t[noteKey] === 'string' && t[noteKey].trim().length > 0) {
+        return t[noteKey].trim();
+    }
+    const rawStr = String(t[field] || '');
+    if (!rawStr) return '';
+    return rawStr.replace(/#[\wÀ-ɏ+-]+/gi, '').replace(/\s+/g, ' ').trim();
+}
+
+function composeTagField(tags, note) {
+    const normTags = [...new Set((tags || []).map(normalizeTag).filter(Boolean))];
+    const cleanNote = String(note || '').trim();
+    if (normTags.length && cleanNote) return `${normTags.join(' ')} ${cleanNote}`;
+    if (normTags.length) return normTags.join(' ');
+    return cleanNote;
+}
+
+function getAllAvailableTags() {
+    const set = new Set();
+    (appSettings.tags || DEFAULT_TAGS).forEach(tag => {
+        const nt = normalizeTag(tag);
+        if (nt) set.add(nt);
+    });
+    trades.forEach(t => {
+        getTradeTags(t, 'right').forEach(tag => set.add(tag));
+        getTradeTags(t, 'mistakes').forEach(tag => set.add(tag));
+    });
+    return [...set];
+}
+
+function renderTagChipsHtml(tags, kind, clickable = false) {
+    if (!tags || tags.length === 0) return '';
+    return tags.map(tag => {
+        const safe = escapeHtml(tag);
+        const cls = `tag-chip ${kind}${clickable ? ' clickable' : ''}`;
+        return `<span class="${cls}" data-chip-tag="${safe}">${safe}</span>`;
+    }).join('');
+}
+
+function mountTagPicker({ boxEl, inputEl, addBtnEl, quickPicksEl, kind, getTags, setTags }) {
+    if (!boxEl || !inputEl) return { refresh: () => {} };
+
+    const addFromText = (rawText) => {
+        const parts = String(rawText || '').split(/[\s,;]+/).map(normalizeTag).filter(Boolean);
+        if (parts.length === 0) return false;
+        const curTags = [...getTags()];
+        let changed = false;
+        parts.forEach(nt => {
+            if (!curTags.includes(nt)) {
+                curTags.push(nt);
+                changed = true;
+            }
+        });
+        if (changed) setTags(curTags);
+        return changed;
+    };
+
+    let lastPickedTag = null;
+    let lastAddedTag = null;
+
+    const refresh = () => {
+        const curTags = getTags();
+        boxEl.querySelectorAll('.tag-chip').forEach(el => el.remove());
+        curTags.forEach(tag => {
+            const chip = document.createElement('span');
+            chip.className = `tag-chip ${kind}${tag === lastAddedTag ? ' chip-fresh' : ''}`;
+            chip.innerHTML = `<span>${escapeHtml(tag)}</span><button type="button" class="tag-chip-rm" aria-label="Remove">×</button>`;
+            chip.querySelector('.tag-chip-rm').addEventListener('click', (e) => {
+                e.stopPropagation();
+                lastPickedTag = tag;
+                lastAddedTag = null;
+                setTags(getTags().filter(x => x !== tag));
+                refresh();
+            });
+            boxEl.insertBefore(chip, inputEl);
+        });
+
+        if (quickPicksEl) {
+            quickPicksEl.innerHTML = '';
+            const presets = getAllAvailableTags();
+            presets.forEach(tag => {
+                const isSel = curTags.includes(tag);
+                const btn = document.createElement('button');
+                btn.type = 'button';
+                btn.className = `tag-pick-btn ${kind}${isSel ? ' selected' : ''}${tag === lastPickedTag ? ' tag-tapped' : ''}`;
+                btn.innerHTML = isSel ? `<i class="fa-solid fa-check" style="font-size:10px"></i> ${escapeHtml(tag)}` : escapeHtml(tag);
+                btn.addEventListener('click', () => {
+                    const list = getTags();
+                    lastPickedTag = tag;
+                    if (list.includes(tag)) {
+                        lastAddedTag = null;
+                        setTags(list.filter(x => x !== tag));
+                    } else {
+                        lastAddedTag = tag;
+                        setTags([...list, tag]);
+                    }
+                    refresh();
+                });
+                quickPicksEl.appendChild(btn);
+            });
+        }
+        lastPickedTag = null;
+        lastAddedTag = null;
+    };
+
+    boxEl.addEventListener('click', () => inputEl.focus());
+
+    inputEl.addEventListener('keydown', (e) => {
+        if (e.key === 'Enter' || e.key === ',' || e.key === ' ') {
+            if (inputEl.value.trim()) {
+                e.preventDefault();
+                addFromText(inputEl.value);
+                inputEl.value = '';
+                refresh();
+            } else if (e.key === 'Enter') {
+                e.preventDefault();
+            }
+        } else if (e.key === 'Backspace' && !inputEl.value) {
+            const list = getTags();
+            if (list.length > 0) {
+                setTags(list.slice(0, -1));
+                refresh();
+            }
+        }
+    });
+
+    inputEl.addEventListener('blur', () => {
+        if (inputEl.value.trim()) {
+            addFromText(inputEl.value);
+            inputEl.value = '';
+            refresh();
+        }
+    });
+
+    if (addBtnEl) {
+        addBtnEl.addEventListener('click', (e) => {
+            e.stopPropagation();
+            if (inputEl.value.trim()) {
+                addFromText(inputEl.value);
+                inputEl.value = '';
+                refresh();
+            }
+            inputEl.focus();
+        });
+    }
+
+    refresh();
+    return { refresh, flushInput: () => { if (inputEl.value.trim()) { addFromText(inputEl.value); inputEl.value = ''; refresh(); } } };
+}
+
+const formRightPicker = mountTagPicker({
+    boxEl: document.getElementById('formRightTagsBox'),
+    inputEl: document.getElementById('formRightTagInput'),
+    addBtnEl: document.getElementById('formRightTagAddBtn'),
+    quickPicksEl: document.getElementById('formRightQuickPicks'),
+    kind: 'correction',
+    getTags: () => formRightTags,
+    setTags: (next) => { formRightTags = next; }
+});
+
+const formMistakesPicker = mountTagPicker({
+    boxEl: document.getElementById('formMistakesTagsBox'),
+    inputEl: document.getElementById('formMistakesTagInput'),
+    addBtnEl: document.getElementById('formMistakesTagAddBtn'),
+    quickPicksEl: document.getElementById('formMistakesQuickPicks'),
+    kind: 'mistakes',
+    getTags: () => formMistakeTags,
+    setTags: (next) => { formMistakeTags = next; }
 });
 
 /* =====================================
@@ -5634,6 +6569,14 @@ function openDayModal(iso, focusTradeId = null){
   formRR.value = '';
   formRight.value = '';
   formMistakes.value = '';
+  formRightTags = [];
+  formMistakeTags = [];
+  const rInp = document.getElementById('formRightTagInput');
+  const mInp = document.getElementById('formMistakesTagInput');
+  if (rInp) rInp.value = '';
+  if (mInp) mInp.value = '';
+  formRightPicker.refresh();
+  formMistakesPicker.refresh();
   formNotes.value = '';
   formRisk.value = '';
   currentImageBase64 = null;
@@ -5641,12 +6584,9 @@ function openDayModal(iso, focusTradeId = null){
   tradeImgInput.value = '';
   document.querySelectorAll('#riskPresetsContainer .risk-btn, #rrPresetsContainer .risk-btn').forEach(b => b.classList.remove('active'));
 
-  renderDayTradesList();
+  renderDayTradesList(focusTradeId);
   updateModalSyncBadge();
 
-  // If focusTradeId is provided, we scroll to it (expand logic handled in render)
-  // But now we prefer inline editing, so main form is just for Create.
-  
   dayModal.style.transform = 'translateY(8px)';
   dayModal.style.opacity = '0';
   requestAnimationFrame(()=>{
@@ -5672,6 +6612,9 @@ function setDir(dir){
 
 // CREATE TRADE
 saveDayTradeBtn.addEventListener('click', ()=>{
+  formRightPicker.flushInput();
+  formMistakesPicker.flushInput();
+
   const pnl = Number(formPnl.value);
   const rr = formRR.value ? Number(formRR.value) : null;
   let riskVal = null;
@@ -5686,6 +6629,15 @@ saveDayTradeBtn.addEventListener('click', ()=>{
     alert('Vyber direction, symbol a zadej P&L (USD).');
     return;
   }
+
+  // Also absorb any #tags accidentally typed into the optional note line
+  const extraRightTags = extractHashtags(formRight.value || '');
+  const extraMistakeTags = extractHashtags(formMistakes.value || '');
+  const finalRightTags = [...new Set([...formRightTags, ...extraRightTags].map(normalizeTag).filter(Boolean))];
+  const finalMistakeTags = [...new Set([...formMistakeTags, ...extraMistakeTags].map(normalizeTag).filter(Boolean))];
+  const finalRightNote = String(formRight.value || '').replace(/#[\wÀ-ɏ+-]+/gi, '').replace(/\s+/g, ' ').trim();
+  const finalMistakeNote = String(formMistakes.value || '').replace(/#[\wÀ-ɏ+-]+/gi, '').replace(/\s+/g, ' ').trim();
+
   const payload = {
     id: uid(),
     syncGroupId: uid(),
@@ -5695,8 +6647,12 @@ saveDayTradeBtn.addEventListener('click', ()=>{
     symbol: selectedSym,
     rr: rr !== null ? Math.round(rr*100)/100 : null,
     risk: riskVal,
-    right: formRight.value || '',
-    mistakes: formMistakes.value || '',
+    rightTags: finalRightTags,
+    mistakeTags: finalMistakeTags,
+    rightNote: finalRightNote,
+    mistakeNote: finalMistakeNote,
+    right: composeTagField(finalRightTags, finalRightNote),
+    mistakes: composeTagField(finalMistakeTags, finalMistakeNote),
     notes: formNotes.value || '',
     image: currentImageBase64 || null
   };
@@ -5714,6 +6670,10 @@ saveDayTradeBtn.addEventListener('click', ()=>{
   formRR.value = '';
   formRight.value = '';
   formMistakes.value = '';
+  formRightTags = [];
+  formMistakeTags = [];
+  formRightPicker.refresh();
+  formMistakesPicker.refresh();
   formNotes.value = '';
   formRisk.value = '';
   currentImageBase64 = null;
@@ -5728,10 +6688,10 @@ saveDayTradeBtn.addEventListener('click', ()=>{
 
 
 /* =====================================
-    RENDER DAY LIST WITH INLINE EDIT
+    RENDER DAY LIST WITH INLINE EDIT (TAG CHIPS)
     =====================================
 */
-function renderDayTradesList(){
+function renderDayTradesList(focusTradeId = null){
   dayTradesList.innerHTML = '';
   const dayTrades = trades.filter(t => t.date === modalDate).sort((a,b)=> a.id.localeCompare(b.id));
 
@@ -5748,19 +6708,36 @@ function renderDayTradesList(){
     else if(result === 'loss') card.classList.add('loss');
     else card.classList.add('neutral'); 
 
-    const formattedRight = formatTags(t.right || '');
-    const formattedMistakes = formatTags(t.mistakes || '');
+    const rTags = getTradeTags(t, 'right');
+    const mTags = getTradeTags(t, 'mistakes');
+    const rNote = getTradeCleanNote(t, 'right');
+    const mNote = getTradeCleanNote(t, 'mistakes');
     const attachmentIcon = t.image ? '<i class="fa-solid fa-paperclip has-attachment-icon"></i>' : '';
 
-    // HTML Structure
+    const rightSectionHtml = (rTags.length || rNote) ? `
+      <div style="display:flex;flex-direction:column;gap:5px;">
+        <div style="font-size:11px;font-weight:800;color:var(--positive);text-transform:uppercase;letter-spacing:0.4px;">Correction</div>
+        ${rTags.length ? `<div class="card-tags-row">${renderTagChipsHtml(rTags, 'correction')}</div>` : ''}
+        ${rNote ? `<div style="font-size:13px;color:var(--text);">${escapeHtml(rNote)}</div>` : ''}
+      </div>` : '';
+
+    const mistakesSectionHtml = (mTags.length || mNote) ? `
+      <div style="display:flex;flex-direction:column;gap:5px;">
+        <div style="font-size:11px;font-weight:800;color:var(--negative);text-transform:uppercase;letter-spacing:0.4px;">Mistakes</div>
+        ${mTags.length ? `<div class="card-tags-row">${renderTagChipsHtml(mTags, 'mistakes')}</div>` : ''}
+        ${mNote ? `<div style="font-size:13px;color:var(--text);">${escapeHtml(mNote)}</div>` : ''}
+      </div>` : '';
+
+    const hasDetail = !!(t.image || rightSectionHtml || mistakesSectionHtml || t.notes);
+
     card.innerHTML = `
       <div class="card-top">
         <div class="card-meta">
-          <div class="card-symbol">${t.symbol} ${t.dir.toUpperCase()} ${attachmentIcon}</div>
-          <div class="card-rr">R:R ${t.rr || '—'} | Risk ${t.risk !== undefined ? t.risk+'%' : '—'}</div>
+          <div class="card-symbol">${escapeHtml(t.symbol)} ${escapeHtml(String(t.dir || '').toUpperCase())} ${attachmentIcon}</div>
+          <div class="card-rr">R:R ${t.rr || '—'} | Risk ${t.risk !== undefined && t.risk !== null ? t.risk+'%' : '—'}</div>
         </div>
         <div style="display:flex;gap:12px;align-items:center">
-          <div class="card-pnl">${fmtMoney(t.pnl)}</div>
+          <div class="card-pnl" style="color:${result === 'win' ? 'var(--positive)' : (result === 'loss' ? 'var(--negative)' : 'var(--purple-be)')}">${fmtMoney(t.pnl)}</div>
           <div class="card-actions">
             <button class="icon-action btn-edit-inline"><i class="fa-solid fa-pen"></i></button>
             <button class="icon-action btn-del"><i class="fa-solid fa-trash"></i></button>
@@ -5768,11 +6745,11 @@ function renderDayTradesList(){
         </div>
       </div>
       
-      <div class="card-detail" id="detail-${t.id}">
+      <div class="card-detail" id="detail-${t.id}" style="${hasDetail ? '' : 'display:none;'}">
         ${t.image ? `<img src="${t.image}" class="card-image-thumb" onclick="window.open('${t.image}')" />` : ''}
-        ${formattedRight ? `<div><b>Correction:</b> ${formattedRight}</div>` : ''}
-        ${formattedMistakes ? `<div><b>Mistakes:</b> ${formattedMistakes}</div>` : ''}
-        ${t.notes ? `<div><b>Pozn.:</b> ${t.notes}</div>` : ''}
+        ${rightSectionHtml}
+        ${mistakesSectionHtml}
+        ${t.notes ? `<div><b>Pozn.:</b> ${escapeHtml(t.notes)}</div>` : ''}
       </div>
 
       <div class="card-edit-panel" id="edit-panel-${t.id}">
@@ -5789,7 +6766,7 @@ function renderDayTradesList(){
          <div class="edit-row">
              <div>
                 <div class="edit-label">Symbol</div>
-                <input type="text" class="edit-input" id="edit-sym-${t.id}" value="${t.symbol}">
+                <input type="text" class="edit-input" id="edit-sym-${t.id}" value="${escapeHtml(t.symbol)}">
              </div>
              <div>
                 <div class="edit-label">Risk %</div>
@@ -5797,24 +6774,30 @@ function renderDayTradesList(){
              </div>
          </div>
          <div>
-            <div class="edit-label">Mistakes (Tags)</div>
-            <div class="input-wrapper">
-               <input type="text" class="edit-input" id="edit-mistakes-${t.id}" value="${t.mistakes || ''}">
-               <button class="hashtag-btn" id="btn-hash-mistakes-${t.id}">#</button>
-               <div class="hashtag-popover" id="popover-edit-mistakes-${t.id}"></div>
+            <div class="edit-label">Correction (Štítky)</div>
+            <div class="tag-picker-wrap">
+              <div class="tag-picker-box correction" id="edit-right-box-${t.id}">
+                <input type="text" class="tag-picker-input" id="edit-right-tag-in-${t.id}" placeholder="Přidat štítek + Enter...">
+                <button type="button" class="tag-picker-add-btn" id="edit-right-tag-add-${t.id}"><i class="fa-solid fa-plus"></i></button>
+              </div>
+              <div class="tag-quick-picks" id="edit-right-picks-${t.id}"></div>
+              <input type="text" class="edit-input" id="edit-right-note-${t.id}" value="${escapeHtml(rNote)}" placeholder="Volitelná poznámka ke korekci...">
             </div>
          </div>
          <div>
-            <div class="edit-label">Correction (Tags)</div>
-            <div class="input-wrapper">
-               <input type="text" class="edit-input" id="edit-right-${t.id}" value="${t.right || ''}">
-               <button class="hashtag-btn" id="btn-hash-right-${t.id}">#</button>
-               <div class="hashtag-popover" id="popover-edit-right-${t.id}"></div>
+            <div class="edit-label">Mistakes (Štítky)</div>
+            <div class="tag-picker-wrap">
+              <div class="tag-picker-box mistakes" id="edit-mistakes-box-${t.id}">
+                <input type="text" class="tag-picker-input" id="edit-mistakes-tag-in-${t.id}" placeholder="Přidat štítek + Enter...">
+                <button type="button" class="tag-picker-add-btn" id="edit-mistakes-tag-add-${t.id}"><i class="fa-solid fa-plus"></i></button>
+              </div>
+              <div class="tag-quick-picks" id="edit-mistakes-picks-${t.id}"></div>
+              <input type="text" class="edit-input" id="edit-mistakes-note-${t.id}" value="${escapeHtml(mNote)}" placeholder="Volitelná poznámka k chybě...">
             </div>
          </div>
          <div>
             <div class="edit-label">Notes</div>
-            <textarea class="edit-input" id="edit-notes-${t.id}" rows="2">${t.notes || ''}</textarea>
+            <textarea class="edit-input" id="edit-notes-${t.id}" rows="2">${escapeHtml(t.notes || '')}</textarea>
          </div>
          <div>
             <div class="edit-label">Image</div>
@@ -5837,44 +6820,36 @@ function renderDayTradesList(){
     const btnCancel = card.querySelector(`#btn-cancel-${t.id}`);
     const btnSave = card.querySelector(`#btn-save-${t.id}`);
     const btnDel = card.querySelector('.btn-del');
-    
-    // Hashtags Logic Dynamic
-    const btnHashMistakes = card.querySelector(`#btn-hash-mistakes-${t.id}`);
-    const btnHashRight = card.querySelector(`#btn-hash-right-${t.id}`);
-    
-    // Manual Popover Construction because ID is dynamic
-    const attachPopover = (btn, inputId, popoverId) => {
-        btn.addEventListener('click', (e) => {
-            e.stopPropagation();
-            const pop = document.getElementById(popoverId);
-            const inp = document.getElementById(inputId);
-            const isOpen = pop.classList.contains('open');
-            document.querySelectorAll('.hashtag-popover').forEach(p => p.classList.remove('open'));
-            if(!isOpen){
-                pop.innerHTML = '';
-                (appSettings.tags || DEFAULT_TAGS).forEach(tag => {
-                    const el = document.createElement('div');
-                    el.className = 'popover-tag';
-                    el.textContent = tag;
-                    el.addEventListener('click', () => {
-                         inp.value = inp.value + (inp.value.length > 0 ? ' ' : '') + tag + ' ';
-                         pop.classList.remove('open');
-                    });
-                    pop.appendChild(el);
-                });
-                pop.classList.add('open');
-            }
-        });
-    };
-    attachPopover(btnHashMistakes, `edit-mistakes-${t.id}`, `popover-edit-mistakes-${t.id}`);
-    attachPopover(btnHashRight, `edit-right-${t.id}`, `popover-edit-right-${t.id}`);
+
+    let editRightTags = [...rTags];
+    let editMistakeTags = [...mTags];
+
+    const editRightPicker = mountTagPicker({
+        boxEl: card.querySelector(`#edit-right-box-${t.id}`),
+        inputEl: card.querySelector(`#edit-right-tag-in-${t.id}`),
+        addBtnEl: card.querySelector(`#edit-right-tag-add-${t.id}`),
+        quickPicksEl: card.querySelector(`#edit-right-picks-${t.id}`),
+        kind: 'correction',
+        getTags: () => editRightTags,
+        setTags: (next) => { editRightTags = next; }
+    });
+
+    const editMistakesPicker = mountTagPicker({
+        boxEl: card.querySelector(`#edit-mistakes-box-${t.id}`),
+        inputEl: card.querySelector(`#edit-mistakes-tag-in-${t.id}`),
+        addBtnEl: card.querySelector(`#edit-mistakes-tag-add-${t.id}`),
+        quickPicksEl: card.querySelector(`#edit-mistakes-picks-${t.id}`),
+        kind: 'mistakes',
+        getTags: () => editMistakeTags,
+        setTags: (next) => { editMistakeTags = next; }
+    });
 
     // Toggle Edit
     btnEdit.addEventListener('click', () => {
         const isOpen = editPanel.classList.contains('open');
         if(isOpen) {
             editPanel.classList.remove('open');
-            detailPanel.style.display = 'flex';
+            detailPanel.style.display = hasDetail ? 'flex' : 'none';
         } else {
             editPanel.classList.add('open');
             detailPanel.style.display = 'none';
@@ -5883,8 +6858,14 @@ function renderDayTradesList(){
 
     btnCancel.addEventListener('click', () => {
         editPanel.classList.remove('open');
-        detailPanel.style.display = 'flex';
+        detailPanel.style.display = hasDetail ? 'flex' : 'none';
     });
+
+    if (focusTradeId && focusTradeId === t.id) {
+        editPanel.classList.add('open');
+        detailPanel.style.display = 'none';
+        requestAnimationFrame(() => card.scrollIntoView({ behavior: 'smooth', block: 'nearest' }));
+    }
 
     // Image logic for edit
     let editNewImage = null;
@@ -5900,23 +6881,34 @@ function renderDayTradesList(){
 
     // SAVE
     btnSave.addEventListener('click', () => {
+        editRightPicker.flushInput();
+        editMistakesPicker.flushInput();
+
         const newPnl = document.getElementById(`edit-pnl-${t.id}`).value;
         const newRR = document.getElementById(`edit-rr-${t.id}`).value;
         const newSym = document.getElementById(`edit-sym-${t.id}`).value;
         const newRisk = document.getElementById(`edit-risk-${t.id}`).value;
-        const newMistakes = document.getElementById(`edit-mistakes-${t.id}`).value;
-        const newRight = document.getElementById(`edit-right-${t.id}`).value;
+        const rawMistakeNote = document.getElementById(`edit-mistakes-note-${t.id}`).value || '';
+        const rawRightNote = document.getElementById(`edit-right-note-${t.id}`).value || '';
         const newNotes = document.getElementById(`edit-notes-${t.id}`).value;
 
-        // Update object
+        const finalRTags = [...new Set([...editRightTags, ...extractHashtags(rawRightNote)].map(normalizeTag).filter(Boolean))];
+        const finalMTags = [...new Set([...editMistakeTags, ...extractHashtags(rawMistakeNote)].map(normalizeTag).filter(Boolean))];
+        const cleanRNote = rawRightNote.replace(/#[\wÀ-ɏ+-]+/gi, '').replace(/\s+/g, ' ').trim();
+        const cleanMNote = rawMistakeNote.replace(/#[\wÀ-ɏ+-]+/gi, '').replace(/\s+/g, ' ').trim();
+
         const tradeIdx = trades.findIndex(x => x.id === t.id);
         if(tradeIdx !== -1) {
             trades[tradeIdx].pnl = Number(newPnl);
             trades[tradeIdx].rr = newRR ? Number(newRR) : null;
             trades[tradeIdx].symbol = newSym;
             trades[tradeIdx].risk = newRisk ? Number(newRisk) : null;
-            trades[tradeIdx].mistakes = newMistakes;
-            trades[tradeIdx].right = newRight;
+            trades[tradeIdx].rightTags = finalRTags;
+            trades[tradeIdx].mistakeTags = finalMTags;
+            trades[tradeIdx].rightNote = cleanRNote;
+            trades[tradeIdx].mistakeNote = cleanMNote;
+            trades[tradeIdx].mistakes = composeTagField(finalMTags, cleanMNote);
+            trades[tradeIdx].right = composeTagField(finalRTags, cleanRNote);
             trades[tradeIdx].notes = newNotes;
             
             if(editNewImage) trades[tradeIdx].image = editNewImage;
@@ -5925,7 +6917,7 @@ function renderDayTradesList(){
             saveTrades();
             propagateTradeUpdate(currentProfileId, trades[tradeIdx]);
             refreshAll();
-            renderDayTradesList(); // Re-render this list
+            renderDayTradesList();
         }
     });
 
@@ -6060,73 +7052,458 @@ function switchView(viewName) {
 }
 
 /* ==================
-   JOURNALING VIEW LOGIC
+   JOURNALING VIEW LOGIC (PRO MULTI-TAG CHIPS)
    ================== */
-function renderJournalingView() {
-    journalGrid.innerHTML = '';
-    const type = filterType.value;
-    const sort = filterSort.value;
-    const tagQuery = filterTag.value.toLowerCase().trim();
+let lastToggledJnTag = null;
+let lastAddedJnTag = null;
 
-    let journalTrades = trades.filter(t => 
-        (t.mistakes && t.mistakes.trim().length > 0) || 
-        (t.right && t.right.trim().length > 0) || 
-        (t.notes && t.notes.trim().length > 0) ||
-        t.image
+function toggleJournalFilterTag(rawTag) {
+    const nt = normalizeTag(rawTag);
+    if (!nt) return;
+    lastToggledJnTag = nt;
+    if (jnFilterState.tags.includes(nt)) {
+        lastAddedJnTag = null;
+        jnFilterState.tags = jnFilterState.tags.filter(x => x !== nt);
+    } else {
+        lastAddedJnTag = nt;
+        jnFilterState.tags = [...jnFilterState.tags, nt];
+    }
+    renderJournalingView();
+}
+
+function hasActiveJournalFilters() {
+    return (
+        jnFilterState.result !== 'all' ||
+        jnFilterState.dir !== 'all' ||
+        jnFilterState.symbol !== 'all' ||
+        jnFilterState.onlyImage ||
+        jnFilterState.search.trim().length > 0 ||
+        jnFilterState.tags.length > 0 ||
+        jnFilterState.tagScope !== 'all'
     );
+}
 
-    if (type === 'win') journalTrades = journalTrades.filter(t => getTradeResult(t.pnl) === 'win');
-    if (type === 'loss') journalTrades = journalTrades.filter(t => getTradeResult(t.pnl) === 'loss');
+function resetJournalFilters() {
+    jnFilterState.result = 'all';
+    jnFilterState.dir = 'all';
+    jnFilterState.symbol = 'all';
+    jnFilterState.onlyImage = false;
+    jnFilterState.search = '';
+    jnFilterState.tags = [];
+    jnFilterState.tagScope = 'all';
+    jnFilterState.tagQuery = '';
+    if (jnSearchInput) jnSearchInput.value = '';
+    if (jnTagSearchInput) jnTagSearchInput.value = '';
+    if (jnSymbolFilter) jnSymbolFilter.value = 'all';
+    renderJournalingView();
+}
 
-    if (tagQuery) {
-        journalTrades = journalTrades.filter(t => 
-            (t.mistakes || '').toLowerCase().includes(tagQuery) || 
-            (t.right || '').toLowerCase().includes(tagQuery)
-        );
+function getJournalBaseTrades() {
+    return [...trades];
+}
+
+function applyJournalCardSize() {
+    const size = ['large', 'medium', 'compact'].includes(appSettings.journalCardSize) ? appSettings.journalCardSize : 'large';
+    if (journalGrid) {
+        journalGrid.classList.remove('size-large', 'size-medium', 'size-compact');
+        journalGrid.classList.add('size-' + size);
+    }
+    document.querySelectorAll('#jnSizeQuickSeg .jn-seg-btn').forEach(b => {
+        b.classList.toggle('active', b.dataset.jnSize === size);
+    });
+    document.querySelectorAll('#stJnSizeSegment .st-seg-btn').forEach(b => {
+        b.classList.toggle('active', b.dataset.jnSize === size);
+    });
+    const descEl = document.getElementById('stJnSizeDesc');
+    if (descEl) {
+        descEl.textContent = size === 'compact' ? tStr('st_jn_size_desc_s')
+            : (size === 'medium' ? tStr('st_jn_size_desc_m') : tStr('st_jn_size_desc_l'));
+    }
+}
+
+function setJournalCardSize(size, showToast = false) {
+    if (!['large', 'medium', 'compact'].includes(size)) return;
+    appSettings.journalCardSize = size;
+    saveAppSettings();
+    applyJournalCardSize();
+    if (showToast) {
+        const lbl = size === 'compact' ? tStr('st_jn_size_s') : (size === 'medium' ? tStr('st_jn_size_m') : tStr('st_jn_size_l'));
+        showSettingsToast(appSettings.language === 'en' ? `Journaling layout: ${lbl}` : `Velikost karet: ${lbl}`);
+    }
+}
+
+function getTradeScopedTags(t, scope) {
+    if (scope === 'mistakes') return getTradeTags(t, 'mistakes');
+    if (scope === 'right') return getTradeTags(t, 'right');
+    return [...new Set([...getTradeTags(t, 'mistakes'), ...getTradeTags(t, 'right')])];
+}
+
+function renderJournalingFilterControls(baseTrades) {
+    const isEn = appSettings.language === 'en';
+
+    // Sync segmented buttons
+    document.querySelectorAll('#jnResultSeg .jn-seg-btn').forEach(b => {
+        b.classList.toggle('active', b.dataset.val === jnFilterState.result);
+    });
+    document.querySelectorAll('#jnDirSeg .jn-seg-btn').forEach(b => {
+        b.classList.toggle('active', b.dataset.val === jnFilterState.dir);
+    });
+    document.querySelectorAll('#jnTagScopeSeg .jn-seg-btn').forEach(b => {
+        b.classList.toggle('active', b.dataset.scope === jnFilterState.tagScope);
+    });
+    if (jnScreenshotBtn) {
+        jnScreenshotBtn.classList.toggle('active', jnFilterState.onlyImage);
+    }
+    if (jnClearFiltersBtn) {
+        jnClearFiltersBtn.style.display = hasActiveJournalFilters() ? 'inline-flex' : 'none';
     }
 
-    journalTrades.sort((a,b) => {
-        if (sort === 'date-desc') return b.date.localeCompare(a.date);
-        if (sort === 'date-asc') return a.date.localeCompare(b.date);
-        if (sort === 'pnl-desc') return b.pnl - a.pnl;
-        if (sort === 'pnl-asc') return a.pnl - b.pnl;
+    // Dynamic symbol options
+    if (jnSymbolFilter) {
+        const syms = [...new Set(baseTrades.map(t => t.symbol).filter(Boolean))].sort();
+        const prev = jnFilterState.symbol;
+        jnSymbolFilter.innerHTML = `<option value="all">${isEn ? 'All symbols' : 'Všechny symboly'}</option>`;
+        syms.forEach(s => {
+            const opt = document.createElement('option');
+            opt.value = s;
+            opt.textContent = s;
+            jnSymbolFilter.appendChild(opt);
+        });
+        if (syms.includes(prev)) jnSymbolFilter.value = prev;
+        else {
+            jnFilterState.symbol = 'all';
+            jnSymbolFilter.value = 'all';
+        }
+    }
+
+    // Active selected filter chips inside jnActiveTagsBox
+    if (jnActiveTagsBox && jnTagSearchInput) {
+        jnActiveTagsBox.querySelectorAll('.tag-chip').forEach(el => el.remove());
+        jnFilterState.tags.forEach(tag => {
+            const chip = document.createElement('span');
+            chip.className = `tag-chip filter-active${tag === lastAddedJnTag ? ' chip-fresh' : ''}`;
+            chip.innerHTML = `<span>${escapeHtml(tag)}</span><button type="button" class="tag-chip-rm" aria-label="Remove">×</button>`;
+            chip.querySelector('.tag-chip-rm').addEventListener('click', (e) => {
+                e.stopPropagation();
+                toggleJournalFilterTag(tag);
+            });
+            jnActiveTagsBox.insertBefore(chip, jnTagSearchInput);
+        });
+    }
+
+    // Tag bank with counts across baseTrades (stable order — selected tags stay in place!)
+    if (jnTagBank) {
+        const counts = {};
+        const allTags = getAllAvailableTags();
+        allTags.forEach(tag => { counts[tag] = 0; });
+        baseTrades.forEach(t => {
+            const tTags = getTradeScopedTags(t, jnFilterState.tagScope);
+            tTags.forEach(tag => { counts[tag] = (counts[tag] || 0) + 1; });
+        });
+
+        const q = jnFilterState.tagQuery.toLowerCase().trim();
+        const bankTags = Object.keys(counts)
+            .filter(tag => !q || tag.toLowerCase().includes(q.replace(/^#/, '')))
+            .sort((a, b) => {
+                if (counts[b] !== counts[a]) return counts[b] - counts[a];
+                return a.localeCompare(b);
+            });
+
+        const existingBtns = [...jnTagBank.querySelectorAll('.jn-tag-btn')];
+        const sameOrder = existingBtns.length === bankTags.length &&
+            existingBtns.every((el, idx) => el.dataset.tag === bankTags[idx]);
+
+        const triggerTap = (btn) => {
+            btn.classList.remove('tag-tapped');
+            void btn.offsetWidth;
+            btn.classList.add('tag-tapped');
+            btn.addEventListener('animationend', () => btn.classList.remove('tag-tapped'), { once: true });
+        };
+
+        if (sameOrder) {
+            existingBtns.forEach((btn, idx) => {
+                const tag = bankTags[idx];
+                const isSel = jnFilterState.tags.includes(tag);
+                btn.classList.toggle('active', isSel);
+                const cntEl = btn.querySelector('.jn-tag-cnt');
+                if (cntEl) cntEl.textContent = String(counts[tag] || 0);
+                if (tag === lastToggledJnTag) triggerTap(btn);
+            });
+        } else {
+            jnTagBank.innerHTML = '';
+            bankTags.forEach(tag => {
+                const isSel = jnFilterState.tags.includes(tag);
+                const btn = document.createElement('button');
+                btn.type = 'button';
+                btn.dataset.tag = tag;
+                btn.className = `jn-tag-btn${isSel ? ' active' : ''}`;
+                btn.innerHTML = `<span>${escapeHtml(tag)}</span><span class="jn-tag-cnt">${counts[tag] || 0}</span>`;
+                btn.addEventListener('click', () => toggleJournalFilterTag(tag));
+                jnTagBank.appendChild(btn);
+                if (tag === lastToggledJnTag) triggerTap(btn);
+            });
+        }
+    }
+
+    lastToggledJnTag = null;
+    lastAddedJnTag = null;
+}
+
+function renderJournalingView() {
+    if (!journalGrid) return;
+    applyJournalCardSize();
+    const isEn = appSettings.language === 'en';
+    const baseTrades = getJournalBaseTrades();
+    renderJournalingFilterControls(baseTrades);
+
+    let journalTrades = [...baseTrades];
+
+    if (jnFilterState.result !== 'all') {
+        journalTrades = journalTrades.filter(t => getTradeResult(t.pnl) === jnFilterState.result);
+    }
+    if (jnFilterState.dir !== 'all') {
+        journalTrades = journalTrades.filter(t => String(t.dir || '').toLowerCase() === jnFilterState.dir);
+    }
+    if (jnFilterState.symbol !== 'all') {
+        journalTrades = journalTrades.filter(t => t.symbol === jnFilterState.symbol);
+    }
+    if (jnFilterState.onlyImage) {
+        journalTrades = journalTrades.filter(t => !!t.image);
+    }
+
+    // Multi-hashtag square chip filtering (all selected tags + scope)
+    if (jnFilterState.tags.length > 0) {
+        journalTrades = journalTrades.filter(t => {
+            const tradeTags = getTradeScopedTags(t, jnFilterState.tagScope);
+            return jnFilterState.tags.every(req => tradeTags.includes(req));
+        });
+    } else if (jnFilterState.tagScope === 'mistakes') {
+        journalTrades = journalTrades.filter(t => getTradeTags(t, 'mistakes').length > 0 || getTradeCleanNote(t, 'mistakes').length > 0);
+    } else if (jnFilterState.tagScope === 'right') {
+        journalTrades = journalTrades.filter(t => getTradeTags(t, 'right').length > 0 || getTradeCleanNote(t, 'right').length > 0);
+    }
+
+    // Free-text search
+    const q = jnFilterState.search.toLowerCase().trim();
+    if (q) {
+        journalTrades = journalTrades.filter(t => {
+            const haystack = [
+                t.date, t.symbol, t.dir, t.notes,
+                t.right, t.mistakes,
+                getTradeCleanNote(t, 'right'),
+                getTradeCleanNote(t, 'mistakes'),
+                ...getTradeTags(t, 'right'),
+                ...getTradeTags(t, 'mistakes')
+            ].join(' ').toLowerCase();
+            return haystack.includes(q);
+        });
+    }
+
+    const sort = filterSort ? filterSort.value : 'date-desc';
+    journalTrades.sort((a, b) => {
+        if (sort === 'date-desc') return (b.date || '').localeCompare(a.date || '') || (b.id || '').localeCompare(a.id || '');
+        if (sort === 'date-asc') return (a.date || '').localeCompare(b.date || '') || (a.id || '').localeCompare(b.id || '');
+        if (sort === 'pnl-desc') return Number(b.pnl || 0) - Number(a.pnl || 0);
+        if (sort === 'pnl-asc') return Number(a.pnl || 0) - Number(b.pnl || 0);
+        if (sort === 'rr-desc') return Number(b.rr || -999) - Number(a.rr || -999);
         return 0;
     });
 
+    // Update count pill
+    const countPill = document.getElementById('jnCountPill');
+    if (countPill) {
+        countPill.innerHTML = `<i class="fa-solid fa-layer-group"></i> ${isEn ? 'Showing' : 'Zobrazeno'} ${journalTrades.length} / ${baseTrades.length}`;
+    }
+
+    // Update filtered summary strip
+    const sumStrip = document.getElementById('jnSummaryStrip');
+    if (sumStrip) {
+        const w = journalTrades.filter(t => getTradeResult(t.pnl) === 'win').length;
+        const l = journalTrades.filter(t => getTradeResult(t.pnl) === 'loss').length;
+        const be = journalTrades.filter(t => getTradeResult(t.pnl) === 'neutral').length;
+        const net = journalTrades.reduce((s, t) => s + Number(t.pnl || 0), 0);
+        const wr = (w + l) > 0 ? (w / (w + l)) * 100 : 0;
+        const rrItems = journalTrades.filter(t => t.rr !== null && t.rr !== undefined && Number(t.rr) !== 0);
+        const avgRR = rrItems.length > 0 ? rrItems.reduce((s, t) => s + Number(t.rr), 0) / rrItems.length : 0;
+        const netCls = net > 0 ? 'sp-pos' : (net < 0 ? 'sp-neg' : '');
+        const wrCls = (w + l) > 0 ? (wr >= 50 ? 'sp-pos' : (wr < 40 ? 'sp-neg' : '')) : '';
+
+        sumStrip.innerHTML = `
+            <div class="jn-sum-item">
+                <span class="jn-sum-label">${isEn ? 'Filtered Entries' : 'Vyfiltrované záznamy'}</span>
+                <span class="jn-sum-val">${journalTrades.length} <span class="sp-muted" style="font-size:12px;">(${w}W / ${be}BE / ${l}L)</span></span>
+            </div>
+            <div class="jn-sum-item">
+                <span class="jn-sum-label">${isEn ? 'Filtered Net PnL' : 'Čistý PnL filtru'}</span>
+                <span class="jn-sum-val ${netCls}">${fmtMoney(net)}</span>
+            </div>
+            <div class="jn-sum-item">
+                <span class="jn-sum-label">${isEn ? 'Filtered Win %' : 'Win % filtru'}</span>
+                <span class="jn-sum-val ${wrCls}">${wr.toFixed(1)}%</span>
+            </div>
+            <div class="jn-sum-item">
+                <span class="jn-sum-label">Avg R:R</span>
+                <span class="jn-sum-val">${avgRR > 0 ? avgRR.toFixed(2) : '—'}</span>
+            </div>
+        `;
+    }
+
+    // Render cards
+    journalGrid.innerHTML = '';
     if (journalTrades.length === 0) {
-        journalGrid.innerHTML = `<div class="no-mistakes">Zatím žádné záznamy odpovídající filtru.</div>`;
+        journalGrid.innerHTML = `
+            <div class="jn-empty">
+                <i class="fa-solid fa-filter-circle-xmark"></i>
+                <div>${isEn ? 'No journal entries match your active filters.' : 'Žádné záznamy neodpovídají vybraným filtrům.'}</div>
+                ${hasActiveJournalFilters() ? `<button type="button" class="st-btn sm primary" id="jnEmptyResetBtn">${isEn ? 'Clear all filters' : 'Zrušit všechny filtry'}</button>` : ''}
+            </div>
+        `;
+        const emptyReset = document.getElementById('jnEmptyResetBtn');
+        if (emptyReset) emptyReset.addEventListener('click', resetJournalFilters);
         return;
     }
 
     journalTrades.forEach(t => {
+        const res = getTradeResult(t.pnl);
+        const dirLow = String(t.dir || '').toLowerCase();
+        const rTags = getTradeTags(t, 'right');
+        const mTags = getTradeTags(t, 'mistakes');
+        const rNote = getTradeCleanNote(t, 'right');
+        const mNote = getTradeCleanNote(t, 'mistakes');
+        const notePreview = [mNote, rNote, (t.notes || '').trim()].filter(Boolean).join(' • ');
+
         const card = document.createElement('div');
-        card.className = 'journal-card ' + getTradeResult(t.pnl); 
-        let previewText = t.mistakes || t.right || t.notes || '';
-        if(previewText.length > 150) previewText = previewText.substring(0,150) + '...';
-        const imageHtml = t.image ? `<img src="${t.image}" class="journal-card-image" loading="lazy">` : '';
+        card.className = `journal-card ${res}`;
+        const pnlCls = res === 'win' ? 'pos' : (res === 'loss' ? 'neg' : 'neutral');
+        const metaParts = [];
+        if (t.rr !== null && t.rr !== undefined && t.rr !== '') metaParts.push(`R:R ${t.rr}`);
+        if (t.risk !== null && t.risk !== undefined && t.risk !== '') metaParts.push(`Risk ${t.risk}%`);
 
         card.innerHTML = `
-            <div class="journal-header">
-                <span>${t.date}</span>
-                <span class="journal-symbol">${t.symbol} ${t.dir.toUpperCase()}</span>
+            <div class="jn-card-top">
+                <div class="jn-card-id">
+                    <span class="journal-symbol" style="font-size:15.5px;">${escapeHtml(t.symbol)}</span>
+                    <span class="jn-dir-pill ${dirLow}">${escapeHtml(dirLow.toUpperCase())}</span>
+                </div>
+                <span class="sp-pnl-pill ${pnlCls}">${fmtMoney(t.pnl)}</span>
             </div>
-            ${imageHtml}
-            <div class="journal-preview">
-                ${formatTags(previewText)}
+            <div class="jn-card-meta">
+                <span><i class="fa-regular fa-calendar" style="margin-right:5px;opacity:0.7;"></i>${escapeHtml(t.date)}</span>
+                <span>${metaParts.join(' • ')}</span>
             </div>
-            <div style="margin-top:auto; display:flex; justify-content:space-between; align-items:flex-end;">
-               <div></div>
-               <div style="font-size:13px; font-weight:800; color:var(--text);">${fmtMoney(t.pnl)}</div>
-            </div>
+            ${t.image ? `<img src="${t.image}" class="jn-card-image" loading="lazy">` : ''}
+            ${(rTags.length || mTags.length) ? `
+                <div class="jn-card-tags">
+                    ${renderTagChipsHtml(rTags, 'correction', true)}
+                    ${renderTagChipsHtml(mTags, 'mistakes', true)}
+                </div>` : ''}
+            ${notePreview ? `<div class="jn-card-notes">${escapeHtml(notePreview)}</div>` : ''}
         `;
+
+        // Clicking a tag chip on a card directly toggles that tag in the filter!
+        card.querySelectorAll('[data-chip-tag]').forEach(chipEl => {
+            chipEl.title = isEn ? 'Click to filter by this tag' : 'Klikni pro filtrování podle tohoto štítku';
+            chipEl.addEventListener('click', (e) => {
+                e.stopPropagation();
+                toggleJournalFilterTag(chipEl.dataset.chipTag);
+            });
+        });
+
         card.addEventListener('click', () => openSlideDetail(t));
         journalGrid.appendChild(card);
     });
 }
 
-filterType.addEventListener('change', renderJournalingView);
-filterSort.addEventListener('change', renderJournalingView);
-filterTag.addEventListener('input', renderJournalingView);
+let jnListenersBound = false;
+function initJournalingListeners() {
+    if (jnListenersBound) return;
+    jnListenersBound = true;
+
+    document.querySelectorAll('#jnResultSeg .jn-seg-btn').forEach(btn => {
+        btn.addEventListener('click', () => {
+            jnFilterState.result = btn.dataset.val;
+            renderJournalingView();
+        });
+    });
+
+    document.querySelectorAll('#jnDirSeg .jn-seg-btn').forEach(btn => {
+        btn.addEventListener('click', () => {
+            jnFilterState.dir = btn.dataset.val;
+            renderJournalingView();
+        });
+    });
+
+    document.querySelectorAll('#jnTagScopeSeg .jn-seg-btn').forEach(btn => {
+        btn.addEventListener('click', () => {
+            jnFilterState.tagScope = btn.dataset.scope;
+            renderJournalingView();
+        });
+    });
+
+    if (jnSymbolFilter) {
+        jnSymbolFilter.addEventListener('change', () => {
+            jnFilterState.symbol = jnSymbolFilter.value;
+            renderJournalingView();
+        });
+    }
+
+    if (filterSort) {
+        filterSort.addEventListener('change', renderJournalingView);
+    }
+
+    if (jnScreenshotBtn) {
+        jnScreenshotBtn.addEventListener('click', () => {
+            jnFilterState.onlyImage = !jnFilterState.onlyImage;
+            renderJournalingView();
+        });
+    }
+
+    if (jnSearchInput) {
+        jnSearchInput.addEventListener('input', () => {
+            jnFilterState.search = jnSearchInput.value;
+            renderJournalingView();
+        });
+    }
+
+    if (jnClearFiltersBtn) {
+        jnClearFiltersBtn.addEventListener('click', resetJournalFilters);
+    }
+
+    document.querySelectorAll('#jnSizeQuickSeg .jn-seg-btn').forEach(btn => {
+        btn.addEventListener('click', () => {
+            setJournalCardSize(btn.dataset.jnSize, false);
+        });
+    });
+
+    if (jnActiveTagsBox && jnTagSearchInput) {
+        jnActiveTagsBox.addEventListener('click', () => jnTagSearchInput.focus());
+        jnTagSearchInput.addEventListener('input', () => {
+            jnFilterState.tagQuery = jnTagSearchInput.value;
+            renderJournalingView();
+        });
+        jnTagSearchInput.addEventListener('keydown', (e) => {
+            if (e.key === 'Enter' || e.key === ',') {
+                const raw = jnTagSearchInput.value.trim();
+                if (!raw) return;
+                e.preventDefault();
+                const allTags = getAllAvailableTags();
+                const q = raw.toLowerCase().replace(/^#/, '');
+                const exactOrFirst = allTags.find(x => x === '#' + q) || allTags.find(x => x.includes(q)) || normalizeTag(raw);
+                if (exactOrFirst && !jnFilterState.tags.includes(exactOrFirst)) {
+                    lastToggledJnTag = exactOrFirst;
+                    lastAddedJnTag = exactOrFirst;
+                    jnFilterState.tags = [...jnFilterState.tags, exactOrFirst];
+                }
+                jnTagSearchInput.value = '';
+                jnFilterState.tagQuery = '';
+                renderJournalingView();
+            } else if (e.key === 'Backspace' && !jnTagSearchInput.value && jnFilterState.tags.length > 0) {
+                jnFilterState.tags = jnFilterState.tags.slice(0, -1);
+                renderJournalingView();
+            }
+        });
+    }
+}
 
 /* ==================
    SLIDE-OVER LOGIC
@@ -6134,17 +7511,39 @@ filterTag.addEventListener('input', renderJournalingView);
 function openSlideDetail(t) {
     currentSlideTradeId = t.id;
     slideBody.innerHTML = '';
-    slideTitle.textContent = `${t.symbol} ${t.dir.toUpperCase()} (${t.date})`;
+    const dirUpper = String(t.dir || '').toUpperCase();
+    const res = getTradeResult(t.pnl);
+    const pnlCol = res === 'win' ? 'var(--positive)' : (res === 'loss' ? 'var(--negative)' : 'var(--purple-be)');
+    slideTitle.textContent = `${t.symbol} ${dirUpper} (${t.date})`;
+
+    const rTags = getTradeTags(t, 'right');
+    const mTags = getTradeTags(t, 'mistakes');
+    const rNote = getTradeCleanNote(t, 'right');
+    const mNote = getTradeCleanNote(t, 'mistakes');
+
     let html = `
-        <div style="display:grid; grid-template-columns:1fr 1fr; gap:10px; background:var(--bg); padding:10px; border-radius:8px;">
-            <div><div class="detail-label">P&L</div><div style="font-weight:800; font-size:16px;">${fmtMoney(t.pnl)}</div></div>
-            <div><div class="detail-label">R:R</div><div style="font-weight:700;">${t.rr || '-'}</div></div>
+        <div style="display:grid; grid-template-columns:repeat(3,1fr); gap:10px; background:var(--bg); padding:12px; border-radius:12px; border:1px solid var(--border-light);">
+            <div><div class="detail-label">P&amp;L</div><div style="font-weight:800; font-size:17px; color:${pnlCol};">${fmtMoney(t.pnl)}</div></div>
+            <div><div class="detail-label">R:R</div><div style="font-weight:800; font-size:15px;">${t.rr ?? '—'}</div></div>
+            <div><div class="detail-label">Risk %</div><div style="font-weight:800; font-size:15px;">${t.risk !== null && t.risk !== undefined && t.risk !== '' ? t.risk + '%' : '—'}</div></div>
         </div>
     `;
-    if (t.right) html += `<div class="detail-row"><div class="detail-label">Correction</div><div class="detail-content detail-tags-wrapper">${formatTags(t.right)}</div></div>`;
-    if (t.mistakes) html += `<div class="detail-row"><div class="detail-label">Mistakes</div><div class="detail-content detail-tags-wrapper">${formatTags(t.mistakes)}</div></div>`;
-    if (t.notes) html += `<div class="detail-row"><div class="detail-label">Notes</div><div class="detail-content">${t.notes}</div></div>`;
-    if (t.image) html += `<div class="detail-row"><div class="detail-label">Screenshot</div><img src="${t.image}" style="width:100%; border-radius:8px; border:1px solid var(--border-light); cursor:pointer;" onclick="window.open('${t.image}')"></div>`;
+    if (rTags.length || rNote) {
+        html += `<div class="detail-row">
+            <div class="detail-label" style="color:var(--positive);">Correction</div>
+            ${rTags.length ? `<div class="card-tags-row">${renderTagChipsHtml(rTags, 'correction')}</div>` : ''}
+            ${rNote ? `<div class="detail-content">${escapeHtml(rNote)}</div>` : ''}
+        </div>`;
+    }
+    if (mTags.length || mNote) {
+        html += `<div class="detail-row">
+            <div class="detail-label" style="color:var(--negative);">Mistakes</div>
+            ${mTags.length ? `<div class="card-tags-row">${renderTagChipsHtml(mTags, 'mistakes')}</div>` : ''}
+            ${mNote ? `<div class="detail-content">${escapeHtml(mNote)}</div>` : ''}
+        </div>`;
+    }
+    if (t.notes) html += `<div class="detail-row"><div class="detail-label">Notes</div><div class="detail-content">${escapeHtml(t.notes)}</div></div>`;
+    if (t.image) html += `<div class="detail-row"><div class="detail-label">Screenshot</div><img src="${t.image}" style="width:100%; border-radius:10px; border:1px solid var(--border-light); cursor:pointer;" onclick="window.open('${t.image}')"></div>`;
 
     slideBody.innerHTML = html;
     slideBackdrop.style.display = 'block';
@@ -6170,9 +7569,9 @@ slideEditBtn.addEventListener('click', () => {
     if (currentSlideTradeId) {
         const t = trades.find(x => x.id === currentSlideTradeId);
         if (t) {
+            const targetId = t.id;
             closeSlideDetail();
-            openDayModal(t.date);
-            // We could try to auto-scroll and expand here, but simple open is fine for now
+            openDayModal(t.date, targetId);
         }
     }
 });
@@ -6575,7 +7974,7 @@ function updateStats(playMiniAnim = false){
    ================== */
 function extractHashtags(text) {
     if (!text || !text.trim()) return [];
-    const matches = text.match(/#[\w\u00C0-\u024F-]+/gi);
+    const matches = text.match(/#[\w\u00C0-\u024F+-]+/gi);
     if (!matches) return [];
     return [...new Set(matches.map(t => t.toLowerCase()))];
 }
@@ -6609,9 +8008,9 @@ function renderTagBreakdownTable(containerId, list, field, sortAsc, emptyMsg, fa
 
     const buckets = {};
     list.forEach(t => {
-        const raw = (t[field] || '').trim();
-        if (!raw) return;
-        const tags = extractHashtags(raw);
+        const tags = getTradeTags(t, field);
+        const cleanNote = getTradeCleanNote(t, field);
+        if (tags.length === 0 && !cleanNote) return;
         const keys = tags.length > 0 ? tags : [fallbackLabel];
         keys.forEach(k => {
             if (!buckets[k]) buckets[k] = [];
@@ -7830,6 +9229,15 @@ const I18N = {
         st_anim_off: 'Všechny animace vypnuté — okamžitá odezva',
         st_anim_on: 'Standardní plynulé přechody a animace grafů',
         st_anim_adv: 'Rozšířené pružné efekty, živý fialový glow a animace ikon',
+        st_jn_size_title: 'Velikost karet v Journalingu',
+        st_jn_size_sub: 'Vyber hustotu zobrazení obchodů na stránce Journaling',
+        st_jn_size_l: 'Large (~9)',
+        st_jn_size_m: 'Medium (~16)',
+        st_jn_size_s: 'Compact (~24)',
+        st_jn_size_desc_title: 'Aktuální rozložení',
+        st_jn_size_desc_l: '3 sloupce — velké detailní karty (~9 obchodů na obrazovku)',
+        st_jn_size_desc_m: '4 sloupce — vyvážený přehled (~16 obchodů na obrazovku)',
+        st_jn_size_desc_s: '6 sloupců — kompaktní dlaždice (~24 obchodů na obrazovku)',
         st_info_title: 'Pop-up nápověda & Filtry',
         st_info_sub: 'Ovládání vysvětlivek u statistik a gamble filtru',
         st_tooltip_toggle: 'Informační pop-up bublinky',
@@ -7907,8 +9315,16 @@ const I18N = {
         sp_c_month: 'Měsíční přehled',
         sp_c_month_sub: 'Konzistence tvého obchodování po měsících',
         j_all: 'Všechny trady', j_win: 'Pouze Win', j_loss: 'Pouze Loss',
-        j_s_dd: 'Datum (Nejnovější)', j_s_da: 'Datum (Nejstarší)', j_s_pd: 'PnL (Největší zisk)', j_s_pa: 'PnL (Největší ztráta)',
-        j_search_ph: 'Hledat hashtag...',
+        j_s_dd: 'Datum (Nejnovější)', j_s_da: 'Datum (Nejstarší)', j_s_pd: 'PnL (Největší zisk)', j_s_pa: 'PnL (Největší ztráta)', j_s_rr: 'R:R (Nejvyšší)',
+        jn_title: 'Journaling Database',
+        jn_subtitle: 'Filtruj své obchody podle libovolné kombinace #štítků, směru, symbolu nebo výsledku',
+        jn_clear_filters: 'Reset filtrů',
+        jn_res_all: 'Vše', jn_dir_all: 'Vše',
+        jn_only_img: 'Screenshot',
+        jn_tag_filter_lbl: 'Filtr podle štítků (#)',
+        jn_scope_all: 'Vše',
+        jn_search_ph: 'Hledat v poznámkách, symbolu...',
+        jn_tag_search_ph: 'Vyber štítek kliknutím níže nebo napiš a dej Enter...',
         pf_detail: 'Všechna data v tooltipu'
     },
     en: {
@@ -7983,6 +9399,15 @@ const I18N = {
         st_anim_off: 'All animations disabled — instant snappy UI',
         st_anim_on: 'Standard smooth transitions and chart animations',
         st_anim_adv: 'Enhanced spring hover physics, ambient purple glow & icon motion',
+        st_jn_size_title: 'Journaling Card Size',
+        st_jn_size_sub: 'Choose how many trade cards fit across your screen in Journaling',
+        st_jn_size_l: 'Large (~9)',
+        st_jn_size_m: 'Medium (~16)',
+        st_jn_size_s: 'Compact (~24)',
+        st_jn_size_desc_title: 'Active Layout',
+        st_jn_size_desc_l: '3 columns — spacious detailed cards (~9 trades per screen)',
+        st_jn_size_desc_m: '4 columns — balanced density (~16 trades per screen)',
+        st_jn_size_desc_s: '6 columns — compact tiles (~24 trades per screen)',
         st_info_title: 'Info Pop-ups & Filters',
         st_info_sub: 'Configure stillness tooltips and profitable mistake filter',
         st_tooltip_toggle: 'Info Pop-up Bubbles',
@@ -8060,8 +9485,16 @@ const I18N = {
         sp_c_month: 'Monthly Breakdown',
         sp_c_month_sub: 'Long-term trading consistency month by month',
         j_all: 'All Trades', j_win: 'Wins Only', j_loss: 'Losses Only',
-        j_s_dd: 'Date (Newest)', j_s_da: 'Date (Oldest)', j_s_pd: 'PnL (Highest Profit)', j_s_pa: 'PnL (Biggest Loss)',
-        j_search_ph: 'Search hashtag...',
+        j_s_dd: 'Date (Newest)', j_s_da: 'Date (Oldest)', j_s_pd: 'PnL (Highest Profit)', j_s_pa: 'PnL (Biggest Loss)', j_s_rr: 'R:R (Highest)',
+        jn_title: 'Journaling Database',
+        jn_subtitle: 'Filter your trades by any combination of #tag chips, direction, symbol, or outcome',
+        jn_clear_filters: 'Reset Filters',
+        jn_res_all: 'All', jn_dir_all: 'All',
+        jn_only_img: 'Screenshot',
+        jn_tag_filter_lbl: 'Filter by Tag Chips (#)',
+        jn_scope_all: 'All',
+        jn_search_ph: 'Search notes, symbol, date...',
+        jn_tag_search_ph: 'Click tag squares below or type and press Enter...',
         pf_detail: 'Hover chart for breakdown'
     }
 };
@@ -8155,18 +9588,15 @@ function applyLanguage() {
         else if (d === 'all') btn.textContent = tStr('tf_all');
     });
 
-    if (filterType && filterType.options.length >= 3) {
-        filterType.options[0].textContent = tStr('j_all');
-        filterType.options[1].textContent = tStr('j_win');
-        filterType.options[2].textContent = tStr('j_loss');
-    }
-    if (filterSort && filterSort.options.length >= 4) {
+    if (filterSort && filterSort.options.length >= 5) {
         filterSort.options[0].textContent = tStr('j_s_dd');
         filterSort.options[1].textContent = tStr('j_s_da');
         filterSort.options[2].textContent = tStr('j_s_pd');
         filterSort.options[3].textContent = tStr('j_s_pa');
+        filterSort.options[4].textContent = tStr('j_s_rr');
     }
-    if (filterTag) filterTag.placeholder = tStr('j_search_ph');
+    if (jnSearchInput) jnSearchInput.placeholder = tStr('jn_search_ph');
+    if (jnTagSearchInput) jnTagSearchInput.placeholder = tStr('jn_tag_search_ph');
     if (statProfitFactorDetailEl) statProfitFactorDetailEl.textContent = tStr('pf_detail');
 
     const spSubSpan = document.querySelector('#viewStatistics .sp-page-subtitle > span:first-child');
@@ -8680,6 +10110,8 @@ function renderSettingsView() {
             : (appSettings.animations === 'advanced' ? tStr('st_anim_adv') : tStr('st_anim_on'));
     }
 
+    applyJournalCardSize();
+
     const tipCheck = document.getElementById('stTooltipEnabled');
     const delayRange = document.getElementById('stTooltipDelayRange');
     const delayLabel = document.getElementById('stTooltipDelayLabel');
@@ -8826,6 +10258,12 @@ function initSettingsListeners() {
             applyAnimationSetting();
             renderSettingsView();
             showSettingsToast(appSettings.language === 'en' ? `Animations: ${appSettings.animations.toUpperCase()}` : `Animace: ${appSettings.animations.toUpperCase()}`);
+        });
+    });
+
+    document.querySelectorAll('#stJnSizeSegment .st-seg-btn').forEach(btn => {
+        btn.addEventListener('click', () => {
+            setJournalCardSize(btn.dataset.jnSize, true);
         });
     });
 
@@ -10902,9 +12340,11 @@ function init(){
 
 applyAnimationSetting();
 applyLanguage();
+applyJournalCardSize();
 initSettingsListeners();
 initAppearanceListeners();
 initGraphsListeners();
+initJournalingListeners();
 initStatInfoTooltips();
 applyPageThemeColors(currentView);
 init();

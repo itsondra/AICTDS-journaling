@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1" />
 <title>Trading Journal — Pro Edition</title>
 
-<script src="https://cdn.jsdelivr.net/npm/chart.js@4.3.0/dist/chart.umd.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.4/dist/chart.umd.min.js"></script>
 
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
 <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" rel="stylesheet">
@@ -252,14 +252,13 @@ body{
 .profile-add-btn:hover { background: var(--accent-2); }
 
 /* Charts */
-.chart-card{ background:var(--panel); border-radius:16px; padding:14px; box-shadow:var(--shadow); min-height:420px; display:flex; flex-direction:column; gap:10px; position: relative; }
-.chart-switch-wrapper { position: absolute; top: 10px; right: 14px; z-index: 10; }
-.chart-mode-btn { padding: 8px 10px; border-radius: 10px; border: none; background: var(--bg); box-shadow: 0 4px 10px rgba(16,24,40,0.06); cursor: pointer; color: var(--text); transition: all .2s ease; display: flex; align-items: center; justify-content: center; }
-.chart-mode-btn:hover { background: var(--bg-subtle-light); transform: none; }
-[data-theme="dark"] .chart-mode-btn { background: #3a3b3f; box-shadow: 0 4px 10px rgba(0,0,0,0.3); }
-[data-theme="dark"] .chart-mode-btn:hover { background: rgba(255,255,255,0.1); }
-.chart-canvas{position:relative;flex:1;height:340px;min-height:320px;width:100%} 
-.chart-timeframes { display: flex; gap: 8px; position: absolute; top: 10px; left: 14px; z-index: 10; padding: 4px 6px; background: var(--panel); border-radius: 10px; box-shadow: 0 4px 8px rgba(0,0,0,0.02); }
+.chart-card{ background:var(--panel); border-radius:20px; padding:18px 22px 16px; box-shadow:var(--shadow); min-height:440px; display:flex; flex-direction:column; gap:14px; position: relative; }
+.home-chart-topbar { display: flex; justify-content: space-between; align-items: center; gap: 12px; flex-wrap: wrap; }
+.home-chart-title-wrap { display: flex; align-items: center; gap: 12px; min-width: 0; }
+.home-chart-title { font-size: 16.5px; font-weight: 800; letter-spacing: -0.02em; color: var(--text); }
+.home-chart-sub { font-size: 12px; font-weight: 600; color: var(--muted); margin-top: 2px; }
+.chart-canvas{position:relative;flex:1;height:370px;min-height:340px;width:100%}
+.chart-timeframes { display: flex; gap: 6px; padding: 5px 7px; background: var(--panel); border-radius: 12px; box-shadow: 0 4px 12px rgba(0,0,0,0.03); }
 .timeframe-btn { padding: 6px 10px; border-radius: 8px; border: 1px solid var(--border-light); background: transparent; color: var(--text); font-family: inherit; cursor: pointer; font-weight: 700; font-size: 13px; transition: all .2s ease; }
 .timeframe-btn:hover { transform: none; background: rgba(0,0,0,0.04); }
 .timeframe-btn.active { background: var(--accent-soft); border-color: var(--accent); color: var(--text); transform: scale(1.05); box-shadow: 0 4px 12px rgba(106,87,255,0.12); }
@@ -2585,6 +2584,305 @@ body[data-animations="advanced"] #viewDashboard .stat-card:hover {
 .gmp-verdict.pos { color: var(--positive); }
 .gmp-verdict.neg { color: var(--negative); }
 
+
+/* ===== PROFILE SYNC STYLES ===== */
+.st-sync-builder {
+    display: grid;
+    grid-template-columns: 1fr auto 1fr auto;
+    gap: 10px;
+    align-items: center;
+}
+.st-sync-select {
+    padding: 10px 12px;
+    border-radius: 11px;
+    border: 1px solid var(--sp-border);
+    background: var(--sp-surface-solid);
+    color: var(--text);
+    font-family: inherit;
+    font-size: 13.5px;
+    font-weight: 700;
+    outline: none;
+    cursor: pointer;
+    transition: border-color 0.2s, box-shadow 0.2s;
+    min-width: 0;
+}
+.st-sync-select:focus {
+    border-color: var(--accent);
+    box-shadow: 0 0 0 3px var(--sp-tint-strong);
+}
+[data-theme="dark"] .st-sync-select option {
+    background: var(--panel);
+    color: var(--text);
+}
+.st-sync-list {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+.st-sync-item {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 12px;
+    flex-wrap: wrap;
+    padding: 13px 16px;
+    border-radius: 14px;
+    background: var(--sp-surface-solid);
+    border: 1px solid var(--sp-border);
+    transition: border-color 0.2s, opacity 0.2s;
+}
+.st-sync-item.paused {
+    opacity: 0.58;
+}
+.st-sync-route {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    flex-wrap: wrap;
+    font-weight: 800;
+    font-size: 13.5px;
+    color: var(--text);
+}
+.st-sync-pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 5px 11px;
+    border-radius: 9px;
+    background: var(--sp-tint);
+    border: 1px solid var(--sp-border);
+    color: var(--text);
+    font-size: 13px;
+    font-weight: 800;
+}
+.st-sync-arrow {
+    color: var(--accent);
+    font-size: 14px;
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+}
+.st-sync-item-actions {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+.modal-sync-badge {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    padding: 8px 12px;
+    margin-top: 4px;
+    border-radius: 10px;
+    background: var(--accent-soft);
+    border: 1px solid rgba(106, 87, 255, 0.25);
+    color: var(--accent);
+    font-size: 12.5px;
+    font-weight: 700;
+    line-height: 1.35;
+}
+@media(max-width: 820px) {
+    .st-sync-builder {
+        grid-template-columns: 1fr;
+    }
+}
+
+
+/* ===== ACCOUNT BALANCE / EQUITY QUICK EDITOR ===== */
+.metric-bubble.equity-bubble {
+    cursor: pointer;
+}
+.equity-label-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+}
+.equity-edit-btn {
+    background: var(--bg-subtle-light);
+    border: 1px solid var(--border-light);
+    color: var(--muted);
+    border-radius: 7px;
+    width: 22px;
+    height: 22px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 10px;
+    cursor: pointer;
+    transition: all 0.18s ease;
+    flex-shrink: 0;
+}
+.equity-bubble:hover .equity-edit-btn,
+.equity-edit-btn:hover {
+    background: var(--accent-soft);
+    border-color: var(--accent);
+    color: var(--accent);
+}
+.equity-sub-pct {
+    font-size: 11px;
+    font-weight: 700;
+    margin-left: 5px;
+    opacity: 0.9;
+}
+.equity-popover {
+    position: fixed;
+    z-index: 2700;
+    width: 310px;
+    max-width: calc(100vw - 24px);
+    background: linear-gradient(155deg, #ffffff 0%, #f5f1ff 100%);
+    color: var(--text);
+    border: 1.5px solid rgba(106, 87, 255, 0.30);
+    border-radius: 16px;
+    padding: 16px;
+    box-shadow: 0 22px 54px rgba(106, 87, 255, 0.22), 0 6px 18px rgba(15, 23, 36, 0.10);
+    font-family: "Plus Jakarta Sans", "Inter", system-ui, sans-serif;
+    display: none;
+    flex-direction: column;
+    gap: 12px;
+    animation: fadeIn 0.16s ease;
+}
+.equity-popover.open {
+    display: flex;
+}
+[data-theme="dark"] .equity-popover {
+    background: linear-gradient(155deg, #2f2d3e 0%, #242333 100%);
+    border-color: rgba(138, 122, 255, 0.45);
+    box-shadow: 0 24px 56px rgba(0, 0, 0, 0.72), 0 0 24px rgba(138, 122, 255, 0.22);
+}
+.eq-pop-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+}
+.eq-pop-title {
+    font-size: 13.5px;
+    font-weight: 800;
+    color: var(--text);
+}
+.eq-pop-close {
+    background: transparent;
+    border: none;
+    color: var(--muted);
+    cursor: pointer;
+    font-size: 15px;
+    padding: 2px 5px;
+}
+.eq-pop-close:hover { color: var(--text); }
+.eq-pop-presets {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 6px;
+}
+.eq-pop-preset {
+    padding: 7px 6px;
+    border-radius: 9px;
+    border: 1px solid rgba(106, 87, 255, 0.22);
+    background: rgba(106, 87, 255, 0.07);
+    color: var(--text);
+    font-family: inherit;
+    font-size: 12px;
+    font-weight: 800;
+    cursor: pointer;
+    transition: all 0.16s ease;
+}
+.eq-pop-preset:hover,
+.eq-pop-preset.active {
+    background: var(--accent);
+    border-color: var(--accent);
+    color: #ffffff;
+}
+.profile-bal-tag {
+    font-size: 10.5px;
+    font-weight: 800;
+    padding: 2px 6px;
+    border-radius: 6px;
+    background: var(--bg-subtle-light);
+    color: var(--muted);
+    flex-shrink: 0;
+}
+.profile-item.active .profile-bal-tag {
+    background: rgba(106, 87, 255, 0.16);
+    color: var(--accent);
+}
+
+/* ===== CHART STABILITY & SMOOTH GPU REVEAL ANIMATIONS ===== */
+.sp-grid-2 > *,
+.gr-radar-layout > *,
+.stats-grid > *,
+.chart-card,
+.sp-card {
+    min-width: 0;
+}
+.chart-canvas,
+.gr-radar-canvas-wrap,
+.gr-chart-wrap-lg,
+.gr-chart-wrap-md,
+.sp-chart-wrap {
+    position: relative;
+    width: 100%;
+    min-width: 0;
+    flex-shrink: 0;
+    overflow: hidden;
+}
+.chart-canvas {
+    flex: 0 0 375px !important;
+    height: 375px !important;
+    min-height: 350px !important;
+}
+.chart-slot {
+    position: relative;
+    width: 100%;
+    height: 100%;
+    min-width: 0;
+}
+.chart-canvas canvas,
+.gr-radar-canvas-wrap canvas,
+.gr-chart-wrap-lg canvas,
+.gr-chart-wrap-md canvas,
+.sp-chart-wrap canvas {
+    display: block;
+    max-width: 100%;
+    max-height: 100%;
+}
+/* Avoid CSS scale() on cards hosting Chart.js canvases (Chromium ResizeObserver bug) */
+#viewGraphs .sp-card:hover,
+body[data-animations="advanced"] #viewGraphs .sp-card:hover,
+body[data-animations="advanced"] #viewDashboard .chart-card:hover {
+    transform: translateY(-4px) !important;
+}
+@keyframes tjChartLineReveal {
+    0% { opacity: 0.12; clip-path: inset(0 100% 0 0); }
+    100% { opacity: 1; clip-path: inset(0 0 0 0); }
+}
+@keyframes tjChartBarReveal {
+    0% { opacity: 0.12; clip-path: inset(100% 0 0 0); }
+    100% { opacity: 1; clip-path: inset(0 0 0 0); }
+}
+@keyframes tjChartRadialReveal {
+    0% { opacity: 0; clip-path: circle(0% at 50% 50%); }
+    100% { opacity: 1; clip-path: circle(80% at 50% 50%); }
+}
+.tj-anim-line {
+    animation: tjChartLineReveal var(--tj-chart-anim-dur, 400ms) cubic-bezier(0.22, 1, 0.36, 1) forwards;
+    will-change: clip-path, opacity;
+}
+.tj-anim-bar {
+    animation: tjChartBarReveal var(--tj-chart-anim-dur, 400ms) cubic-bezier(0.22, 1, 0.36, 1) forwards;
+    will-change: clip-path, opacity;
+}
+.tj-anim-radial {
+    animation: tjChartRadialReveal var(--tj-chart-anim-dur, 400ms) cubic-bezier(0.22, 1, 0.36, 1) forwards;
+    will-change: clip-path, opacity;
+}
+body[data-animations="off"] .tj-anim-line,
+body[data-animations="off"] .tj-anim-bar,
+body[data-animations="off"] .tj-anim-radial {
+    animation: none !important;
+    clip-path: none !important;
+    opacity: 1 !important;
+}
 </style>
 </head>
 <body data-theme="light">
@@ -2637,6 +2935,16 @@ body[data-animations="advanced"] #viewDashboard .stat-card:hover {
         </button>
 
         <div id="metricsDashboard" class="metrics-bar">
+            <div class="metric-bubble equity-bubble" id="dashEquityBubble" data-info-title="Equity (Account Balance)" data-info-desc="Aktuální zůstatek tvého obchodního účtu. Kliknutím na tuto kartičku nebo ikonu tužky nastavíš počáteční velikost účtu pro aktivní profil." data-info-formula="Počáteční velikost účtu (Starting Balance) + celkový čistý PnL všech obchodů na účtu.">
+                <div class="icon-box total" id="dashEquityIcon"><i class="fa-solid fa-wallet"></i></div>
+                <div class="bubble-text" style="flex:1">
+                    <div class="equity-label-row">
+                        <div class="bubble-label" style="margin-bottom:0">Equity</div>
+                        <button type="button" class="equity-edit-btn" id="dashEditBalanceBtn" title="Nastavit velikost účtu"><i class="fa-solid fa-pen"></i></button>
+                    </div>
+                    <div class="bubble-value" id="dashEquity" style="margin-top:4px">$0.00</div>
+                </div>
+            </div>
             <div class="metric-bubble" data-info-title="Total Net PnL" data-info-desc="Tvůj celkový čistý zisk nebo ztráta za zvolené časové období." data-info-formula="Součet PnL (v dolarech) všech obchodů ve zvoleném filtru.">
                 <div class="icon-box neutral" id="dashPnlIcon"><i class="fa-solid fa-chart-line"></i></div>
                 <div class="bubble-text">
@@ -2649,13 +2957,6 @@ body[data-animations="advanced"] #viewDashboard .stat-card:hover {
                 <div class="bubble-text">
                     <div class="bubble-label">Avg R:R</div>
                     <div class="bubble-value" id="dashAvgRR">0.00</div>
-                </div>
-            </div>
-            <div class="metric-bubble" data-info-title="Streak (Max W / L)" data-info-desc="Nejdelší nepřerušená série ziskových obchodů (W) a nejdelší série ztrátových obchodů (L) za sebou. Pomáhá ti odhadnout možný drawdown." data-info-formula="Seřadí obchody podle data a spočítá max. počet Win / Loss v řadě (Break-Even sérii přerušuje).">
-                <div class="icon-box streak"><i class="fa-solid fa-fire"></i></div>
-                <div class="bubble-text">
-                    <div class="bubble-label">Streak (Max W / L)</div>
-                    <div class="bubble-value" id="dashCurrentStreak">0 / 0</div>
                 </div>
             </div>
             <div class="metric-bubble" data-info-title="Total Trades" data-info-desc="Celkový počet zaznamenaných obchodů ve zvoleném časovém období." data-info-formula="Počet všech obchodů (Win + Break-Even + Loss) v aktivním filtru.">
@@ -2844,23 +3145,27 @@ body[data-animations="advanced"] #viewDashboard .stat-card:hover {
 
     <div id="viewDashboard" class="view-section active-view">
         <div class="chart-card" role="region" aria-label="Performance Charts">
-          <div class="chart-timeframes">
-            <button class="timeframe-btn" data-days="7">Týden</button>
-            <button class="timeframe-btn" data-days="30">30D</button>
-            <button class="timeframe-btn" data-days="182">6M</button> 
-            <button class="timeframe-btn" data-days="365">1R</button>
-            <button class="timeframe-btn active" data-days="all">Vše</button>
-          </div>
-
-          <div class="chart-switch-wrapper">
-            <button class="chart-mode-btn" id="chartSwitchButton" aria-label="Přepnout graf">
-                <i class="fa-solid fa-chart-line" id="chartSwitchIcon"></i>
-            </button>
+          <div class="home-chart-topbar">
+            <div class="home-chart-title-wrap">
+              <span class="sp-title-icon" id="homeChartTitleIcon"><i class="fa-solid fa-chart-area"></i></span>
+              <div>
+                <div class="home-chart-title" data-i18n="home_chart_title">Cumulative P&amp;L</div>
+                <div class="home-chart-sub" id="homeChartSub">Vývoj účtu v čase od $0</div>
+              </div>
+            </div>
+            <div class="chart-timeframes">
+              <button class="timeframe-btn" data-days="7">Týden</button>
+              <button class="timeframe-btn" data-days="30">30D</button>
+              <button class="timeframe-btn" data-days="182">6M</button>
+              <button class="timeframe-btn" data-days="365">1R</button>
+              <button class="timeframe-btn active" data-days="all">Vše</button>
+            </div>
           </div>
 
           <div class="chart-canvas">
-            <canvas id="cumPnlChart" style="display: block;"></canvas>
-            <canvas id="weeklyPerfChart" style="display: none;"></canvas>
+            <div id="cumChartSlot" class="chart-slot" style="display: block;">
+              <canvas id="cumPnlChart"></canvas>
+            </div>
           </div>
         </div>
 
@@ -3512,8 +3817,96 @@ body[data-animations="advanced"] #viewDashboard .stat-card:hover {
         </div>
 
         <div class="sp-section-divider">
+            <span class="sp-section-divider-label"><i class="fa-solid fa-arrows-rotate"></i> <span data-i18n="st_sec_sync">Synchronizace účtů (Profile Sync)</span></span>
+            <span class="sp-section-divider-line"></span>
+        </div>
+
+        <div class="st-card" style="animation-delay:0.13s">
+            <div class="sp-card-header">
+                <div>
+                    <div class="sp-card-title">
+                        <span class="sp-title-icon"><i class="fa-solid fa-arrows-rotate"></i></span>
+                        <span data-i18n="st_sync_title">Automatická synchronizace profilů</span>
+                    </div>
+                    <div class="sp-card-subtitle" data-i18n="st_sync_sub">Propoj účty (např. 100k → Hlavní). Cokoliv zapíšeš na zdrojový účet se automaticky propíše i na cílový.</div>
+                </div>
+                <span class="sp-count-pill" id="stSyncCountBadge">0 aktivních</span>
+            </div>
+
+            <div class="st-sync-builder" id="stSyncBuilder">
+                <select id="stSyncSource" class="st-sync-select" aria-label="Source profile"></select>
+                <select id="stSyncDir" class="st-sync-select" aria-label="Sync direction">
+                    <option value="oneway">→ Jednosměrně</option>
+                    <option value="both">↔ Obousměrně</option>
+                </select>
+                <select id="stSyncTarget" class="st-sync-select" aria-label="Target profile"></select>
+                <button type="button" class="st-btn primary" id="stAddSyncBtn"><i class="fa-solid fa-link"></i> <span data-i18n="st_sync_add">Přidat sync</span></button>
+            </div>
+
+            <div class="st-grid-2" style="gap:12px;">
+                <div class="st-row">
+                    <div class="st-row-text">
+                        <div class="st-row-title" data-i18n="st_sync_edits">Synchronizovat i úpravy obchodů</div>
+                        <div class="st-row-desc" data-i18n="st_sync_edits_desc">Změna PnL, R:R nebo poznámky se přepíše i v propojeném účtu</div>
+                    </div>
+                    <label class="st-switch">
+                        <input type="checkbox" id="stSyncEdits">
+                        <span class="st-slider"></span>
+                    </label>
+                </div>
+                <div class="st-row">
+                    <div class="st-row-text">
+                        <div class="st-row-title" data-i18n="st_sync_deletes">Synchronizovat i smazání obchodů</div>
+                        <div class="st-row-desc" data-i18n="st_sync_deletes_desc">Smazání obchodu smaže i jeho kopii v propojeném účtu</div>
+                    </div>
+                    <label class="st-switch">
+                        <input type="checkbox" id="stSyncDeletes">
+                        <span class="st-slider"></span>
+                    </label>
+                </div>
+            </div>
+
+            <div class="st-sync-list" id="stSyncRulesList"></div>
+        </div>
+
+        <div class="sp-section-divider">
             <span class="sp-section-divider-label"><i class="fa-solid fa-bullseye"></i> <span data-i18n="st_sec_presets">Obchodní pravidla &amp; Presety</span></span>
             <span class="sp-section-divider-line"></span>
+        </div>
+
+        <div class="st-card" style="animation-delay:0.135s; margin-bottom:24px;">
+            <div class="sp-card-header">
+                <div>
+                    <div class="sp-card-title">
+                        <span class="sp-title-icon pos"><i class="fa-solid fa-wallet"></i></span>
+                        <span data-i18n="st_acc_size_title">Velikost účtu (Starting Balance)</span>
+                    </div>
+                    <div class="sp-card-subtitle" data-i18n="st_acc_size_sub">Nastav počáteční kapitál pro aktivní profil — z něj se automaticky počítá tvoje Equity na úvodní stránce</div>
+                </div>
+                <span class="sp-badge pos" id="stAccEquityBadge">Equity: $0.00</span>
+            </div>
+
+            <div class="st-input-row" style="max-width:460px;">
+                <input type="number" min="0" step="100" id="stAccBalInput" class="st-input" placeholder="50000">
+                <button type="button" class="st-btn primary" id="stAccBalSaveBtn"><i class="fa-solid fa-check"></i> <span data-i18n="st_apply">Použít</span></button>
+            </div>
+
+            <div class="st-chips" id="stAccBalQuickPresets">
+                <button type="button" class="st-btn sm" data-bal="0">$0</button>
+                <button type="button" class="st-btn sm" data-bal="10000">$10k</button>
+                <button type="button" class="st-btn sm" data-bal="25000">$25k</button>
+                <button type="button" class="st-btn sm" data-bal="50000">$50k</button>
+                <button type="button" class="st-btn sm" data-bal="100000">$100k</button>
+                <button type="button" class="st-btn sm" data-bal="150000">$150k</button>
+                <button type="button" class="st-btn sm" data-bal="200000">$200k</button>
+            </div>
+
+            <div class="st-row">
+                <div class="st-row-text">
+                    <div class="st-row-title" id="stAccBalProfileTitle">Aktivní profil: Default</div>
+                    <div class="st-row-desc" id="stAccBalSummaryDesc">Počáteční kapitál: $0.00 + All-Time PnL: +$0.00 = Equity: $0.00</div>
+                </div>
+            </div>
         </div>
 
         <div class="st-grid-2">
@@ -3806,6 +4199,7 @@ body[data-animations="advanced"] #viewDashboard .stat-card:hover {
             </div>
         </div>
 
+        <div id="modalSyncBadge" class="modal-sync-badge" style="display:none"></div>
         <button class="btn-save" id="saveDayTrade">CREATE TRADE</button>
       </div>
 
@@ -3820,6 +4214,25 @@ body[data-animations="advanced"] #viewDashboard .stat-card:hover {
   </div>
   <div id="statInfoTooltip" class="stat-info-tooltip" role="tooltip" aria-hidden="true"></div>
   <div id="grMetricPopover" class="gr-metric-popover" role="tooltip" aria-hidden="true"></div>
+  <div id="equityPopover" class="equity-popover" role="dialog" aria-label="Account Size">
+      <div class="eq-pop-head">
+          <span class="eq-pop-title" id="eqPopTitle">Velikost účtu (Starting Balance)</span>
+          <button type="button" class="eq-pop-close" id="eqPopCloseBtn"><i class="fa-solid fa-xmark"></i></button>
+      </div>
+      <div class="st-row-desc" id="eqPopProfileSub">Aktivní profil: Default</div>
+      <div class="st-input-row">
+          <input type="number" min="0" step="100" id="eqPopInput" class="st-input" placeholder="e.g. 50000">
+          <button type="button" class="st-btn primary" id="eqPopSaveBtn"><i class="fa-solid fa-check"></i></button>
+      </div>
+      <div class="eq-pop-presets" id="eqPopPresets">
+          <button type="button" class="eq-pop-preset" data-bal="10000">$10k</button>
+          <button type="button" class="eq-pop-preset" data-bal="25000">$25k</button>
+          <button type="button" class="eq-pop-preset" data-bal="50000">$50k</button>
+          <button type="button" class="eq-pop-preset" data-bal="100000">$100k</button>
+          <button type="button" class="eq-pop-preset" data-bal="150000">$150k</button>
+          <button type="button" class="eq-pop-preset" data-bal="200000">$200k</button>
+      </div>
+  </div>
   <div id="stToast" class="st-toast" role="status" aria-live="polite"></div>
   <script>
 /* =====================================
@@ -3848,6 +4261,9 @@ function getDefaultSettings() {
         radarColor: null,
         homeChartColor: null,
         dayBrightness: 100,
+        profileSyncs: [],
+        syncEdits: true,
+        syncDeletes: true,
         symbols: JSON.parse(JSON.stringify(DEFAULT_SYMBOLS)),
         tags: [...DEFAULT_TAGS],
         riskPresets: [...DEFAULT_RISK_PRESETS],
@@ -3873,6 +4289,9 @@ function loadAppSettings() {
             if (!Array.isArray(appSettings.tags)) appSettings.tags = [...DEFAULT_TAGS];
             if (!Array.isArray(appSettings.riskPresets)) appSettings.riskPresets = [...DEFAULT_RISK_PRESETS];
             if (!Array.isArray(appSettings.rrPresets)) appSettings.rrPresets = [...DEFAULT_RR_PRESETS];
+            if (!Array.isArray(appSettings.profileSyncs)) appSettings.profileSyncs = [];
+            if (typeof appSettings.syncEdits !== 'boolean') appSettings.syncEdits = true;
+            if (typeof appSettings.syncDeletes !== 'boolean') appSettings.syncDeletes = true;
         }
     } catch (e) {
         appSettings = def;
@@ -3939,6 +4358,231 @@ function saveTrades(){
     if (!currentProfileId) return;
     localStorage.setItem(STORAGE_PREFIX + currentProfileId, JSON.stringify(trades)); 
 }
+
+function getProfileNameById(id) {
+    const p = profiles.find(x => x.id === id);
+    return p ? p.name : 'Unknown';
+}
+
+function getActiveProfile() {
+    return profiles.find(p => p.id === currentProfileId) || null;
+}
+
+function getProfileInitialBalance(profileId) {
+    const p = profiles.find(x => x.id === (profileId || currentProfileId));
+    const v = Number(p && p.initialBalance);
+    return isNaN(v) ? 0 : v;
+}
+
+function fmtBalance(v) {
+    const num = Number(v) || 0;
+    const absStr = Math.abs(num).toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+    return (num < 0 ? '-$' : '$') + absStr;
+}
+
+function fmtShortBalance(v) {
+    const num = Number(v) || 0;
+    if (num <= 0) return '';
+    if (num >= 1000 && num % 1000 === 0) return `$${num / 1000}k`;
+    return `$${num.toLocaleString('en-US')}`;
+}
+
+function setProfileInitialBalance(profileId, amount) {
+    const num = Math.max(0, Number(amount));
+    if (isNaN(num)) return;
+    const p = profiles.find(x => x.id === (profileId || currentProfileId));
+    if (!p) return;
+    p.initialBalance = Math.round(num * 100) / 100;
+    localStorage.setItem(PROFILES_KEY, JSON.stringify(profiles));
+    updateStats();
+    if (currentView === 'settings') renderSettingsAccountBalanceUI();
+    showSettingsToast(
+        appSettings.language === 'en'
+            ? `Starting balance for "${p.name}" set to ${fmtBalance(p.initialBalance)}`
+            : `Velikost účtu "${p.name}" nastavena na ${fmtBalance(p.initialBalance)}`
+    );
+}
+
+
+function getSyncTargetProfileIds(originProfileId) {
+    const rules = (appSettings.profileSyncs || []).filter(r => r && r.enabled !== false);
+    const validIds = new Set(profiles.map(p => p.id));
+    const visited = new Set([originProfileId]);
+    const queue = [originProfileId];
+    const targets = [];
+
+    while (queue.length > 0) {
+        const curId = queue.shift();
+        rules.forEach(r => {
+            let nextId = null;
+            if (r.sourceId === curId && validIds.has(r.targetId)) {
+                nextId = r.targetId;
+            } else if (r.direction === 'both' && r.targetId === curId && validIds.has(r.sourceId)) {
+                nextId = r.sourceId;
+            }
+            if (nextId && !visited.has(nextId)) {
+                visited.add(nextId);
+                targets.push(nextId);
+                queue.push(nextId);
+            }
+        });
+    }
+    return targets;
+}
+
+function getTradeSyncFingerprint(t) {
+    return [
+        t.date || '', t.symbol || '', (t.dir || '').toLowerCase(),
+        Number(t.pnl || 0), t.rr ?? '', t.risk ?? '',
+        (t.right || '').trim(), (t.mistakes || '').trim(), (t.notes || '').trim()
+    ].join('|');
+}
+
+function propagateTradeCreate(originProfileId, sourceTrade) {
+    const targets = getSyncTargetProfileIds(originProfileId);
+    if (targets.length === 0) return 0;
+    if (!sourceTrade.syncGroupId) {
+        sourceTrade.syncGroupId = uid();
+        saveTrades();
+    }
+    let syncedProfiles = 0;
+    targets.forEach(tid => {
+        let arr = [];
+        try { arr = JSON.parse(localStorage.getItem(STORAGE_PREFIX + tid) || '[]'); } catch (e) { arr = []; }
+        if (!Array.isArray(arr)) arr = [];
+        const exists = arr.some(x => x.syncGroupId && x.syncGroupId === sourceTrade.syncGroupId);
+        if (!exists) {
+            const copy = Object.assign({}, sourceTrade, { id: uid(), syncedFrom: originProfileId });
+            arr.push(copy);
+            localStorage.setItem(STORAGE_PREFIX + tid, JSON.stringify(arr));
+            syncedProfiles++;
+        }
+    });
+    return syncedProfiles;
+}
+
+function propagateTradeUpdate(originProfileId, updatedTrade) {
+    if (!appSettings.syncEdits || !updatedTrade || !updatedTrade.syncGroupId) return 0;
+    const targets = getSyncTargetProfileIds(originProfileId);
+    if (targets.length === 0) return 0;
+    let updatedProfiles = 0;
+    targets.forEach(tid => {
+        let arr = [];
+        try { arr = JSON.parse(localStorage.getItem(STORAGE_PREFIX + tid) || '[]'); } catch (e) { return; }
+        if (!Array.isArray(arr)) return;
+        let changed = false;
+        arr.forEach(x => {
+            if (x.syncGroupId && x.syncGroupId === updatedTrade.syncGroupId) {
+                x.date = updatedTrade.date;
+                x.pnl = updatedTrade.pnl;
+                x.dir = updatedTrade.dir;
+                x.symbol = updatedTrade.symbol;
+                x.rr = updatedTrade.rr;
+                x.risk = updatedTrade.risk;
+                x.right = updatedTrade.right;
+                x.mistakes = updatedTrade.mistakes;
+                x.notes = updatedTrade.notes;
+                x.image = updatedTrade.image;
+                changed = true;
+            }
+        });
+        if (changed) {
+            localStorage.setItem(STORAGE_PREFIX + tid, JSON.stringify(arr));
+            updatedProfiles++;
+        }
+    });
+    return updatedProfiles;
+}
+
+function propagateTradeDelete(originProfileId, deletedTrades) {
+    if (!appSettings.syncDeletes || !Array.isArray(deletedTrades) || deletedTrades.length === 0) return 0;
+    const groupIds = new Set(deletedTrades.map(t => t && t.syncGroupId).filter(Boolean));
+    if (groupIds.size === 0) return 0;
+    const targets = getSyncTargetProfileIds(originProfileId);
+    if (targets.length === 0) return 0;
+    let affectedProfiles = 0;
+    targets.forEach(tid => {
+        let arr = [];
+        try { arr = JSON.parse(localStorage.getItem(STORAGE_PREFIX + tid) || '[]'); } catch (e) { return; }
+        if (!Array.isArray(arr)) return;
+        const nextArr = arr.filter(x => !x.syncGroupId || !groupIds.has(x.syncGroupId));
+        if (nextArr.length !== arr.length) {
+            localStorage.setItem(STORAGE_PREFIX + tid, JSON.stringify(nextArr));
+            affectedProfiles++;
+        }
+    });
+    return affectedProfiles;
+}
+
+function syncOneDirectionExisting(fromId, toId) {
+    let fromArr = [];
+    let toArr = [];
+    try { fromArr = JSON.parse(localStorage.getItem(STORAGE_PREFIX + fromId) || '[]'); } catch (e) { fromArr = []; }
+    try { toArr = JSON.parse(localStorage.getItem(STORAGE_PREFIX + toId) || '[]'); } catch (e) { toArr = []; }
+    if (!Array.isArray(fromArr)) fromArr = [];
+    if (!Array.isArray(toArr)) toArr = [];
+
+    const existingGroups = new Set(toArr.map(x => x.syncGroupId).filter(Boolean));
+    const existingPrints = new Set(toArr.map(getTradeSyncFingerprint));
+    let fromChanged = false;
+    let added = 0;
+
+    fromArr.forEach(t => {
+        if (!t.syncGroupId) {
+            t.syncGroupId = uid();
+            fromChanged = true;
+        }
+        const fp = getTradeSyncFingerprint(t);
+        if (!existingGroups.has(t.syncGroupId) && !existingPrints.has(fp)) {
+            const copy = Object.assign({}, t, { id: uid(), syncedFrom: fromId });
+            toArr.push(copy);
+            existingGroups.add(t.syncGroupId);
+            existingPrints.add(fp);
+            added++;
+        }
+    });
+
+    if (fromChanged) {
+        localStorage.setItem(STORAGE_PREFIX + fromId, JSON.stringify(fromArr));
+        if (fromId === currentProfileId) trades = fromArr;
+    }
+    if (added > 0) {
+        localStorage.setItem(STORAGE_PREFIX + toId, JSON.stringify(toArr));
+        if (toId === currentProfileId) trades = toArr;
+    }
+    return added;
+}
+
+function syncExistingTradesForRule(rule) {
+    if (!rule) return;
+    let totalAdded = syncOneDirectionExisting(rule.sourceId, rule.targetId);
+    if (rule.direction === 'both') {
+        totalAdded += syncOneDirectionExisting(rule.targetId, rule.sourceId);
+    }
+    loadTradesForCurrentProfile();
+    refreshAll();
+    const isEn = appSettings.language === 'en';
+    if (totalAdded > 0) {
+        showSettingsToast(isEn ? `Synced ${totalAdded} existing trade(s)!` : `Synchronizováno ${totalAdded} existujících obchodů!`);
+    } else {
+        showSettingsToast(isEn ? 'All trades are already synced' : 'Všechny obchody už jsou synchronizované');
+    }
+}
+
+function updateModalSyncBadge() {
+    const badge = document.getElementById('modalSyncBadge');
+    if (!badge) return;
+    const targets = getSyncTargetProfileIds(currentProfileId);
+    if (targets.length === 0) {
+        badge.style.display = 'none';
+        return;
+    }
+    const names = targets.map(getProfileNameById).join(', ');
+    const isEn = appSettings.language === 'en';
+    badge.style.display = 'flex';
+    badge.innerHTML = `<i class="fa-solid fa-arrows-rotate"></i><span>${isEn ? 'Auto-sync active →' : 'Auto-sync aktivní →'} <b>${names}</b></span>`;
+}
+
 ensureProfilesInitialized();
 loadTradesForCurrentProfile();
 
@@ -3958,9 +4602,9 @@ const weekColumn = document.querySelector('.week-column');
 const recentList = document.getElementById('recentList');
 
 /* DASHBOARD METRIC ELEMENTS */
+const dashEquityEl = document.getElementById('dashEquity');
 const dashTotalPnlEl = document.getElementById('dashTotalPnl');
 const dashAvgRREl = document.getElementById('dashAvgRR');
-const dashCurrentStreakEl = document.getElementById('dashCurrentStreak');
 const dashTotalTradesEl = document.getElementById('dashTotalTrades');
 
 /* JOURNAL METRIC ELEMENTS */
@@ -4009,16 +4653,71 @@ let chartRenderRaf = null;
 function getFreshCanvas(id, displayStyle) {
     const old = document.getElementById(id);
     if (!old || !old.parentNode) return null;
+    const parent = old.parentNode;
     if (typeof Chart !== 'undefined' && typeof Chart.getChart === 'function') {
         const existing = Chart.getChart(old);
-        if (existing) existing.destroy();
+        if (existing) {
+            try { existing.stop(); } catch (e) {}
+            try { existing.destroy(); } catch (e) {}
+        }
     }
     const fresh = document.createElement('canvas');
     fresh.id = id;
-    if (displayStyle !== undefined) fresh.style.display = displayStyle;
-    else if (old.style.display) fresh.style.display = old.style.display;
-    old.parentNode.replaceChild(fresh, old);
+    fresh.style.display = displayStyle !== undefined ? displayStyle : (old.style.display || 'block');
+    parent.replaceChild(fresh, old);
+    void parent.offsetHeight;
     return fresh;
+}
+
+function animateChartCanvas(canvas, kind = 'line') {
+    if (!canvas || !canvas.isConnected) return;
+    if (appSettings.animations === 'off') {
+        canvas.classList.remove('tj-anim-line', 'tj-anim-bar', 'tj-anim-radial');
+        return;
+    }
+    const cls = kind === 'bar' ? 'tj-anim-bar' : (kind === 'radial' ? 'tj-anim-radial' : 'tj-anim-line');
+    if (canvas._tjAnimTimer) {
+        clearTimeout(canvas._tjAnimTimer);
+        canvas._tjAnimTimer = null;
+    }
+    canvas.classList.remove('tj-anim-line', 'tj-anim-bar', 'tj-anim-radial');
+    void canvas.offsetWidth;
+    canvas.classList.add(cls);
+    const durMs = appSettings.animations === 'advanced' ? 680 : 440;
+    const cleanup = () => {
+        canvas.classList.remove('tj-anim-line', 'tj-anim-bar', 'tj-anim-radial');
+        if (canvas._tjAnimTimer) {
+            clearTimeout(canvas._tjAnimTimer);
+            canvas._tjAnimTimer = null;
+        }
+    };
+    canvas.addEventListener('animationend', cleanup, { once: true });
+    canvas._tjAnimTimer = setTimeout(cleanup, durMs);
+}
+
+function ensureChartVisible(getChartFn, retries = 3) {
+    const checkNow = (leftRetries) => {
+        const ch = getChartFn();
+        if (!ch || !ch.canvas || !ch.canvas.isConnected) return;
+        const parent = ch.canvas.parentElement;
+        if (!parent) return;
+        const pw = Math.floor(parent.clientWidth);
+        const ph = Math.floor(parent.clientHeight);
+        if (pw <= 0 || ph <= 0) {
+            if (leftRetries > 0) {
+                requestAnimationFrame(() => checkNow(leftRetries - 1));
+            }
+            return;
+        }
+        const needsResize = ch.width <= 0 || ch.height <= 0 || ch.canvas.width <= 0 || ch.canvas.height <= 0 || Math.abs(ch.width - pw) > 4 || Math.abs(ch.height - ph) > 4;
+        if (needsResize) {
+            try {
+                ch.resize(pw, ph);
+                ch.update('none');
+            } catch (e) {}
+        }
+    };
+    requestAnimationFrame(() => checkNow(retries));
 }
 function destroyDashboardCharts() {
     if (cumChart) { try { cumChart.destroy(); } catch(e){} cumChart = null; }
@@ -4048,9 +4747,7 @@ const statDayWinDetailEl = document.getElementById('statDayWinDetail');
 const statAvgWinLossRatioEl = document.getElementById('statAvgWinLossRatio');
 const statAvgWinLabelEl = document.getElementById('statAvgWinLabel');
 const statAvgLossLabelEl = document.getElementById('statAvgLossLabel');
-const chartSwitchButton = document.getElementById('chartSwitchButton'); 
-const chartSwitchIcon = document.getElementById('chartSwitchIcon');
-// cumPnlChart and weeklyPerfChart are queried dynamically via document.getElementById
+// cumPnlChart is queried dynamically via document.getElementById
 const themeIcon = document.getElementById('themeIcon');
 
 const menuBtn = document.getElementById('menuBtn');
@@ -4134,150 +4831,419 @@ function getFilteredTrades() {
     CHART FUNCTIONS
     =====================================
 */
-function initChart() {
+function isoToDayNum(iso) {
+    if (!iso) return null;
+    const parts = String(iso).split('-').map(Number);
+    if (parts.length !== 3 || parts.some(isNaN)) return null;
+    return Math.floor(Date.UTC(parts[0], parts[1] - 1, parts[2]) / 86400000);
+}
+
+function formatDayNumTick(dayNum, showYear) {
+    const d = new Date(Math.round(dayNum) * 86400000);
+    const day = d.getUTCDate();
+    const mon = d.getUTCMonth() + 1;
+    if (showYear) {
+        const yr = String(d.getUTCFullYear()).slice(-2);
+        return `${day}.${mon}.${yr}`;
+    }
+    return `${day}.${mon}.`;
+}
+
+function formatIsoFullDate(iso) {
+    if (!iso) return '';
+    const parts = String(iso).split('-').map(Number);
+    if (parts.length !== 3 || parts.some(isNaN)) return iso;
+    return `${parts[2]}. ${parts[1]}. ${parts[0]}`;
+}
+
+function calcNiceSymmetricBound(maxAbs) {
+    if (!maxAbs || maxAbs <= 0) return 100;
+    const raw = maxAbs * 1.22;
+    const exp = Math.floor(Math.log10(raw));
+    const mag = Math.pow(10, exp);
+    const niceMults = [1, 1.2, 1.5, 2, 2.5, 3, 4, 5, 6, 8, 10];
+    for (const mult of niceMults) {
+        const cand = Math.round(mult * mag * 1000) / 1000;
+        if (cand >= raw) return cand;
+    }
+    return 10 * mag;
+}
+
+function formatYAxisUsd(v) {
+    const num = Math.round(Number(v) * 100) / 100;
+    if (Math.abs(num) < 0.005) return '$0';
+    const absVal = Math.abs(num);
+    const sign = num > 0 ? '+' : '-';
+    const formatted = absVal >= 1000
+        ? absVal.toLocaleString('en-US', { maximumFractionDigits: absVal % 1 === 0 ? 0 : 1 })
+        : (absVal % 1 === 0 ? String(absVal) : absVal.toFixed(1));
+    return `${sign}$${formatted}`;
+}
+
+function computeCumPnlData() {
+    const filteredTrades = getFilteredTrades();
+    const dailyPnL = {};
+    const dailyCount = {};
+    filteredTrades.forEach(t => {
+        if (!t.date) return;
+        const dn = isoToDayNum(t.date);
+        if (dn === null) return;
+        dailyPnL[t.date] = (dailyPnL[t.date] || 0) + Number(t.pnl || 0);
+        dailyCount[t.date] = (dailyCount[t.date] || 0) + 1;
+    });
+
+    const sortedDates = Object.keys(dailyPnL).sort();
+    const points = [];
+    let cumulative = 0;
+    let maxAbs = 0;
+
+    if (sortedDates.length === 0) {
+        const now = new Date();
+        const todayNum = Math.floor(Date.UTC(now.getFullYear(), now.getMonth(), now.getDate()) / 86400000);
+        return {
+            points: [],
+            xMin: todayNum - 6,
+            xMax: todayNum,
+            yBound: 100,
+            showYear: false,
+            tradeDaysCount: 0,
+            netTotal: 0
+        };
+    }
+
+    const firstDay = isoToDayNum(sortedDates[0]);
+    const lastDay = isoToDayNum(sortedDates[sortedDates.length - 1]);
+    const spanDays = Math.max(0, lastDay - firstDay);
+    const originGap = spanDays === 0 ? 1 : (spanDays <= 18 ? 1 : Math.max(1, Math.round(spanDays * 0.045)));
+    const originX = firstDay - originGap;
+
+    // Origin anchor right on the $0 center baseline (no bubble shown)
+    points.push({
+        x: originX,
+        y: 0,
+        isOrigin: true,
+        dateIso: null,
+        dailyPnl: 0,
+        count: 0
+    });
+
+    sortedDates.forEach(date => {
+        const dPnl = Math.round(dailyPnL[date] * 100) / 100;
+        cumulative = Math.round((cumulative + dPnl) * 100) / 100;
+        if (Math.abs(cumulative) > maxAbs) maxAbs = Math.abs(cumulative);
+        points.push({
+            x: isoToDayNum(date),
+            y: cumulative,
+            isOrigin: false,
+            dateIso: date,
+            dailyPnl: dPnl,
+            count: dailyCount[date]
+        });
+    });
+
+    const totalRange = Math.max(1, lastDay - originX);
+    const rightPad = Math.max(0.5, totalRange * 0.045);
+
+    return {
+        points,
+        xMin: originX,
+        xMax: lastDay + rightPad,
+        yBound: calcNiceSymmetricBound(maxAbs),
+        showYear: spanDays > 270,
+        tradeDaysCount: sortedDates.length,
+        netTotal: cumulative
+    };
+}
+
+const homeBaselineChartPlugin = {
+    id: 'homeBaselineChartPlugin',
+    beforeDatasetsDraw(chart) {
+        const { ctx, chartArea, scales } = chart;
+        if (!chartArea || !scales || !scales.y) return;
+        const st = chart.$homeState || {};
+        const yZero = scales.y.getPixelForValue(0);
+        if (yZero >= chartArea.top && yZero <= chartArea.bottom) {
+            ctx.save();
+            ctx.beginPath();
+            ctx.setLineDash([6, 5]);
+            ctx.lineWidth = 1.5;
+            ctx.strokeStyle = st.isDark ? 'rgba(255, 255, 255, 0.28)' : 'rgba(15, 23, 36, 0.22)';
+            ctx.moveTo(chartArea.left, yZero);
+            ctx.lineTo(chartArea.right, yZero);
+            ctx.stroke();
+            ctx.restore();
+        }
+    },
+    afterDatasetsDraw(chart) {
+        const active = chart.tooltip && chart.tooltip._active && chart.tooltip._active.length
+            ? chart.tooltip._active[0]
+            : null;
+        if (!active || !active.element) return;
+        const raw = chart.data.datasets[0]?.data?.[active.index];
+        if (raw && raw.isOrigin) return;
+        const { ctx, chartArea } = chart;
+        const xPos = active.element.x;
+        if (xPos < chartArea.left || xPos > chartArea.right) return;
+        const st = chart.$homeState || {};
+        ctx.save();
+        ctx.beginPath();
+        ctx.setLineDash([4, 4]);
+        ctx.lineWidth = 1.25;
+        ctx.strokeStyle = st.isDark ? 'rgba(255, 255, 255, 0.24)' : 'rgba(15, 23, 36, 0.18)';
+        ctx.moveTo(xPos, chartArea.top);
+        ctx.lineTo(xPos, chartArea.bottom);
+        ctx.stroke();
+        ctx.restore();
+    }
+};
+
+function initChart(playAnim = true) {
+    if (typeof Chart === 'undefined') return;
+    const cSlot = document.getElementById('cumChartSlot');
+    if (cSlot) cSlot.style.display = 'block';
+
+    const { points, xMin, xMax, yBound, showYear, tradeDaysCount, netTotal } = computeCumPnlData();
+    const isDark = document.body.dataset.theme === 'dark';
+    const isEn = appSettings.language === 'en';
+    const hasCustomHomeColor = !!(appSettings.homeChartColor && /^#[0-9a-f]{3,6}$/i.test(appSettings.homeChartColor));
+    const upCol = hasCustomHomeColor ? appSettings.homeChartColor : (getCssVar('--positive') || (isDark ? '#34D399' : '#16A34A'));
+    const downCol = getCssVar('--negative') || (isDark ? '#ff7b7b' : '#DC2626');
+    const beCol = getNeutralColor() || '#9333ea';
+    const mutedColor = getCssVar('--muted') || '#6b7280';
+    const textColor = getCssVar('--text') || (isDark ? '#f1f1f3' : '#0f1724');
+    const gridColor = isDark ? 'rgba(255, 255, 255, 0.07)' : 'rgba(15, 23, 36, 0.06)';
+    const pointBgBorder = isDark ? '#242331' : '#ffffff';
+
+    const titleIcon = document.getElementById('homeChartTitleIcon');
+    if (titleIcon) {
+        titleIcon.className = 'sp-title-icon' + (netTotal > 0 ? ' pos' : (netTotal < 0 ? ' neg' : ''));
+    }
+    const subEl = document.getElementById('homeChartSub');
+    if (subEl) {
+        if (tradeDaysCount === 0) {
+            subEl.textContent = isEn ? 'Time-scaled equity curve centered at $0' : 'Vývoj účtu v čase s nulovou osou uprostřed';
+        } else {
+            subEl.textContent = isEn
+                ? `${tradeDaysCount} trading ${tradeDaysCount === 1 ? 'day' : 'days'} • proportional date timeline`
+                : `${tradeDaysCount} ${tradeDaysCount === 1 ? 'obchodní den' : (tradeDaysCount >= 2 && tradeDaysCount <= 4 ? 'obchodní dny' : 'obchodních dnů')} • reálné časové rozestupy`;
+        }
+    }
+
+    const nextState = { upCol, downCol, beCol, isDark, showYear, yBound, textColor, mutedColor, pointBgBorder };
+
+    if (cumChart && cumChart.canvas && cumChart.canvas.isConnected) {
+        cumChart.$homeState = nextState;
+        cumChart.data.datasets[0].data = points;
+        cumChart.options.scales.x.min = xMin;
+        cumChart.options.scales.x.max = xMax;
+        cumChart.options.scales.x.ticks.color = mutedColor;
+        cumChart.options.scales.x.grid.color = gridColor;
+        cumChart.options.scales.y.min = -yBound;
+        cumChart.options.scales.y.max = yBound;
+        cumChart.options.scales.y.ticks.stepSize = yBound / 2;
+        cumChart.options.scales.y.grid.color = (ctx) => (ctx.tick && ctx.tick.value === 0 ? 'transparent' : gridColor);
+        Object.assign(cumChart.options.plugins.tooltip, getGraphsChartTooltipStyle());
+        cumChart.update('none');
+        ensureChartVisible(() => cumChart);
+        if (playAnim) animateChartCanvas(cumChart.canvas, 'line');
+        return;
+    }
+
     if (cumChart) { try { cumChart.destroy(); } catch(e){} cumChart = null; }
     const canvas = getFreshCanvas('cumPnlChart', 'block');
-    if (!canvas || typeof Chart === 'undefined') return;
-    const accentColor = getHomeChartColor();
-    const mutedColor = getCssVar('--muted') || '#6b7280';
-    const borderColor = getCssVar('--border-light') || 'rgba(0,0,0,0.04)';
+    if (!canvas) return;
+
+    const makeSplitStroke = (ctx) => {
+        const { chart } = ctx;
+        const st = chart.$homeState || nextState;
+        const { ctx: c, chartArea, scales } = chart;
+        if (!chartArea || !scales || !scales.y) return st.upCol;
+        const top = chartArea.top;
+        const bottom = chartArea.bottom;
+        const h = bottom - top;
+        if (h <= 0) return st.upCol;
+        const yZero = scales.y.getPixelForValue(0);
+        const stop = Math.max(0, Math.min(1, (yZero - top) / h));
+        const grad = c.createLinearGradient(0, top, 0, bottom);
+        grad.addColorStop(0, st.upCol);
+        grad.addColorStop(stop, st.upCol);
+        grad.addColorStop(stop, st.downCol);
+        grad.addColorStop(1, st.downCol);
+        return grad;
+    };
+
+    const makeSplitFill = (ctx) => {
+        const { chart } = ctx;
+        const st = chart.$homeState || nextState;
+        const { ctx: c, chartArea, scales } = chart;
+        if (!chartArea || !scales || !scales.y) return 'transparent';
+        const top = chartArea.top;
+        const bottom = chartArea.bottom;
+        const h = bottom - top;
+        if (h <= 0) return 'transparent';
+        const yZero = scales.y.getPixelForValue(0);
+        const stop = Math.max(0, Math.min(1, (yZero - top) / h));
+        const uRgb = hexToRgb(st.upCol);
+        const dRgb = hexToRgb(st.downCol);
+        const topAlpha = st.isDark ? 0.34 : 0.26;
+        const botAlpha = st.isDark ? 0.34 : 0.26;
+        const grad = c.createLinearGradient(0, top, 0, bottom);
+        grad.addColorStop(0, `rgba(${uRgb.r}, ${uRgb.g}, ${uRgb.b}, ${topAlpha})`);
+        grad.addColorStop(stop, `rgba(${uRgb.r}, ${uRgb.g}, ${uRgb.b}, 0.02)`);
+        grad.addColorStop(stop, `rgba(${dRgb.r}, ${dRgb.g}, ${dRgb.b}, 0.02)`);
+        grad.addColorStop(1, `rgba(${dRgb.r}, ${dRgb.g}, ${dRgb.b}, ${botAlpha})`);
+        return grad;
+    };
 
     cumChart = new Chart(canvas, {
         type: 'line',
+        plugins: [homeBaselineChartPlugin],
         data: {
-            labels: [],
             datasets: [{
                 label: 'Cumulative PnL ($)',
-                data: [],
-                borderColor: accentColor,
-                backgroundColor: (() => { const c = hexToRgb(accentColor); return `rgba(${c.r}, ${c.g}, ${c.b}, 0.10)`; })(), 
-                fill: true,
-                tension: 0.4,
-                borderWidth: 3, 
-                pointRadius: 3, 
-                pointHoverRadius: 5 
+                data: points,
+                borderColor: makeSplitStroke,
+                backgroundColor: makeSplitFill,
+                fill: 'origin',
+                cubicInterpolationMode: 'monotone',
+                tension: 0.26,
+                borderWidth: 3,
+                borderCapStyle: 'round',
+                borderJoinStyle: 'round',
+                pointRadius: (ctx) => {
+                    const r = ctx.raw;
+                    if (!r || r.isOrigin) return 0;
+                    const realCount = Math.max(1, (ctx.chart.data.datasets[0].data.length || 1) - 1);
+                    return realCount > 60 ? 3 : (realCount > 25 ? 4.2 : 5.5);
+                },
+                pointHoverRadius: (ctx) => (ctx.raw && ctx.raw.isOrigin ? 0 : 8),
+                pointHitRadius: (ctx) => (ctx.raw && ctx.raw.isOrigin ? 0 : 18),
+                pointBackgroundColor: (ctx) => {
+                    const r = ctx.raw;
+                    const st = ctx.chart.$homeState || nextState;
+                    if (!r || r.isOrigin) return 'transparent';
+                    if (r.y > 0) return st.upCol;
+                    if (r.y < 0) return st.downCol;
+                    return st.beCol;
+                },
+                pointBorderColor: (ctx) => {
+                    const st = ctx.chart.$homeState || nextState;
+                    return (ctx.raw && ctx.raw.isOrigin) ? 'transparent' : st.pointBgBorder;
+                },
+                pointBorderWidth: (ctx) => (ctx.raw && ctx.raw.isOrigin ? 0 : 2.5),
+                pointHoverBorderWidth: 3
             }]
         },
         options: {
-            responsive: true, maintainAspectRatio: false,
+            responsive: true,
+            maintainAspectRatio: false,
+            interaction: {
+                mode: 'nearest',
+                axis: 'x',
+                intersect: false
+            },
             scales: {
-                x: { ticks: { color: mutedColor }, grid: { color: borderColor } },
-                y: { ticks: { color: mutedColor }, grid: { color: borderColor } }
+                x: {
+                    type: 'linear',
+                    min: xMin,
+                    max: xMax,
+                    border: { display: false },
+                    grid: { color: gridColor, drawTicks: false },
+                    afterBuildTicks: (axis) => {
+                        const minV = Math.ceil(axis.min);
+                        const maxV = Math.floor(axis.max);
+                        const total = Math.max(1, maxV - minV);
+                        const niceSteps = [1, 2, 3, 5, 7, 10, 14, 21, 30, 60, 90, 180, 365];
+                        const step = niceSteps.find(s => total / s <= 7) || Math.ceil(total / 7);
+                        const ticks = [];
+                        for (let v = minV; v <= maxV; v += step) {
+                            ticks.push({ value: v });
+                        }
+                        if (ticks.length === 0) ticks.push({ value: minV });
+                        axis.ticks = ticks;
+                    },
+                    ticks: {
+                        color: mutedColor,
+                        padding: 8,
+                        maxRotation: 0,
+                        autoSkip: false,
+                        font: { family: 'Plus Jakarta Sans, Inter, sans-serif', size: 11.5, weight: 600 },
+                        callback: (val) => formatDayNumTick(val, cumChart && cumChart.$homeState ? cumChart.$homeState.showYear : showYear)
+                    }
+                },
+                y: {
+                    min: -yBound,
+                    max: yBound,
+                    border: { display: false },
+                    grid: {
+                        color: (ctx) => (ctx.tick && ctx.tick.value === 0 ? 'transparent' : gridColor),
+                        drawTicks: false
+                    },
+                    afterBuildTicks: (axis) => {
+                        const st = axis.chart.$homeState || nextState;
+                        const b = st.yBound || 100;
+                        axis.ticks = [
+                            { value: -b },
+                            { value: -b / 2 },
+                            { value: 0 },
+                            { value: b / 2 },
+                            { value: b }
+                        ];
+                    },
+                    ticks: {
+                        padding: 10,
+                        stepSize: yBound / 2,
+                        color: (ctx) => {
+                            const st = ctx.chart.$homeState || nextState;
+                            if (ctx.tick && ctx.tick.value === 0) return st.textColor;
+                            return st.mutedColor;
+                        },
+                        font: (ctx) => ({
+                            family: 'Plus Jakarta Sans, Inter, sans-serif',
+                            size: 11.5,
+                            weight: (ctx.tick && ctx.tick.value === 0) ? 800 : 600
+                        }),
+                        callback: (val) => formatYAxisUsd(val)
+                    }
+                }
             },
-            plugins: { 
+            plugins: {
                 legend: { display: false },
-                tooltip: { 
-                    mode: 'index', intersect: false,
-                    callbacks: { label: (context) => context.dataset.label + ': ' + fmtMoney(context.parsed.y) }
-                } 
+                tooltip: {
+                    ...getGraphsChartTooltipStyle(),
+                    displayColors: false,
+                    filter: (item) => !(item.raw && item.raw.isOrigin),
+                    callbacks: {
+                        title: (items) => {
+                            if (!items || !items.length) return '';
+                            const r = items[0].raw;
+                            if (!r || !r.dateIso) return '';
+                            const en = appSettings.language === 'en';
+                            const cLbl = r.count === 1 ? (en ? 'trade' : 'obchod') : (en ? 'trades' : (r.count >= 2 && r.count <= 4 ? 'obchody' : 'obchodů'));
+                            return `${formatIsoFullDate(r.dateIso)}  (${r.count} ${cLbl})`;
+                        },
+                        label: (ctx) => {
+                            const r = ctx.raw;
+                            if (!r || r.isOrigin) return '';
+                            const en = appSettings.language === 'en';
+                            return [
+                                `${en ? 'Cumulative PnL' : 'Celkový PnL'}: ${fmtMoney(r.y)}`,
+                                `${en ? 'Daily PnL' : 'Denní PnL'}: ${fmtMoney(r.dailyPnl)}`
+                            ];
+                        }
+                    }
+                }
             },
-             layout: { padding: { top: 30 } }
+            layout: { padding: { top: 8, right: 12, bottom: 2, left: 4 } }
         }
     });
+    cumChart.$homeState = nextState;
+    ensureChartVisible(() => cumChart);
+    if (playAnim) animateChartCanvas(canvas, 'line');
 }
 
 function updateChart() {
-    if (!cumChart) return;
-    const filteredTrades = getFilteredTrades(); 
-    const dailyPnL = {};
-    filteredTrades.forEach(t => {
-        if (t.date) dailyPnL[t.date] = (dailyPnL[t.date] || 0) + Number(t.pnl || 0);
-    });
-    const sortedDates = Object.keys(dailyPnL).sort();
-    let cumulative = 0;
-    const labels = [];
-    const data = [];
-    sortedDates.forEach(date => {
-        cumulative += dailyPnL[date];
-        labels.push(shortDateISO(date));
-        data.push(cumulative);
-    });
-    cumChart.data.labels = labels;
-    cumChart.data.datasets[0].data = data;
-    cumChart.update();
-}
-
-function initWeeklyPerfChart(){
-  if(weeklyPerfChart) { try { weeklyPerfChart.destroy(); } catch(e){} weeklyPerfChart = null; }
-  const canvas = getFreshCanvas('weeklyPerfChart', 'block');
-  if (!canvas || typeof Chart === 'undefined') return;
-  const positiveColor = getCssVar('--positive') || '#16A34A';
-  const negativeColor = getCssVar('--negative') || '#DC2626';
-  const mutedColor = getCssVar('--muted') || '#6b7280';
-  const borderColor = getCssVar('--border-light') || 'rgba(0,0,0,0.04)';
-
-  weeklyPerfChart = new Chart(canvas, {
-    type: 'bar', 
-    data: {
-      labels: ['Mo', 'Tu', 'We', 'Th', 'Fr'],
-      datasets: [
-        { label: 'Total Wins ($)', data: [], backgroundColor: positiveColor, barPercentage: 0.8, categoryPercentage: 0.6, borderRadius: 4 },
-        { label: 'Total Losses ($)', data: [], backgroundColor: negativeColor, barPercentage: 0.8, categoryPercentage: 0.6, borderRadius: 4 }
-      ]
-    },
-    options: {
-      responsive: true, maintainAspectRatio: false,
-      scales: {
-        x: { ticks: { color: mutedColor }, grid: { color: borderColor } },
-        y: { 
-          ticks: { color: mutedColor, callback: (value) => '$' + value.toLocaleString() }, 
-          grid: { color: borderColor }, beginAtZero: true,
-          title: { display: true, text: 'Hrubý zisk/ztráta ($)', color: mutedColor }
-        }
-      },
-      plugins: { 
-        legend: { display: true, position: 'bottom' }, 
-        tooltip: { 
-          mode: 'point', intersect: true,
-          winCounts: [], lossCounts: [], 
-          callbacks: {
-            title: (tooltipItems) => tooltipItems[0].label,
-            label: (context) => {
-                const dayIndex = context.dataIndex; 
-                const isWinDataset = context.datasetIndex === 0;
-                const value = context.parsed.y; 
-                if (isWinDataset) {
-                    const count = context.chart.options.plugins.tooltip.winCounts[dayIndex];
-                    return `Wins ${count}: ${fmtMoney(value)}`;
-                } else {
-                    const count = context.chart.options.plugins.tooltip.lossCounts[dayIndex];
-                    return `Losses ${count}: ${fmtMoney(-value)}`;
-                }
-            }
-          }
-        } 
-      },
-      layout: { padding: { top: 30 } }
-    }
-  });
-}
-
-function updateWeeklyPerfChart(){
-    if (!weeklyPerfChart) return;
-    const filteredTrades = getFilteredTrades(); 
-    const dayWinTotals = new Array(5).fill(0); 
-    const dayLossTotals = new Array(5).fill(0); 
-    const dayWinCounts = new Array(5).fill(0); 
-    const dayLossCounts = new Array(5).fill(0); 
-    
-    filteredTrades.forEach(t => {
-        const dayIndex = getDayOfWeek(t.date); 
-        if (dayIndex >= 0 && dayIndex <= 4) { 
-            const pnl = Number(t.pnl || 0);
-            if (pnl > 0) {
-                dayWinTotals[dayIndex] += pnl; 
-                dayWinCounts[dayIndex] += 1;
-            } else if (pnl < 0) {
-                dayLossTotals[dayIndex] += Math.abs(pnl); 
-                dayLossCounts[dayIndex] += 1;
-            }
-        }
-    });
-    weeklyPerfChart.options.plugins.tooltip.winCounts = dayWinCounts; 
-    weeklyPerfChart.options.plugins.tooltip.lossCounts = dayLossCounts;
-    weeklyPerfChart.data.datasets[0].data = dayWinTotals.map(pnl => Math.round(pnl * 100) / 100); 
-    weeklyPerfChart.data.datasets[1].data = dayLossTotals.map(pnl => Math.round(pnl * 100) / 100); 
-    weeklyPerfChart.update();
+    initChart(true);
 }
 
 function initGaugeChart(ctx) {
@@ -4387,6 +5353,7 @@ function renderCalendar(){
       if(confirm(`Smazat všechny ${tradesHere.length} obchody z ${iso}?`)){
         trades = trades.filter(t => t.date !== iso);
         saveTrades();
+        propagateTradeDelete(currentProfileId, tradesHere);
         refreshAll();
       }
     });
@@ -4469,6 +5436,7 @@ function renderRecent(){
       if(confirm('Smazat tento obchod?')){ 
         trades = trades.filter(x => x.id !== t.id); 
         saveTrades(); 
+        propagateTradeDelete(currentProfileId, [t]);
         refreshAll();
       } 
     });
@@ -4674,6 +5642,7 @@ function openDayModal(iso, focusTradeId = null){
   document.querySelectorAll('#riskPresetsContainer .risk-btn, #rrPresetsContainer .risk-btn').forEach(b => b.classList.remove('active'));
 
   renderDayTradesList();
+  updateModalSyncBadge();
 
   // If focusTradeId is provided, we scroll to it (expand logic handled in render)
   // But now we prefer inline editing, so main form is just for Create.
@@ -4719,6 +5688,7 @@ saveDayTradeBtn.addEventListener('click', ()=>{
   }
   const payload = {
     id: uid(),
+    syncGroupId: uid(),
     date: modalDate,
     pnl: Math.round(pnl*100)/100,
     dir: selectedDir,
@@ -4733,6 +5703,10 @@ saveDayTradeBtn.addEventListener('click', ()=>{
 
   trades.push(payload);
   saveTrades();
+  const syncedCnt = propagateTradeCreate(currentProfileId, payload);
+  if (syncedCnt > 0) {
+    showSettingsToast(appSettings.language === 'en' ? `Trade synced to ${syncedCnt} other profile(s)` : `Obchod synchronizován do ${syncedCnt} ${syncedCnt === 1 ? 'dalšího účtu' : 'dalších účtů'}`);
+  }
   refreshAll(); 
 
   // Reset fields
@@ -4949,6 +5923,7 @@ function renderDayTradesList(){
             else if(!keepOldImage) trades[tradeIdx].image = null;
             
             saveTrades();
+            propagateTradeUpdate(currentProfileId, trades[tradeIdx]);
             refreshAll();
             renderDayTradesList(); // Re-render this list
         }
@@ -4958,6 +5933,7 @@ function renderDayTradesList(){
       if(!confirm(`Opravdu smazat ${t.symbol}?`)) return;
       trades = trades.filter(x => x.id !== t.id);
       saveTrades();
+      propagateTradeDelete(currentProfileId, [t]);
       renderDayTradesList();
       refreshAll();
     });
@@ -4970,15 +5946,9 @@ function refreshAll() {
     renderCalendar();
     renderRecent();
     if (currentView === 'dashboard') {
-        if (currentMainChartMode === 'cum-pnl') {
-            if (!cumChart) initChart();
-            updateChart();
-        } else {
-            if (!weeklyPerfChart) initWeeklyPerfChart();
-            updateWeeklyPerfChart();
-        }
+        initChart(true);
     }
-    updateStats();
+    updateStats(currentView === 'dashboard');
     if(currentView === 'journaling') renderJournalingView();
     if(currentView === 'statistics') renderStatisticsView();
     if(currentView === 'settings') renderSettingsView();
@@ -5014,36 +5984,31 @@ function scheduleActiveViewRender() {
     }
     const targetView = currentView;
     chartRenderRaf = requestAnimationFrame(() => {
-        chartRenderRaf = null;
-        if (currentView !== targetView) return;
-        if (targetView === 'dashboard') {
-            dashboardChartsDirty = false;
-            renderCalendar();
-            renderRecent();
-            rebuildDashboardCharts();
-            updateStats();
-        } else if (targetView === 'graphs') {
-            renderGraphsView();
-        } else if (targetView === 'statistics') {
-            renderStatisticsView();
-        } else if (targetView === 'settings') {
-            renderSettingsView();
-        } else if (targetView === 'appearance') {
-            renderAppearanceView();
-        } else if (targetView === 'journaling') {
-            renderJournalingView();
-        }
+        chartRenderRaf = requestAnimationFrame(() => {
+            chartRenderRaf = null;
+            if (currentView !== targetView) return;
+            if (targetView === 'dashboard') {
+                dashboardChartsDirty = false;
+                renderCalendar();
+                renderRecent();
+                rebuildDashboardCharts();
+                updateStats(true);
+            } else if (targetView === 'graphs') {
+                renderGraphsView();
+            } else if (targetView === 'statistics') {
+                renderStatisticsView();
+            } else if (targetView === 'settings') {
+                renderSettingsView();
+            } else if (targetView === 'appearance') {
+                renderAppearanceView();
+            } else if (targetView === 'journaling') {
+                renderJournalingView();
+            }
+        });
     });
 }
 
 function switchView(viewName) {
-    const prevView = currentView;
-    if (prevView === 'dashboard' && viewName !== 'dashboard') {
-        destroyDashboardCharts();
-    }
-    if (prevView === 'graphs' && viewName !== 'graphs') {
-        destroyGraphsCharts();
-    }
 
     currentView = viewName;
     navItems.forEach(item => {
@@ -5304,7 +6269,7 @@ function renameProfile(id, newName){
     if (prof && prof.name !== trimmed) {
         prof.name = trimmed;
         localStorage.setItem(PROFILES_KEY, JSON.stringify(profiles));
-        if (currentView === 'settings') updateStorageUI();
+        if (currentView === 'settings') { updateStorageUI(); renderProfileSyncUI(); renderSettingsAccountBalanceUI(); }
         showSettingsToast(appSettings.language === 'en' ? `Profile renamed to "${trimmed}"` : `Profil přejmenován na "${trimmed}"`);
     }
     renderProfileMenu();
@@ -5357,6 +6322,14 @@ function renderProfileMenu(){
         item.addEventListener('click', ()=>{ switchProfile(p.id); });
         item.appendChild(nameSpan);
 
+        const shortBal = fmtShortBalance(p.initialBalance);
+        if (shortBal) {
+            const balTag = document.createElement('span');
+            balTag.className = 'profile-bal-tag';
+            balTag.textContent = shortBal;
+            item.appendChild(balTag);
+        }
+
         const actions = document.createElement('div');
         actions.className = 'profile-item-actions';
 
@@ -5402,7 +6375,12 @@ function deleteProfile(id){
     profiles = profiles.filter(p => p.id !== id);
     localStorage.setItem(PROFILES_KEY, JSON.stringify(profiles));
     localStorage.removeItem(STORAGE_PREFIX + id);
+    if (Array.isArray(appSettings.profileSyncs)) {
+        appSettings.profileSyncs = appSettings.profileSyncs.filter(r => r.sourceId !== id && r.targetId !== id);
+        saveAppSettings();
+    }
     renderProfileMenu();
+    if (currentView === 'settings') renderProfileSyncUI();
 }
 function switchProfile(id){
     currentProfileId = id;
@@ -5412,33 +6390,7 @@ function switchProfile(id){
     init();
 }
 
-chartSwitchButton.addEventListener('click', () => {
-    const newMode = currentMainChartMode === 'cum-pnl' ? 'weekly-perf' : 'cum-pnl';
-    if (currentMainChartMode === 'cum-pnl' && cumChart) { cumChart.destroy(); cumChart = null; } 
-    else if (currentMainChartMode === 'weekly-perf' && weeklyPerfChart) { weeklyPerfChart.destroy(); weeklyPerfChart = null; }
-    currentMainChartMode = newMode;
-    chartSwitchIcon.style.opacity = '0';
-    chartSwitchIcon.style.transform = 'scale(0.8)';
-    chartSwitchButton.disabled = true;
-    setTimeout(() => {
-        const cEl = document.getElementById('cumPnlChart');
-        const wEl = document.getElementById('weeklyPerfChart');
-        if (newMode === 'cum-pnl') {
-          if (wEl) wEl.style.display = 'none';
-          if (cEl) cEl.style.display = 'block';
-          initChart(); updateChart();
-          chartSwitchIcon.className = 'fa-solid fa-chart-line';
-        } else {
-          if (cEl) cEl.style.display = 'none';
-          if (wEl) wEl.style.display = 'block';
-          initWeeklyPerfChart(); updateWeeklyPerfChart();
-          chartSwitchIcon.className = 'fa-solid fa-chart-column';
-        }
-        chartSwitchIcon.style.opacity = '1';
-        chartSwitchIcon.style.transform = 'scale(1)';
-        chartSwitchButton.disabled = false;
-    }, 150);
-});
+// Home chart switch button removed — single upgraded Cumulative PnL baseline chart
 
 timeframeButtons.forEach(btn => {
   btn.addEventListener('click', () => {
@@ -5449,7 +6401,7 @@ timeframeButtons.forEach(btn => {
   });
 });
 
-function updateStats(){
+function updateStats(playMiniAnim = false){
     const filteredTrades = getFilteredTrades();
     const count = filteredTrades.length;
     const net = filteredTrades.reduce((s,t) => s + Number(t.pnl || 0), 0);
@@ -5487,6 +6439,28 @@ function updateStats(){
 
 
     // --- 1. DASHBOARD METRICS ---
+    const startBal = getProfileInitialBalance(currentProfileId);
+    const allTimeNet = trades.reduce((s, t) => s + Number(t.pnl || 0), 0);
+    const currentEquity = startBal + allTimeNet;
+
+    if (dashEquityEl) {
+        if (startBal > 0) {
+            const pctChange = (allTimeNet / startBal) * 100;
+            const pctSign = pctChange >= 0 ? '+' : '';
+            const pctColor = allTimeNet > 0 ? getCssVar('--positive') : (allTimeNet < 0 ? getCssVar('--negative') : getCssVar('--muted'));
+            dashEquityEl.innerHTML = `${fmtBalance(currentEquity)}<span class="equity-sub-pct" style="color:${pctColor}">(${pctSign}${pctChange.toFixed(2)}%)</span>`;
+        } else {
+            dashEquityEl.textContent = fmtBalance(currentEquity);
+        }
+        const eqIcon = document.getElementById('dashEquityIcon');
+        if (eqIcon) {
+            eqIcon.className = 'icon-box';
+            if (allTimeNet > 0) eqIcon.classList.add('win');
+            else if (allTimeNet < 0) eqIcon.classList.add('loss');
+            else eqIcon.classList.add('total');
+        }
+    }
+
     if(dashTotalPnlEl) {
         dashTotalPnlEl.textContent = fmtMoney(net);
         dashTotalPnlEl.style.color = net >= 0 ? getCssVar('--positive') : getCssVar('--negative');
@@ -5500,7 +6474,6 @@ function updateStats(){
         }
     }
     if(dashAvgRREl) dashAvgRREl.textContent = avgRR.toFixed(2);
-    if(dashCurrentStreakEl) dashCurrentStreakEl.textContent = streakText;
     if(dashTotalTradesEl) dashTotalTradesEl.textContent = count;
 
 
@@ -5533,10 +6506,11 @@ function updateStats(){
     // Update Trade Win Chart
     statTradeWinValueEl.textContent = (winPct * 100).toFixed(2) + '%';
     statTradeWinDetailEl.textContent = `${winsCount} W / ${breakEvenCount} B/E / ${lossesCount} L`;
-    if (tradeWinChart) {
+    if (currentView === 'dashboard' && tradeWinChart && tradeWinChart.canvas && tradeWinChart.canvas.isConnected) {
         tradeWinChart.data.datasets[0].data = [winsCount, breakEvenCount, lossesCount];
         tradeWinChart.data.datasets[0].backgroundColor = [ getCssVar('--positive'), getNeutralColor(), getCssVar('--negative') ];
-        tradeWinChart.update();
+        tradeWinChart.update('none');
+        if (playMiniAnim) animateChartCanvas(tradeWinChart.canvas, 'radial');
     }
 
     // Profit Factor
@@ -5545,10 +6519,11 @@ function updateStats(){
     const absSumLosses = Math.abs(sumLosses);
     const profitFactor = (absSumLosses > 0) ? (sumWins / absSumLosses) : 0;
     statProfitFactorValueEl.textContent = profitFactor.toFixed(2);
-    if (profitFactorChart) {
+    if (currentView === 'dashboard' && profitFactorChart && profitFactorChart.canvas && profitFactorChart.canvas.isConnected) {
         profitFactorChart.data.datasets[0].data = [sumWins, absSumLosses];
         profitFactorChart.data.datasets[0].backgroundColor = [ getCssVar('--positive'), getCssVar('--negative') ];
-        profitFactorChart.update();
+        profitFactorChart.update('none');
+        if (playMiniAnim) animateChartCanvas(profitFactorChart.canvas, 'radial');
     }
 
     // Day Win %
@@ -5562,10 +6537,11 @@ function updateStats(){
     const dayWinPct = (relevantDays > 0) ? (winningDays / relevantDays) : 0; 
     statDayWinValueEl.textContent = (dayWinPct * 100).toFixed(2) + '%';
     statDayWinDetailEl.textContent = `${winningDays} W / ${flatDays} B/E / ${losingDays} L`;
-    if (dayWinChart) {
+    if (currentView === 'dashboard' && dayWinChart && dayWinChart.canvas && dayWinChart.canvas.isConnected) {
         dayWinChart.data.datasets[0].data = [winningDays, flatDays, losingDays];
         dayWinChart.data.datasets[0].backgroundColor = [ getCssVar('--positive'), getNeutralColor(), getCssVar('--negative') ];
-        dayWinChart.update();
+        dayWinChart.update('none');
+        if (playMiniAnim) animateChartCanvas(dayWinChart.canvas, 'radial');
     }
 
     // Avg Win / Loss
@@ -5576,21 +6552,20 @@ function updateStats(){
     const absAvgLoss = Math.abs(avgLoss);
     const avgWinLossRatio = (absAvgLoss > 0) ? (avgWin / absAvgLoss) : 0;
     statAvgWinLossRatioEl.textContent = avgWinLossRatio.toFixed(2);
-    if (avgWinLossChart) {
+    const avgWinLabel = document.getElementById('statAvgWinLabel');
+    const avgLossLabel = document.getElementById('statAvgLossLabel');
+    if(avgWinLabel) avgWinLabel.textContent = fmtMoney(avgWin);
+    if(avgLossLabel) avgLossLabel.textContent = fmtMoney(avgLoss);
+    if (currentView === 'dashboard' && avgWinLossChart && avgWinLossChart.canvas && avgWinLossChart.canvas.isConnected) {
         const total = avgWin + absAvgLoss;
         const winRatio = (total > 0) ? (avgWin / total) : 0;
         const lossRatio = (total > 0) ? (absAvgLoss / total) : 0;
-        const avgWinLabel = document.getElementById('statAvgWinLabel');
-        const avgLossLabel = document.getElementById('statAvgLossLabel');
-        
         avgWinLossChart.data.datasets[0].data = [winRatio];
         avgWinLossChart.data.datasets[1].data = [-lossRatio]; 
-        if(avgWinLabel) avgWinLabel.textContent = fmtMoney(avgWin);
-        if(avgLossLabel) avgLossLabel.textContent = fmtMoney(avgLoss); 
-        
         avgWinLossChart.data.datasets[0].backgroundColor = getCssVar('--positive');
         avgWinLossChart.data.datasets[1].backgroundColor = getCssVar('--negative');
-        avgWinLossChart.update();
+        avgWinLossChart.update('none');
+        if (playMiniAnim) animateChartCanvas(avgWinLossChart.canvas, 'line');
     }
 }
 
@@ -6762,7 +7737,17 @@ function initStatInfoTooltips() {
     });
 
     window.addEventListener('scroll', () => { hideStatInfoTooltip(); const mp = document.getElementById('grMetricPopover'); if (mp) { mp.classList.remove('visible'); mp.setAttribute('aria-hidden', 'true'); } }, true);
-    window.addEventListener('resize', () => { if (currentView === 'dashboard') renderCalendar(); });
+    window.addEventListener('resize', () => {
+        if (currentView === 'dashboard') {
+            renderCalendar();
+            ensureChartVisible(() => cumChart);
+        } else if (currentView === 'graphs') {
+            ensureChartVisible(() => grRadarChart);
+            ensureChartVisible(() => grDailyPnlChart);
+            ensureChartVisible(() => grDrawdownChart);
+            ensureChartVisible(() => grTrendChart);
+        }
+    });
     document.addEventListener('mousedown', (e) => {
         if (!tip.contains(e.target)) hideStatInfoTooltip();
     });
@@ -6775,6 +7760,7 @@ function initStatInfoTooltips() {
 const I18N = {
     cs: {
         nav_home: 'Home',
+        home_chart_title: 'Cumulative P&L',
         nav_journaling: 'Journaling',
         nav_statistics: 'Statistics',
         nav_graphs: 'Graphs',
@@ -6851,7 +7837,17 @@ const I18N = {
         st_tooltip_delay: 'Zpoždění v klidu (sekundy)',
         st_gamble_toggle: 'Vyloučit ziskové chyby (Gamble filtr)',
         st_gamble_desc: 'Profit + vyplněné Mistakes se nepočítá do Statistics',
+        st_sec_sync: 'Synchronizace účtů (Profile Sync)',
+        st_sync_title: 'Automatická synchronizace profilů',
+        st_sync_sub: 'Propoj účty (např. 100k → Hlavní). Cokoliv zapíšeš na zdrojový účet se automaticky propíše i na cílový.',
+        st_sync_add: 'Přidat sync',
+        st_sync_edits: 'Synchronizovat i úpravy obchodů',
+        st_sync_edits_desc: 'Změna PnL, R:R nebo poznámky se přepíše i v propojeném účtu',
+        st_sync_deletes: 'Synchronizovat i smazání obchodů',
+        st_sync_deletes_desc: 'Smazání obchodu smaže i jeho kopii v propojeném účtu',
         st_sec_presets: 'Obchodní pravidla & Presety',
+        st_acc_size_title: 'Velikost účtu (Starting Balance)',
+        st_acc_size_sub: 'Nastav počáteční kapitál pro aktivní profil — z něj se automaticky počítá tvoje Equity na úvodní stránce',
         st_be_title: 'Break-Even (BE) Preset',
         st_be_sub: 'Nastav rozmezí v dolarech, kdy se obchod počítá jako Break-Even',
         st_apply: 'Použít',
@@ -6917,6 +7913,7 @@ const I18N = {
     },
     en: {
         nav_home: 'Home',
+        home_chart_title: 'Cumulative P&L',
         nav_journaling: 'Journaling',
         nav_statistics: 'Statistics',
         nav_graphs: 'Graphs',
@@ -6993,7 +7990,17 @@ const I18N = {
         st_tooltip_delay: 'Stillness Delay (seconds)',
         st_gamble_toggle: 'Exclude Profitable Mistakes (Gamble Filter)',
         st_gamble_desc: 'Trades with Profit + Mistakes are excluded from Statistics',
+        st_sec_sync: 'Profile Sync (Account Mirroring)',
+        st_sync_title: 'Automatic Profile Synchronization',
+        st_sync_sub: 'Link accounts (e.g. 100k → Master). Any trade logged on the source account automatically copies to the target.',
+        st_sync_add: 'Add Sync',
+        st_sync_edits: 'Sync Trade Edits',
+        st_sync_edits_desc: 'Editing PnL, R:R, or notes updates the synced copy too',
+        st_sync_deletes: 'Sync Trade Deletions',
+        st_sync_deletes_desc: 'Deleting a trade also removes its copy in linked accounts',
         st_sec_presets: 'Trading Rules & Presets',
+        st_acc_size_title: 'Account Size (Starting Balance)',
+        st_acc_size_sub: 'Set the starting capital for the active profile — used to calculate your live Equity on Home',
         st_be_title: 'Break-Even (BE) Preset',
         st_be_sub: 'Set the USD threshold within which a trade counts as Break-Even',
         st_apply: 'Apply',
@@ -7060,6 +8067,7 @@ const I18N = {
 };
 
 const TOOLTIP_EN_MAP = {
+    'Equity (Account Balance)': ['Equity (Account Balance)', 'Current balance of your active trading account. Click this card or the pencil icon to set your starting account size.', 'Starting Balance + All-Time Net PnL across all trades in this profile.'],
     'Total Net PnL': ['Total Net PnL', 'Your total net profit or loss for the selected timeframe.', 'Sum of PnL ($) across all trades in the active filter.'],
     'Avg R:R (Průměrný Risk-to-Reward)': ['Avg R:R (Average Risk-to-Reward)', 'Shows the average reward-to-risk ratio across trades with a recorded R:R.', 'Sum of all recorded R:R values ÷ number of trades with R:R.'],
     'Streak (Max W / L)': ['Streak (Max W / L)', 'Longest consecutive winning streak (W) and losing streak (L). Helps estimate realistic drawdown.', 'Sorts trades chronologically and counts max consecutive Wins / Losses (Break-Even resets streaks).'],
@@ -7122,14 +8130,9 @@ function tStr(key) {
 function applyAnimationSetting() {
     const mode = ['off', 'on', 'advanced'].includes(appSettings.animations) ? appSettings.animations : 'on';
     document.body.dataset.animations = mode;
+    document.body.style.setProperty('--tj-chart-anim-dur', mode === 'off' ? '0ms' : (mode === 'advanced' ? '620ms' : '380ms'));
     if (window.Chart && Chart.defaults) {
-        if (mode === 'off') {
-            Chart.defaults.animation = false;
-        } else if (mode === 'advanced') {
-            Chart.defaults.animation = { duration: 750, easing: 'easeOutQuart' };
-        } else {
-            Chart.defaults.animation = { duration: 400, easing: 'easeOutCubic' };
-        }
+        Chart.defaults.animation = false;
     }
 }
 
@@ -7476,6 +8479,189 @@ function renderSymbolsManagerUI() {
     });
 }
 
+
+function renderProfileSyncUI() {
+    const srcSel = document.getElementById('stSyncSource');
+    const dirSel = document.getElementById('stSyncDir');
+    const tgtSel = document.getElementById('stSyncTarget');
+    const listEl = document.getElementById('stSyncRulesList');
+    const badgeEl = document.getElementById('stSyncCountBadge');
+    const editsChk = document.getElementById('stSyncEdits');
+    const delChk = document.getElementById('stSyncDeletes');
+    const isEn = appSettings.language === 'en';
+
+    if (editsChk) editsChk.checked = appSettings.syncEdits !== false;
+    if (delChk) delChk.checked = appSettings.syncDeletes !== false;
+
+    if (dirSel && dirSel.options.length >= 2) {
+        dirSel.options[0].textContent = isEn ? '→ One-way (Source → Target)' : '→ Jednosměrně (Zdroj → Cíl)';
+        dirSel.options[1].textContent = isEn ? '↔ Two-way (Both directions)' : '↔ Obousměrně (Oba směry)';
+    }
+
+    if (srcSel && tgtSel) {
+        const prevSrc = srcSel.value;
+        const prevTgt = tgtSel.value;
+        srcSel.innerHTML = '';
+        tgtSel.innerHTML = '';
+        profiles.forEach(p => {
+            const o1 = document.createElement('option');
+            o1.value = p.id;
+            o1.textContent = p.name;
+            srcSel.appendChild(o1);
+
+            const o2 = document.createElement('option');
+            o2.value = p.id;
+            o2.textContent = p.name;
+            tgtSel.appendChild(o2);
+        });
+        if (profiles.some(p => p.id === prevSrc)) srcSel.value = prevSrc;
+        else if (profiles.length > 0) srcSel.value = currentProfileId || profiles[0].id;
+
+        if (profiles.some(p => p.id === prevTgt) && prevTgt !== srcSel.value) tgtSel.value = prevTgt;
+        else {
+            const other = profiles.find(p => p.id !== srcSel.value);
+            if (other) tgtSel.value = other.id;
+        }
+    }
+
+    const validIds = new Set(profiles.map(p => p.id));
+    const rules = (appSettings.profileSyncs || []).filter(r => validIds.has(r.sourceId) && validIds.has(r.targetId));
+    if (rules.length !== (appSettings.profileSyncs || []).length) {
+        appSettings.profileSyncs = rules;
+        saveAppSettings();
+    }
+
+    const activeCount = rules.filter(r => r.enabled !== false).length;
+    if (badgeEl) {
+        badgeEl.textContent = isEn
+            ? `${activeCount} active`
+            : `${activeCount} ${activeCount === 1 ? 'aktivní' : 'aktivních'}`;
+    }
+
+    if (!listEl) return;
+    listEl.innerHTML = '';
+
+    if (profiles.length < 2) {
+        listEl.innerHTML = `<div class="sp-empty" style="padding:20px 12px"><i class="fa-solid fa-users"></i><span>${isEn ? 'Create at least 2 profiles in the top-right profile menu to link them.' : 'Pro synchronizaci potřebuješ alespoň 2 profily — přidej další v menu profilů vpravo nahoře.'}</span></div>`;
+        return;
+    }
+
+    if (rules.length === 0) {
+        listEl.innerHTML = `<div class="sp-empty" style="padding:20px 12px"><i class="fa-solid fa-link-slash"></i><span>${isEn ? 'No sync rules yet. Select a source and target account above and click Add Sync.' : 'Zatím nemáš žádné propojení. Vyber nahoře zdrojový a cílový účet a klikni na Přidat sync.'}</span></div>`;
+        return;
+    }
+
+    rules.forEach(rule => {
+        const row = document.createElement('div');
+        row.className = 'st-sync-item' + (rule.enabled === false ? ' paused' : '');
+        const arrowIcon = rule.direction === 'both' ? 'fa-arrows-left-right' : 'fa-arrow-right';
+        const dirLabel = rule.direction === 'both' ? (isEn ? 'Two-way' : 'Obousměrně') : (isEn ? 'One-way' : 'Jednosměrně');
+
+        row.innerHTML = `
+            <div class="st-sync-route">
+                <span class="st-sync-pill"><i class="fa-solid fa-user" style="color:var(--accent);font-size:11px"></i> ${getProfileNameById(rule.sourceId)}</span>
+                <span class="st-sync-arrow" title="${dirLabel}"><i class="fa-solid ${arrowIcon}"></i></span>
+                <span class="st-sync-pill"><i class="fa-solid fa-user" style="color:var(--positive);font-size:11px"></i> ${getProfileNameById(rule.targetId)}</span>
+                <span class="sp-muted" style="font-size:11.5px">(${dirLabel})</span>
+            </div>
+            <div class="st-sync-item-actions">
+                <button type="button" class="st-btn sm btn-sync-now" title="${isEn ? 'Copy existing trades now' : 'Synchronizovat již zapsané obchody'}"><i class="fa-solid fa-rotate"></i> ${isEn ? 'Sync Existing' : 'Syncnout starší'}</button>
+                <label class="st-switch" title="${isEn ? 'Enable / Pause' : 'Zapnout / Pozastavit'}">
+                    <input type="checkbox" class="chk-sync-toggle" ${rule.enabled !== false ? 'checked' : ''}>
+                    <span class="st-slider"></span>
+                </label>
+                <button type="button" class="st-btn sm danger btn-sync-del" title="${isEn ? 'Remove rule' : 'Odstranit propojení'}"><i class="fa-solid fa-trash"></i></button>
+            </div>
+        `;
+
+        row.querySelector('.btn-sync-now').addEventListener('click', () => {
+            syncExistingTradesForRule(rule);
+        });
+        row.querySelector('.chk-sync-toggle').addEventListener('change', (e) => {
+            rule.enabled = e.target.checked;
+            saveAppSettings();
+            renderProfileSyncUI();
+            showSettingsToast(rule.enabled ? (isEn ? 'Sync rule enabled' : 'Synchronizace zapnuta') : (isEn ? 'Sync rule paused' : 'Synchronizace pozastavena'));
+        });
+        row.querySelector('.btn-sync-del').addEventListener('click', () => {
+            appSettings.profileSyncs = appSettings.profileSyncs.filter(x => x.id !== rule.id);
+            saveAppSettings();
+            renderProfileSyncUI();
+            showSettingsToast(isEn ? 'Sync rule removed' : 'Propojení odstraněno');
+        });
+
+        listEl.appendChild(row);
+    });
+}
+
+
+function renderSettingsAccountBalanceUI() {
+    const isEn = appSettings.language === 'en';
+    const prof = getActiveProfile();
+    const startBal = getProfileInitialBalance(currentProfileId);
+    const allTimeNet = trades.reduce((s, t) => s + Number(t.pnl || 0), 0);
+    const eq = startBal + allTimeNet;
+
+    const inp = document.getElementById('stAccBalInput');
+    const badge = document.getElementById('stAccEquityBadge');
+    const titleEl = document.getElementById('stAccBalProfileTitle');
+    const descEl = document.getElementById('stAccBalSummaryDesc');
+
+    if (inp) inp.value = startBal;
+    if (badge) {
+        badge.className = 'sp-badge ' + (allTimeNet > 0 ? 'pos' : (allTimeNet < 0 ? 'neg' : ''));
+        badge.textContent = `Equity: ${fmtBalance(eq)}`;
+    }
+    if (titleEl) {
+        titleEl.textContent = `${isEn ? 'Active profile' : 'Aktivní profil'}: ${prof ? prof.name : 'Default'}`;
+    }
+    if (descEl) {
+        const pctStr = startBal > 0 ? ` (${allTimeNet >= 0 ? '+' : ''}${((allTimeNet / startBal) * 100).toFixed(2)}%)` : '';
+        descEl.textContent = isEn
+            ? `Starting Balance: ${fmtBalance(startBal)} + All-Time PnL: ${fmtMoney(allTimeNet)} = Equity: ${fmtBalance(eq)}${pctStr}`
+            : `Počáteční kapitál: ${fmtBalance(startBal)} + All-Time PnL: ${fmtMoney(allTimeNet)} = Equity: ${fmtBalance(eq)}${pctStr}`;
+    }
+    document.querySelectorAll('#stAccBalQuickPresets button').forEach(b => {
+        b.classList.toggle('primary', Number(b.dataset.bal) === startBal);
+    });
+}
+
+function openEquityPopover() {
+    const pop = document.getElementById('equityPopover');
+    const bubble = document.getElementById('dashEquityBubble');
+    if (!pop || !bubble) return;
+    hideStatInfoTooltip();
+
+    const isEn = appSettings.language === 'en';
+    const prof = getActiveProfile();
+    const startBal = getProfileInitialBalance(currentProfileId);
+    const titleEl = document.getElementById('eqPopTitle');
+    const subEl = document.getElementById('eqPopProfileSub');
+    const inp = document.getElementById('eqPopInput');
+
+    if (titleEl) titleEl.textContent = isEn ? 'Account Size (Starting Balance)' : 'Velikost účtu (Starting Balance)';
+    if (subEl) subEl.textContent = `${isEn ? 'Active profile' : 'Aktivní profil'}: ${prof ? prof.name : 'Default'}`;
+    if (inp) inp.value = startBal;
+
+    document.querySelectorAll('#eqPopPresets .eq-pop-preset').forEach(b => {
+        b.classList.toggle('active', Number(b.dataset.bal) === startBal);
+    });
+
+    const rect = bubble.getBoundingClientRect();
+    const margin = 12;
+    let left = Math.max(margin, Math.min(rect.left, window.innerWidth - 322));
+    let top = rect.bottom + 10;
+    pop.style.left = `${Math.round(left)}px`;
+    pop.style.top = `${Math.round(top)}px`;
+    pop.classList.add('open');
+    if (inp) requestAnimationFrame(() => { inp.focus(); inp.select(); });
+}
+
+function closeEquityPopover() {
+    const pop = document.getElementById('equityPopover');
+    if (pop) pop.classList.remove('open');
+}
+
 function renderSettingsView() {
     applyLanguage();
 
@@ -7513,6 +8699,8 @@ function renderSettingsView() {
         b.classList.toggle('active', Number(b.dataset.q) === Number(appSettings.imageQuality ?? 1));
     });
 
+    renderProfileSyncUI();
+    renderSettingsAccountBalanceUI();
     renderSettingsPresetsUI();
     renderSymbolsManagerUI();
     updateStorageUI();
@@ -7671,6 +8859,108 @@ function initSettingsListeners() {
             showSettingsToast(appSettings.language === 'en' ? `Tooltip delay: ${appSettings.tooltipDelaySec}s` : `Zpoždění nastaveno na ${appSettings.tooltipDelaySec}s`);
         });
     });
+
+    const eqBubble = document.getElementById('dashEquityBubble');
+    const eqPop = document.getElementById('equityPopover');
+    const eqPopClose = document.getElementById('eqPopCloseBtn');
+    const eqPopInput = document.getElementById('eqPopInput');
+    const eqPopSave = document.getElementById('eqPopSaveBtn');
+
+    if (eqBubble) {
+        eqBubble.addEventListener('click', (e) => {
+            e.stopPropagation();
+            if (eqPop && eqPop.classList.contains('open')) closeEquityPopover();
+            else openEquityPopover();
+        });
+    }
+    if (eqPopClose) eqPopClose.addEventListener('click', closeEquityPopover);
+    if (eqPopSave && eqPopInput) {
+        eqPopSave.addEventListener('click', () => {
+            setProfileInitialBalance(currentProfileId, eqPopInput.value);
+            closeEquityPopover();
+        });
+        eqPopInput.addEventListener('keydown', (e) => {
+            if (e.key === 'Enter') {
+                setProfileInitialBalance(currentProfileId, eqPopInput.value);
+                closeEquityPopover();
+            } else if (e.key === 'Escape') {
+                closeEquityPopover();
+            }
+        });
+    }
+    document.querySelectorAll('#eqPopPresets .eq-pop-preset').forEach(btn => {
+        btn.addEventListener('click', () => {
+            setProfileInitialBalance(currentProfileId, btn.dataset.bal);
+            closeEquityPopover();
+        });
+    });
+    document.addEventListener('click', (e) => {
+        if (eqPop && eqPop.classList.contains('open') && !eqPop.contains(e.target) && (!eqBubble || !eqBubble.contains(e.target))) {
+            closeEquityPopover();
+        }
+    });
+
+    const stAccInput = document.getElementById('stAccBalInput');
+    const stAccSave = document.getElementById('stAccBalSaveBtn');
+    if (stAccSave && stAccInput) {
+        stAccSave.addEventListener('click', () => setProfileInitialBalance(currentProfileId, stAccInput.value));
+        stAccInput.addEventListener('keydown', (e) => { if (e.key === 'Enter') setProfileInitialBalance(currentProfileId, stAccInput.value); });
+    }
+    document.querySelectorAll('#stAccBalQuickPresets button').forEach(btn => {
+        btn.addEventListener('click', () => setProfileInitialBalance(currentProfileId, btn.dataset.bal));
+    });
+
+    const addSyncBtn = document.getElementById('stAddSyncBtn');
+    if (addSyncBtn) {
+        addSyncBtn.addEventListener('click', () => {
+            const isEn = appSettings.language === 'en';
+            if (profiles.length < 2) {
+                showSettingsToast(isEn ? 'Add at least 2 profiles first' : 'Nejdřív přidej alespoň 2 profily');
+                return;
+            }
+            const sourceId = document.getElementById('stSyncSource')?.value;
+            const targetId = document.getElementById('stSyncTarget')?.value;
+            const direction = document.getElementById('stSyncDir')?.value || 'oneway';
+            if (!sourceId || !targetId || sourceId === targetId) {
+                alert(isEn ? 'Please select two different accounts.' : 'Vyber dva různé účty (zdrojový a cílový nesmí být stejný).');
+                return;
+            }
+            const duplicate = (appSettings.profileSyncs || []).some(r =>
+                (r.sourceId === sourceId && r.targetId === targetId) ||
+                (r.direction === 'both' && r.sourceId === targetId && r.targetId === sourceId)
+            );
+            if (duplicate) {
+                showSettingsToast(isEn ? 'This sync rule already exists' : 'Toto propojení už existuje');
+                return;
+            }
+            appSettings.profileSyncs.push({
+                id: uid(),
+                sourceId,
+                targetId,
+                direction,
+                enabled: true
+            });
+            saveAppSettings();
+            renderProfileSyncUI();
+            showSettingsToast(isEn ? 'Account sync added!' : 'Propojení účtů přidáno!');
+        });
+    }
+    const syncEditsChk = document.getElementById('stSyncEdits');
+    if (syncEditsChk) {
+        syncEditsChk.addEventListener('change', () => {
+            appSettings.syncEdits = syncEditsChk.checked;
+            saveAppSettings();
+            showSettingsToast(appSettings.syncEdits ? (appSettings.language === 'en' ? 'Sync edits ON' : 'Sync úprav zapnut') : (appSettings.language === 'en' ? 'Sync edits OFF' : 'Sync úprav vypnut'));
+        });
+    }
+    const syncDeletesChk = document.getElementById('stSyncDeletes');
+    if (syncDeletesChk) {
+        syncDeletesChk.addEventListener('change', () => {
+            appSettings.syncDeletes = syncDeletesChk.checked;
+            saveAppSettings();
+            showSettingsToast(appSettings.syncDeletes ? (appSettings.language === 'en' ? 'Sync deletions ON' : 'Sync mazání zapnut') : (appSettings.language === 'en' ? 'Sync deletions OFF' : 'Sync mazání vypnut'));
+        });
+    }
 
     const gambleCheck = document.getElementById('stExcludeGamble');
     if (gambleCheck) {
@@ -8546,6 +9836,8 @@ function initAppearanceListeners() {
    GRAPHS PAGE ENGINE (RADAR, DAILY/COMBO, DRAWDOWN, TREND, YEARLY HEATMAP)
    ================== */
 let grListenersBound = false;
+let grLatestMetricsList = [];
+let grLatestDailySeries = [];
 
 function getGraphsChartTooltipStyle() {
     const isDark = document.body.dataset.theme === 'dark';
@@ -8845,9 +10137,8 @@ function renderGraphsKpisAndRadar(filteredTrades, dailySeries) {
         }).join('');
     }
 
-    if (grRadarChart) { try { grRadarChart.destroy(); } catch(e){} grRadarChart = null; }
-    const canvas = getFreshCanvas('grRadarChart', 'block');
-    if (!canvas || typeof Chart === 'undefined') return;
+    grLatestMetricsList = metricsList;
+    if (typeof Chart === 'undefined') return;
     const isDark = document.body.dataset.theme === 'dark';
     const accent = getRadarColor(isDark ? 'dark' : 'light');
     const rgb = hexToRgb(accent);
@@ -8855,6 +10146,7 @@ function renderGraphsKpisAndRadar(filteredTrades, dailySeries) {
     const angleCol = isDark ? 'rgba(255,255,255,0.16)' : 'rgba(15,23,36,0.20)';
     const fillAlpha = isDark ? 0.26 : 0.32;
     const textCol = isDark ? '#f1f1f3' : '#0f1724';
+    const radarData = [sPF, sWL, sDD, sWR, sRF, sCons];
 
     const highlightBarRow = (activeIdx) => {
         if (!barsEl) return;
@@ -8863,76 +10155,100 @@ function renderGraphsKpisAndRadar(filteredTrades, dailySeries) {
         });
     };
 
-    grRadarChart = new Chart(canvas, {
-        type: 'radar',
-        data: {
-            labels: ['Profit Factor', 'Avg Win/Loss', 'Drawdown', 'Win %', 'Recovery', 'Consistency'],
-            datasets: [{
-                label: 'Trader Score',
-                data: [sPF, sWL, sDD, sWR, sRF, sCons],
-                backgroundColor: `rgba(${rgb.r}, ${rgb.g}, ${rgb.b}, ${fillAlpha})`,
-                borderColor: accent,
-                borderWidth: isDark ? 2.5 : 3,
-                pointBackgroundColor: accent,
-                pointBorderColor: isDark ? '#1e1f22' : '#ffffff',
-                pointBorderWidth: 2,
-                pointRadius: 5,
-                pointHoverRadius: 8,
-                pointHitRadius: 28
-            }]
-        },
-        options: {
-            responsive: true,
-            maintainAspectRatio: false,
-            interaction: {
-                mode: 'nearest',
-                intersect: false
+    if (grRadarChart && grRadarChart.canvas && grRadarChart.canvas.isConnected) {
+        const ds = grRadarChart.data.datasets[0];
+        ds.data = radarData;
+        ds.backgroundColor = `rgba(${rgb.r}, ${rgb.g}, ${rgb.b}, ${fillAlpha})`;
+        ds.borderColor = accent;
+        ds.borderWidth = isDark ? 2.5 : 3;
+        ds.pointBackgroundColor = accent;
+        ds.pointBorderColor = isDark ? '#1e1f22' : '#ffffff';
+        grRadarChart.options.scales.r.grid.color = gridCol;
+        grRadarChart.options.scales.r.grid.lineWidth = isDark ? 1 : 1.25;
+        grRadarChart.options.scales.r.angleLines.color = angleCol;
+        grRadarChart.options.scales.r.angleLines.lineWidth = isDark ? 1 : 1.25;
+        grRadarChart.options.scales.r.pointLabels.color = textCol;
+        Object.assign(grRadarChart.options.plugins.tooltip, getGraphsChartTooltipStyle());
+        grRadarChart.update('none');
+        ensureChartVisible(() => grRadarChart);
+        animateChartCanvas(grRadarChart.canvas, 'radial');
+    } else {
+        if (grRadarChart) { try { grRadarChart.destroy(); } catch(e){} grRadarChart = null; }
+        const canvas = getFreshCanvas('grRadarChart', 'block');
+        if (!canvas) return;
+        grRadarChart = new Chart(canvas, {
+            type: 'radar',
+            data: {
+                labels: ['Profit Factor', 'Avg Win/Loss', 'Drawdown', 'Win %', 'Recovery', 'Consistency'],
+                datasets: [{
+                    label: 'Trader Score',
+                    data: radarData,
+                    backgroundColor: `rgba(${rgb.r}, ${rgb.g}, ${rgb.b}, ${fillAlpha})`,
+                    borderColor: accent,
+                    borderWidth: isDark ? 2.5 : 3,
+                    pointBackgroundColor: accent,
+                    pointBorderColor: isDark ? '#1e1f22' : '#ffffff',
+                    pointBorderWidth: 2,
+                    pointRadius: 5,
+                    pointHoverRadius: 8,
+                    pointHitRadius: 28
+                }]
             },
-            onHover: (event, elements) => {
-                if (event && event.native && event.native.target) {
-                    event.native.target.style.cursor = elements.length > 0 ? 'pointer' : 'default';
-                }
-                highlightBarRow(elements.length > 0 ? elements[0].index : -1);
-            },
-            scales: {
-                r: {
-                    min: 0,
-                    max: 100,
-                    ticks: {
-                        stepSize: 25,
-                        display: false
-                    },
-                    grid: { color: gridCol, lineWidth: isDark ? 1 : 1.25 },
-                    angleLines: { color: angleCol, lineWidth: isDark ? 1 : 1.25 },
-                    pointLabels: { color: textCol, font: { family: 'Plus Jakarta Sans, Inter, sans-serif', size: 12.5, weight: 800 } }
-                }
-            },
-            plugins: {
-                legend: { display: false },
-                tooltip: {
-                    ...getGraphsChartTooltipStyle(),
-                    displayColors: false,
-                    callbacks: {
-                        title: (items) => {
-                            const idx = items[0]?.dataIndex ?? 0;
-                            return metricsList[idx]?.label || items[0]?.label || '';
+            options: {
+                responsive: true,
+                maintainAspectRatio: false,
+                interaction: {
+                    mode: 'nearest',
+                    intersect: false
+                },
+                onHover: (event, elements) => {
+                    if (event && event.native && event.native.target) {
+                        event.native.target.style.cursor = elements.length > 0 ? 'pointer' : 'default';
+                    }
+                    highlightBarRow(elements.length > 0 ? elements[0].index : -1);
+                },
+                scales: {
+                    r: {
+                        min: 0,
+                        max: 100,
+                        ticks: {
+                            stepSize: 25,
+                            display: false
                         },
-                        label: (ctx) => {
-                            const m = metricsList[ctx.dataIndex];
-                            if (!m) return ` ${ctx.parsed.r} / 100`;
-                            return isEn
-                                ? [`Score: ${m.score} / 100   •   Value: ${m.raw}`]
-                                : [`Skóre: ${m.score} / 100   •   Hodnota: ${m.raw}`];
-                        },
-                        afterLabel: (ctx) => {
-                            const m = metricsList[ctx.dataIndex];
-                            return m && m.desc ? m.desc : [];
+                        grid: { color: gridCol, lineWidth: isDark ? 1 : 1.25 },
+                        angleLines: { color: angleCol, lineWidth: isDark ? 1 : 1.25 },
+                        pointLabels: { color: textCol, font: { family: 'Plus Jakarta Sans, Inter, sans-serif', size: 12.5, weight: 800 } }
+                    }
+                },
+                plugins: {
+                    legend: { display: false },
+                    tooltip: {
+                        ...getGraphsChartTooltipStyle(),
+                        displayColors: false,
+                        callbacks: {
+                            title: (items) => {
+                                const idx = items[0]?.dataIndex ?? 0;
+                                return grLatestMetricsList[idx]?.label || items[0]?.label || '';
+                            },
+                            label: (ctx) => {
+                                const m = grLatestMetricsList[ctx.dataIndex];
+                                if (!m) return ` ${ctx.parsed.r} / 100`;
+                                return appSettings.language === 'en'
+                                    ? [`Score: ${m.score} / 100   •   Value: ${m.raw}`]
+                                    : [`Skóre: ${m.score} / 100   •   Hodnota: ${m.raw}`];
+                            },
+                            afterLabel: (ctx) => {
+                                const m = grLatestMetricsList[ctx.dataIndex];
+                                return m && m.desc ? m.desc : [];
+                            }
                         }
                     }
                 }
             }
-        }
-    });
+        });
+        ensureChartVisible(() => grRadarChart);
+        animateChartCanvas(canvas, 'radial');
+    }
 
     const metricPop = document.getElementById('grMetricPopover');
     const hideMetricPopover = () => {
@@ -9022,11 +10338,8 @@ function renderGraphsKpisAndRadar(filteredTrades, dailySeries) {
 }
 
 function renderGraphsDailyPnl(dailySeries) {
+    grLatestDailySeries = dailySeries;
     const pillsEl = document.getElementById('grDailyPills');
-    if (grDailyPnlChart) { try { grDailyPnlChart.destroy(); } catch(e){} grDailyPnlChart = null; }
-    const canvas = getFreshCanvas('grDailyPnlChart', 'block');
-    if (!canvas) return;
-
     const isEn = appSettings.language === 'en';
     const isDark = document.body.dataset.theme === 'dark';
     const posCol = getCssVar('--positive') || '#16A34A';
@@ -9051,70 +10364,99 @@ function renderGraphsDailyPnl(dailySeries) {
         `;
     }
 
-    const datasets = [
-        {
-            type: 'bar',
-            label: 'Daily PnL ($)',
-            data: dailySeries.map(d => d.pnl),
-            backgroundColor: dailySeries.map(d => d.pnl >= 0 ? posCol : negCol),
-            borderRadius: 6,
-            maxBarThickness: 32,
-            yAxisID: 'y'
-        }
-    ];
-
-    if (grDailyMode === 'combo') {
-        datasets.push({
-            type: 'line',
-            label: 'Cumulative PnL ($)',
-            data: dailySeries.map(d => d.cum),
-            borderColor: accent,
-            backgroundColor: 'transparent',
-            borderWidth: 3,
-            tension: 0.35,
-            pointRadius: 3,
-            pointHoverRadius: 5,
-            yAxisID: 'y1'
-        });
-    }
-
-    const scales = {
-        x: { ticks: { color: muted }, grid: { color: gridCol } },
-        y: {
-            position: 'left',
-            ticks: { color: muted, callback: v => '$' + v },
-            grid: { color: gridCol }
-        }
-    };
-    if (grDailyMode === 'combo') {
-        scales.y1 = {
-            position: 'right',
-            ticks: { color: accent, callback: v => '$' + v },
-            grid: { drawOnChartArea: false }
-        };
-    }
-
     if (typeof Chart === 'undefined') return;
+    const isCombo = grDailyMode === 'combo';
+    const labels = dailySeries.map(d => d.label);
+    const barData = dailySeries.map(d => d.pnl);
+    const barColors = dailySeries.map(d => d.pnl >= 0 ? posCol : negCol);
+    const cumData = dailySeries.map(d => d.cum);
+
+    if (grDailyPnlChart && grDailyPnlChart.canvas && grDailyPnlChart.canvas.isConnected) {
+        grDailyPnlChart.data.labels = labels;
+        grDailyPnlChart.data.datasets[0].data = barData;
+        grDailyPnlChart.data.datasets[0].backgroundColor = barColors;
+        grDailyPnlChart.data.datasets[1].data = cumData;
+        grDailyPnlChart.data.datasets[1].borderColor = accent;
+        grDailyPnlChart.data.datasets[1].hidden = !isCombo;
+        grDailyPnlChart.setDatasetVisibility(1, isCombo);
+        grDailyPnlChart.options.scales.x.ticks.color = muted;
+        grDailyPnlChart.options.scales.x.grid.color = gridCol;
+        grDailyPnlChart.options.scales.y.ticks.color = muted;
+        grDailyPnlChart.options.scales.y.grid.color = gridCol;
+        grDailyPnlChart.options.scales.y1.display = isCombo;
+        grDailyPnlChart.options.scales.y1.ticks.color = accent;
+        grDailyPnlChart.options.plugins.legend.display = isCombo;
+        grDailyPnlChart.options.plugins.legend.labels.color = muted;
+        Object.assign(grDailyPnlChart.options.plugins.tooltip, getGraphsChartTooltipStyle());
+        grDailyPnlChart.update('none');
+        ensureChartVisible(() => grDailyPnlChart);
+        animateChartCanvas(grDailyPnlChart.canvas, isCombo ? 'line' : 'bar');
+        return;
+    }
+
+    if (grDailyPnlChart) { try { grDailyPnlChart.destroy(); } catch(e){} grDailyPnlChart = null; }
+    const canvas = getFreshCanvas('grDailyPnlChart', 'block');
+    if (!canvas) return;
+
     grDailyPnlChart = new Chart(canvas, {
         type: 'bar',
         data: {
-            labels: dailySeries.map(d => d.label),
-            datasets
+            labels,
+            datasets: [
+                {
+                    type: 'bar',
+                    label: 'Daily PnL ($)',
+                    data: barData,
+                    backgroundColor: barColors,
+                    borderRadius: 6,
+                    maxBarThickness: 32,
+                    yAxisID: 'y',
+                    order: 2
+                },
+                {
+                    type: 'line',
+                    label: 'Cumulative PnL ($)',
+                    data: cumData,
+                    borderColor: accent,
+                    backgroundColor: 'transparent',
+                    borderWidth: 3,
+                    tension: 0.35,
+                    pointRadius: 3,
+                    pointHoverRadius: 5,
+                    yAxisID: 'y1',
+                    order: 1,
+                    hidden: !isCombo
+                }
+            ]
         },
         options: {
             responsive: true,
             maintainAspectRatio: false,
-            scales,
+            scales: {
+                x: { ticks: { color: muted }, grid: { color: gridCol } },
+                y: {
+                    position: 'left',
+                    ticks: { color: muted, callback: v => '$' + v },
+                    grid: { color: gridCol }
+                },
+                y1: {
+                    display: isCombo,
+                    position: 'right',
+                    ticks: { color: accent, callback: v => '$' + v },
+                    grid: { drawOnChartArea: false }
+                }
+            },
             plugins: {
-                legend: { display: grDailyMode === 'combo', position: 'bottom', labels: { color: muted, usePointStyle: true } },
+                legend: { display: isCombo, position: 'bottom', labels: { color: muted, usePointStyle: true } },
                 tooltip: {
                     ...getGraphsChartTooltipStyle(),
                     mode: 'index',
                     intersect: false,
                     callbacks: {
                         afterTitle: (items) => {
+                            if (!items || !items.length) return '';
                             const idx = items[0].dataIndex;
-                            const d = dailySeries[idx];
+                            const d = grLatestDailySeries[idx];
                             return d ? `${d.date} (${d.count} ${d.count === 1 ? 'trade' : 'trades'})` : '';
                         },
                         label: (ctx) => ` ${ctx.dataset.label}: ${fmtMoney(ctx.parsed.y)}`
@@ -9123,14 +10465,12 @@ function renderGraphsDailyPnl(dailySeries) {
             }
         }
     });
+    ensureChartVisible(() => grDailyPnlChart);
+    animateChartCanvas(canvas, isCombo ? 'line' : 'bar');
 }
 
 function renderGraphsDrawdown(dailySeries) {
     const pillsEl = document.getElementById('grDdPills');
-    if (grDrawdownChart) { try { grDrawdownChart.destroy(); } catch(e){} grDrawdownChart = null; }
-    const canvas = getFreshCanvas('grDrawdownChart', 'block');
-    if (!canvas) return;
-
     const isEn = appSettings.language === 'en';
     const negCol = getCssVar('--negative') || '#DC2626';
     const muted = getCssVar('--muted') || '#6b7280';
@@ -9162,10 +10502,31 @@ function renderGraphsDrawdown(dailySeries) {
     }
 
     if (typeof Chart === 'undefined') return;
+    const ddLabels = dailySeries.map(d => d.label);
+
+    if (grDrawdownChart && grDrawdownChart.canvas && grDrawdownChart.canvas.isConnected) {
+        grDrawdownChart.data.labels = ddLabels;
+        grDrawdownChart.data.datasets[0].data = dds;
+        grDrawdownChart.data.datasets[0].borderColor = negCol;
+        grDrawdownChart.options.scales.x.ticks.color = muted;
+        grDrawdownChart.options.scales.x.grid.color = gridCol;
+        grDrawdownChart.options.scales.y.ticks.color = muted;
+        grDrawdownChart.options.scales.y.grid.color = gridCol;
+        grDrawdownChart.options.scales.y.suggestedMin = maxDD < 0 ? undefined : -100;
+        Object.assign(grDrawdownChart.options.plugins.tooltip, getGraphsChartTooltipStyle());
+        grDrawdownChart.update('none');
+        ensureChartVisible(() => grDrawdownChart);
+        animateChartCanvas(grDrawdownChart.canvas, 'line');
+        return;
+    }
+
+    if (grDrawdownChart) { try { grDrawdownChart.destroy(); } catch(e){} grDrawdownChart = null; }
+    const canvas = getFreshCanvas('grDrawdownChart', 'block');
+    if (!canvas) return;
     grDrawdownChart = new Chart(canvas, {
         type: 'line',
         data: {
-            labels: dailySeries.map(d => d.label),
+            labels: ddLabels,
             datasets: [{
                 label: 'Drawdown ($)',
                 data: dds,
@@ -9203,14 +10564,12 @@ function renderGraphsDrawdown(dailySeries) {
             }
         }
     });
+    ensureChartVisible(() => grDrawdownChart);
+    animateChartCanvas(canvas, 'line');
 }
 
 function renderGraphsTrend(filteredTrades) {
     const pillsEl = document.getElementById('grTrendPills');
-    if (grTrendChart) { try { grTrendChart.destroy(); } catch(e){} grTrendChart = null; }
-    const canvas = getFreshCanvas('grTrendChart', 'block');
-    if (!canvas) return;
-
     const sorted = [...filteredTrades].sort((a, b) => (a.date || '').localeCompare(b.date || '') || (a.id || '').localeCompare(b.id || ''));
     const labels = [];
     const cumWr = [];
@@ -9243,6 +10602,7 @@ function renderGraphsTrend(filteredTrades) {
     const muted = getCssVar('--muted') || '#6b7280';
     const gridCol = isDark ? 'rgba(255,255,255,0.09)' : 'rgba(15,23,36,0.07)';
     const isEn = appSettings.language === 'en';
+    const isWr = grTrendMode === 'winrate';
 
     const lastCumWr = cumWr.length > 0 ? cumWr[cumWr.length - 1] : 0;
     const lastRollWr = rollWr.length > 0 ? rollWr[rollWr.length - 1] : 0;
@@ -9250,7 +10610,7 @@ function renderGraphsTrend(filteredTrades) {
     const lastAvgL = runAvgL.length > 0 ? runAvgL[runAvgL.length - 1] : 0;
 
     if (pillsEl) {
-        if (grTrendMode === 'winrate') {
+        if (isWr) {
             const hasTrades = sorted.length > 0;
             const cumCls = hasTrades ? (lastCumWr >= 50 ? 'pos' : (lastCumWr < 40 ? 'neg' : '')) : '';
             const rollCls = hasTrades ? (lastRollWr >= 50 ? 'pos' : (lastRollWr < 40 ? 'neg' : '')) : '';
@@ -9266,20 +10626,75 @@ function renderGraphsTrend(filteredTrades) {
         }
     }
 
-    const datasets = grTrendMode === 'winrate'
+    if (typeof Chart === 'undefined') return;
+
+    if (grTrendChart && grTrendChart.canvas && grTrendChart.canvas.isConnected) {
+        grTrendChart.data.labels = labels;
+        const ds0 = grTrendChart.data.datasets[0];
+        const ds1 = grTrendChart.data.datasets[1];
+        if (isWr) {
+            ds0.label = 'Cumulative Win %';
+            ds0.data = cumWr;
+            ds0.borderColor = accent;
+            ds0.backgroundColor = 'transparent';
+            ds0.fill = false;
+            ds0.borderWidth = 2.5;
+            ds0.borderDash = [];
+
+            ds1.label = 'Rolling 10-Trade Win %';
+            ds1.data = rollWr;
+            ds1.borderColor = posCol;
+            ds1.backgroundColor = 'transparent';
+            ds1.fill = false;
+            ds1.borderWidth = 2;
+            ds1.borderDash = [5, 4];
+        } else {
+            ds0.label = 'Avg Win ($)';
+            ds0.data = runAvgW;
+            ds0.borderColor = posCol;
+            ds0.backgroundColor = 'rgba(22,163,74,0.08)';
+            ds0.fill = true;
+            ds0.borderWidth = 2.5;
+            ds0.borderDash = [];
+
+            ds1.label = 'Avg Loss ($ abs)';
+            ds1.data = runAvgL;
+            ds1.borderColor = negCol;
+            ds1.backgroundColor = 'rgba(220,38,38,0.08)';
+            ds1.fill = true;
+            ds1.borderWidth = 2.5;
+            ds1.borderDash = [];
+        }
+        grTrendChart.options.scales.x.ticks.color = muted;
+        grTrendChart.options.scales.x.grid.color = gridCol;
+        grTrendChart.options.scales.y.max = isWr ? 100 : undefined;
+        grTrendChart.options.scales.y.ticks.color = muted;
+        grTrendChart.options.scales.y.grid.color = gridCol;
+        grTrendChart.options.plugins.legend.labels.color = muted;
+        Object.assign(grTrendChart.options.plugins.tooltip, getGraphsChartTooltipStyle());
+        grTrendChart.update('none');
+        ensureChartVisible(() => grTrendChart);
+        animateChartCanvas(grTrendChart.canvas, 'line');
+        return;
+    }
+
+    if (grTrendChart) { try { grTrendChart.destroy(); } catch(e){} grTrendChart = null; }
+    const canvas = getFreshCanvas('grTrendChart', 'block');
+    if (!canvas) return;
+
+    const initialDatasets = isWr
         ? [
-            { label: 'Cumulative Win %', data: cumWr, borderColor: accent, backgroundColor: 'transparent', borderWidth: 2.5, tension: 0.35, pointRadius: 2 },
-            { label: 'Rolling 10-Trade Win %', data: rollWr, borderColor: posCol, backgroundColor: 'transparent', borderDash: [5, 4], borderWidth: 2, tension: 0.35, pointRadius: 2 }
+            { label: 'Cumulative Win %', data: cumWr, borderColor: accent, backgroundColor: 'transparent', fill: false, borderDash: [], borderWidth: 2.5, tension: 0.35, pointRadius: 2 },
+            { label: 'Rolling 10-Trade Win %', data: rollWr, borderColor: posCol, backgroundColor: 'transparent', fill: false, borderDash: [5, 4], borderWidth: 2, tension: 0.35, pointRadius: 2 }
         ]
         : [
-            { label: 'Avg Win ($)', data: runAvgW, borderColor: posCol, backgroundColor: 'rgba(22,163,74,0.08)', fill: true, borderWidth: 2.5, tension: 0.35, pointRadius: 2 },
-            { label: 'Avg Loss ($ abs)', data: runAvgL, borderColor: negCol, backgroundColor: 'rgba(220,38,38,0.08)', fill: true, borderWidth: 2.5, tension: 0.35, pointRadius: 2 }
+            { label: 'Avg Win ($)', data: runAvgW, borderColor: posCol, backgroundColor: 'rgba(22,163,74,0.08)', fill: true, borderDash: [], borderWidth: 2.5, tension: 0.35, pointRadius: 2 },
+            { label: 'Avg Loss ($ abs)', data: runAvgL, borderColor: negCol, backgroundColor: 'rgba(220,38,38,0.08)', fill: true, borderDash: [], borderWidth: 2.5, tension: 0.35, pointRadius: 2 }
         ];
 
-    if (typeof Chart === 'undefined') return;
     grTrendChart = new Chart(canvas, {
         type: 'line',
-        data: { labels, datasets },
+        data: { labels, datasets: initialDatasets },
         options: {
             responsive: true,
             maintainAspectRatio: false,
@@ -9287,7 +10702,7 @@ function renderGraphsTrend(filteredTrades) {
                 x: { ticks: { color: muted, maxTicksLimit: 10 }, grid: { color: gridCol } },
                 y: {
                     beginAtZero: true,
-                    max: grTrendMode === 'winrate' ? 100 : undefined,
+                    max: isWr ? 100 : undefined,
                     ticks: { color: muted, callback: v => grTrendMode === 'winrate' ? `${v}%` : `$${v}` },
                     grid: { color: gridCol }
                 }
@@ -9307,6 +10722,8 @@ function renderGraphsTrend(filteredTrades) {
             }
         }
     });
+    ensureChartVisible(() => grTrendChart);
+    animateChartCanvas(canvas, 'line');
 }
 
 function renderYearlyHeatmap() {
@@ -9447,32 +10864,34 @@ function initGraphsListeners() {
 }
 
 function rebuildDashboardCharts() {
-  destroyDashboardCharts();
   if (typeof Chart === 'undefined') return;
 
-  const twEl = getFreshCanvas('tradeWinChart', 'block');
-  const pfEl = getFreshCanvas('profitFactorChart', 'block');
-  const dwEl = getFreshCanvas('dayWinChart', 'block');
-  const awlEl = getFreshCanvas('avgWinLossChart', 'block');
+  try {
+    if (!tradeWinChart || !tradeWinChart.canvas || !tradeWinChart.canvas.isConnected) {
+      const twEl = getFreshCanvas('tradeWinChart', 'block');
+      if (twEl) tradeWinChart = initGaugeChart(twEl);
+    }
+    if (!profitFactorChart || !profitFactorChart.canvas || !profitFactorChart.canvas.isConnected) {
+      const pfEl = getFreshCanvas('profitFactorChart', 'block');
+      if (pfEl) profitFactorChart = initRingChart(pfEl);
+    }
+    if (!dayWinChart || !dayWinChart.canvas || !dayWinChart.canvas.isConnected) {
+      const dwEl = getFreshCanvas('dayWinChart', 'block');
+      if (dwEl) dayWinChart = initGaugeChart(dwEl);
+    }
+    if (!avgWinLossChart || !avgWinLossChart.canvas || !avgWinLossChart.canvas.isConnected) {
+      const awlEl = getFreshCanvas('avgWinLossChart', 'block');
+      if (awlEl) avgWinLossChart = initAvgWinLossChart(awlEl);
+    }
+    ensureChartVisible(() => tradeWinChart);
+    ensureChartVisible(() => profitFactorChart);
+    ensureChartVisible(() => dayWinChart);
+    ensureChartVisible(() => avgWinLossChart);
+  } catch (e) { console.error('Dashboard mini charts error:', e); }
 
-  if (twEl) tradeWinChart = initGaugeChart(twEl);
-  if (pfEl) profitFactorChart = initRingChart(pfEl);
-  if (dwEl) dayWinChart = initGaugeChart(dwEl);
-  if (awlEl) avgWinLossChart = initAvgWinLossChart(awlEl);
-
-  const cEl = document.getElementById('cumPnlChart');
-  const wEl = document.getElementById('weeklyPerfChart');
-  if (currentMainChartMode === 'cum-pnl') {
-    if (wEl) wEl.style.display = 'none';
-    if (cEl) cEl.style.display = 'block';
-    chartSwitchIcon.className = 'fa-solid fa-chart-line';
-    initChart(); updateChart();
-  } else {
-    if (cEl) cEl.style.display = 'none';
-    if (wEl) wEl.style.display = 'block';
-    chartSwitchIcon.className = 'fa-solid fa-chart-column';
-    initWeeklyPerfChart(); updateWeeklyPerfChart();
-  }
+  try {
+    initChart(true);
+  } catch (e) { console.error('Dashboard main chart error:', e); }
 }
 
 function init(){

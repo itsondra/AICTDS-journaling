@@ -444,6 +444,211 @@ body{
 .remove-img-btn { position: absolute; top: 8px; right: 8px; width: 28px; height: 28px; border-radius: 50%; background: rgba(0,0,0,0.6); color: white; border: none; cursor: pointer; display: flex; align-items: center; justify-content: center; transition: transform .2s; }
 .remove-img-btn:hover { transform: scale(1.1); background: rgba(220,38,38,0.9); }
 
+/* MULTI-IMAGE PREVIEW, GRIDS & LIGHTBOX */
+.image-upload-area.drag-over {
+  outline: 2px dashed var(--accent);
+  outline-offset: 4px;
+  border-radius: 10px;
+  background: var(--accent-soft, rgba(106,87,255,0.08));
+}
+.img-count-pill {
+  font-size: 11px;
+  font-weight: 700;
+  color: var(--accent);
+  margin-left: 5px;
+}
+.img-hint {
+  font-size: 11px;
+  color: var(--muted);
+  line-height: 1.35;
+}
+.preview-grid {
+  display: none;
+  grid-template-columns: repeat(auto-fill, minmax(88px, 1fr));
+  gap: 8px;
+  margin-top: 6px;
+}
+.preview-grid.has-images { display: grid; }
+.preview-thumb {
+  position: relative;
+  border-radius: 8px;
+  overflow: hidden;
+  border: 1px solid var(--border-light);
+  background: var(--bg);
+  aspect-ratio: 16 / 10;
+}
+.preview-thumb img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+  cursor: zoom-in;
+  transition: transform .18s ease;
+}
+.preview-thumb img:hover { transform: scale(1.04); }
+.preview-thumb-idx {
+  position: absolute;
+  left: 4px;
+  bottom: 4px;
+  font-size: 10px;
+  font-weight: 800;
+  padding: 1px 5px;
+  border-radius: 4px;
+  background: rgba(0,0,0,0.68);
+  color: #fff;
+  pointer-events: none;
+}
+.preview-thumb .remove-img-btn {
+  top: 4px;
+  right: 4px;
+  width: 22px;
+  height: 22px;
+  font-size: 11px;
+}
+.attachment-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 3px;
+  margin-left: 4px;
+  color: var(--muted);
+  font-size: 12px;
+  font-weight: 700;
+}
+.attachment-count {
+  font-size: 11px;
+  font-weight: 800;
+  color: var(--accent);
+}
+.card-images-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 6px;
+  margin-top: 4px;
+}
+.card-images-grid.single { grid-template-columns: 1fr; }
+.card-images-grid .card-image-thumb {
+  width: 100%;
+  height: 112px;
+  object-fit: cover;
+  margin-top: 0;
+  cursor: zoom-in;
+  display: block;
+}
+.card-images-grid.single .card-image-thumb {
+  height: auto;
+  max-height: 260px;
+  object-fit: contain;
+}
+.jn-card-image-wrap { position: relative; }
+.jn-card-image-wrap .jn-card-image { display: block; }
+.jn-img-count-badge {
+  position: absolute;
+  right: 8px;
+  bottom: 8px;
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 3px 7px;
+  border-radius: 999px;
+  background: rgba(15, 23, 42, 0.8);
+  color: #fff;
+  font-size: 11px;
+  font-weight: 700;
+  backdrop-filter: blur(4px);
+  pointer-events: none;
+}
+.slide-gallery-sub {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 8px;
+  margin-top: 8px;
+}
+.slide-gallery-sub img {
+  width: 100%;
+  height: 112px;
+  object-fit: cover;
+  border-radius: 8px;
+  border: 1px solid var(--border-light);
+  cursor: zoom-in;
+  display: block;
+}
+.img-lightbox {
+  position: fixed;
+  inset: 0;
+  z-index: 4000;
+  display: none;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  background: rgba(5, 8, 18, 0.92);
+  padding: 20px;
+  gap: 12px;
+}
+.img-lightbox.open { display: flex; }
+.img-lightbox-top {
+  width: min(94vw, 1280px);
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  color: #fff;
+  font-size: 13px;
+  font-weight: 700;
+  gap: 12px;
+}
+.img-lightbox-stage {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: min(94vw, 1280px);
+  max-height: 76vh;
+}
+.img-lightbox-stage img {
+  max-width: 100%;
+  max-height: 76vh;
+  object-fit: contain;
+  border-radius: 10px;
+  box-shadow: 0 20px 60px rgba(0,0,0,0.55);
+}
+.img-lb-btn {
+  border: 1px solid rgba(255,255,255,0.22);
+  background: rgba(255,255,255,0.12);
+  color: #fff;
+  width: 38px;
+  height: 38px;
+  border-radius: 50%;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 16px;
+  transition: background .15s ease, transform .15s ease;
+}
+.img-lb-btn:hover { background: rgba(255,255,255,0.26); }
+.img-lb-nav { position: absolute; top: 50%; transform: translateY(-50%); }
+.img-lb-prev { left: 8px; }
+.img-lb-next { right: 8px; }
+.img-lb-thumbs {
+  display: flex;
+  gap: 8px;
+  max-width: 94vw;
+  overflow-x: auto;
+  padding: 4px;
+}
+.img-lb-thumbs img {
+  height: 52px;
+  width: 78px;
+  object-fit: cover;
+  border-radius: 6px;
+  opacity: 0.55;
+  cursor: pointer;
+  border: 2px solid transparent;
+  flex-shrink: 0;
+  transition: opacity .15s ease, border-color .15s ease;
+}
+.img-lb-thumbs img.active { opacity: 1; border-color: #fff; }
+.img-lb-thumbs img:hover { opacity: 0.9; }
+
 @media(max-width:1000px){
   .day-modal{ flex-direction: column; width:95vw; height: auto; max-height: 90vh; overflow-y: scroll; }
   .left-form { width: 100%; border-right: none; border-bottom: 1px solid var(--border-light); }
@@ -4923,22 +5128,22 @@ body[data-animations="off"] .tag-chip.chip-fresh {
         </div>
 
         <div class="section">
-            <div class="small-muted">Screenshot</div>
-            <div class="image-upload-area">
+            <div class="small-muted" style="display:flex;justify-content:space-between;align-items:center;">
+                <span>Screenshots <span id="tradeImgsCount" class="img-count-pill"></span></span>
+                <button type="button" id="clearCreateImgsBtn" class="btn-cancel" style="display:none;font-size:11px;padding:3px 8px;">Smazat vše</button>
+            </div>
+            <div class="image-upload-area" id="tradeImgDropzone">
                 <div class="upload-buttons">
-                    <input type="file" id="tradeImgInput" accept="image/*" class="hidden-file-input">
+                    <input type="file" id="tradeImgInput" accept="image/*" multiple class="hidden-file-input">
                     <label for="tradeImgInput" class="upload-btn">
-                        <i class="fa-solid fa-folder-open"></i> File
+                        <i class="fa-solid fa-folder-open"></i> Files
                     </label>
                     <button type="button" class="upload-btn" id="pasteImgBtn">
-                        <i class="fa-solid fa-paste"></i> Paste
+                        <i class="fa-solid fa-paste"></i> Paste (Ctrl+V)
                     </button>
                 </div>
-                
-                <div class="preview-container" id="previewContainer">
-                    <img id="tradeImgPreview" class="trade-preview-img" src="" alt="Preview">
-                    <button class="remove-img-btn" id="removeImgBtn"><i class="fa-solid fa-xmark"></i></button>
-                </div>
+                <div class="img-hint">Více souborů najednou, přetažení (drag &amp; drop) nebo Ctrl+V.</div>
+                <div class="preview-grid" id="previewContainer"></div>
             </div>
         </div>
 
@@ -4977,6 +5182,21 @@ body[data-animations="off"] .tag-chip.chip-fresh {
       </div>
   </div>
   <div id="stToast" class="st-toast" role="status" aria-live="polite"></div>
+  <div id="imgLightbox" class="img-lightbox" role="dialog" aria-modal="true" aria-label="Screenshot gallery">
+      <div class="img-lightbox-top">
+          <span id="imgLbCaption"></span>
+          <div style="display:flex;align-items:center;gap:10px;">
+              <span id="imgLbCounter"></span>
+              <button type="button" class="img-lb-btn" id="imgLbClose" aria-label="Zavřít"><i class="fa-solid fa-xmark"></i></button>
+          </div>
+      </div>
+      <div class="img-lightbox-stage">
+          <button type="button" class="img-lb-btn img-lb-nav img-lb-prev" id="imgLbPrev" aria-label="Předchozí"><i class="fa-solid fa-chevron-left"></i></button>
+          <img id="imgLbImg" src="" alt="Screenshot">
+          <button type="button" class="img-lb-btn img-lb-nav img-lb-next" id="imgLbNext" aria-label="Další"><i class="fa-solid fa-chevron-right"></i></button>
+      </div>
+      <div class="img-lb-thumbs" id="imgLbThumbs"></div>
+  </div>
   <script>
 /* =====================================
     STORAGE & DATA CONFIG
@@ -5074,7 +5294,8 @@ let grTrendMode = 'winrate';
 let grHeatmapYear = new Date().getFullYear();
 let dashboardChartsDirty = false;
 let currentView = 'dashboard';
-let currentImageBase64 = null; // New trade image
+let currentImagesBase64 = []; // New trade screenshots
+let activeEditPasteCallback = null;
 let currentSlideTradeId = null;
 
 function ensureProfilesInitialized() {
@@ -5099,9 +5320,60 @@ function loadTradesForCurrentProfile() {
     const data = localStorage.getItem(STORAGE_PREFIX + currentProfileId);
     trades = JSON.parse(data || '[]');
 }
-function saveTrades(){ 
-    if (!currentProfileId) return;
-    localStorage.setItem(STORAGE_PREFIX + currentProfileId, JSON.stringify(trades)); 
+function isSafeImgSrc(src) {
+    if (typeof src !== 'string') return false;
+    const s = src.trim();
+    return s.startsWith('data:image/') || s.startsWith('blob:') || s.startsWith('https://') || s.startsWith('http://');
+}
+
+function getTradeImages(t) {
+    if (!t) return [];
+    const list = [];
+    if (Array.isArray(t.images)) {
+        t.images.forEach(src => {
+            if (isSafeImgSrc(src) && !list.includes(src)) list.push(src);
+        });
+    }
+    if (isSafeImgSrc(t.image) && !list.includes(t.image)) {
+        list.unshift(t.image);
+    }
+    return list;
+}
+
+function setTradeImages(t, imgs) {
+    if (!t) return;
+    const clean = [];
+    if (Array.isArray(imgs)) {
+        imgs.forEach(src => {
+            if (isSafeImgSrc(src) && !clean.includes(src)) clean.push(src);
+        });
+    }
+    t.images = clean;
+    delete t.image; // avoid duplicating first base64 image in localStorage
+}
+
+function hasTradeImages(t) {
+    return getTradeImages(t).length > 0;
+}
+
+function safeSetStorageItem(key, value) {
+    try {
+        localStorage.setItem(key, value);
+        return true;
+    } catch (err) {
+        console.error('localStorage quota error:', err);
+        alert(
+            appSettings.language === 'en'
+                ? 'Browser storage limit reached (~5 MB). Lower screenshot quality in Settings or delete older screenshots.'
+                : 'Došlo místo v úložišti prohlížeče (~5 MB). Sniž kvalitu screenshotů v Settings nebo smaž starší obrázky.'
+        );
+        return false;
+    }
+}
+
+function saveTrades() {
+    if (!currentProfileId) return false;
+    return safeSetStorageItem(STORAGE_PREFIX + currentProfileId, JSON.stringify(trades));
 }
 
 function getProfileNameById(id) {
@@ -5198,9 +5470,11 @@ function propagateTradeCreate(originProfileId, sourceTrade) {
         const exists = arr.some(x => x.syncGroupId && x.syncGroupId === sourceTrade.syncGroupId);
         if (!exists) {
             const copy = Object.assign({}, sourceTrade, { id: uid(), syncedFrom: originProfileId });
+            setTradeImages(copy, getTradeImages(sourceTrade));
             arr.push(copy);
-            localStorage.setItem(STORAGE_PREFIX + tid, JSON.stringify(arr));
-            syncedProfiles++;
+            if (safeSetStorageItem(STORAGE_PREFIX + tid, JSON.stringify(arr))) {
+                syncedProfiles++;
+            }
         }
     });
     return syncedProfiles;
@@ -5231,13 +5505,14 @@ function propagateTradeUpdate(originProfileId, updatedTrade) {
                 x.rightNote = updatedTrade.rightNote || '';
                 x.mistakeNote = updatedTrade.mistakeNote || '';
                 x.notes = updatedTrade.notes;
-                x.image = updatedTrade.image;
+                setTradeImages(x, getTradeImages(updatedTrade));
                 changed = true;
             }
         });
         if (changed) {
-            localStorage.setItem(STORAGE_PREFIX + tid, JSON.stringify(arr));
-            updatedProfiles++;
+            if (safeSetStorageItem(STORAGE_PREFIX + tid, JSON.stringify(arr))) {
+                updatedProfiles++;
+            }
         }
     });
     return updatedProfiles;
@@ -5284,6 +5559,7 @@ function syncOneDirectionExisting(fromId, toId) {
         const fp = getTradeSyncFingerprint(t);
         if (!existingGroups.has(t.syncGroupId) && !existingPrints.has(fp)) {
             const copy = Object.assign({}, t, { id: uid(), syncedFrom: fromId });
+            setTradeImages(copy, getTradeImages(t));
             toArr.push(copy);
             existingGroups.add(t.syncGroupId);
             existingPrints.add(fp);
@@ -5292,12 +5568,16 @@ function syncOneDirectionExisting(fromId, toId) {
     });
 
     if (fromChanged) {
-        localStorage.setItem(STORAGE_PREFIX + fromId, JSON.stringify(fromArr));
-        if (fromId === currentProfileId) trades = fromArr;
+        if (safeSetStorageItem(STORAGE_PREFIX + fromId, JSON.stringify(fromArr)) && fromId === currentProfileId) {
+            trades = fromArr;
+        }
     }
     if (added > 0) {
-        localStorage.setItem(STORAGE_PREFIX + toId, JSON.stringify(toArr));
-        if (toId === currentProfileId) trades = toArr;
+        if (safeSetStorageItem(STORAGE_PREFIX + toId, JSON.stringify(toArr)) && toId === currentProfileId) {
+            trades = toArr;
+        } else if (toId !== currentProfileId) {
+            added = 0;
+        }
     }
     return added;
 }
@@ -5542,11 +5822,12 @@ const jnFilterState = {
     tagQuery: ''        // quick filter inside tag bank
 };
 
+const tradeImgDropzone = document.getElementById('tradeImgDropzone');
 const tradeImgInput = document.getElementById('tradeImgInput');
 const pasteImgBtn = document.getElementById('pasteImgBtn');
-const tradeImgPreview = document.getElementById('tradeImgPreview');
 const previewContainer = document.getElementById('previewContainer');
-const removeImgBtn = document.getElementById('removeImgBtn');
+const tradeImgsCount = document.getElementById('tradeImgsCount');
+const clearCreateImgsBtn = document.getElementById('clearCreateImgsBtn');
 
 /* =====================================
     UTIL & HELPER FUNCTIONS
@@ -6487,68 +6768,334 @@ const formMistakesPicker = mountTagPicker({
 });
 
 /* =====================================
-    IMAGE HANDLING (NEW PASTE + RESIZE)
+    LIGHTBOX GALLERY
     =====================================
 */
-function handleImageFile(file, callback = null) {
-    if (!file) return;
-    const reader = new FileReader();
-    reader.onload = function(event) {
-        const imgQ = Number(appSettings.imageQuality ?? 1);
-        if (imgQ >= 1) {
-            const base64 = event.target.result;
-            if (callback) callback(base64);
-            else {
-                currentImageBase64 = base64;
-                tradeImgPreview.src = currentImageBase64;
-                previewContainer.classList.add('has-image');
-            }
-            return;
-        }
-        const img = new Image();
-        img.onload = function() {
-            const canvas = document.createElement('canvas');
-            const MAX_WIDTH = 1200;
-            const scaleSize = MAX_WIDTH / img.width;
-            if (scaleSize < 1) { canvas.width = MAX_WIDTH; canvas.height = img.height * scaleSize; } else { canvas.width = img.width; canvas.height = img.height; }
-            const ctx = canvas.getContext('2d');
-            ctx.drawImage(img, 0, 0, canvas.width, canvas.height);
-            const base64 = canvas.toDataURL('image/jpeg', imgQ);
-            if(callback) callback(base64);
-            else {
-                currentImageBase64 = base64;
-                tradeImgPreview.src = currentImageBase64;
-                previewContainer.classList.add('has-image');
-            }
-        }
-        img.src = event.target.result;
-    }
-    reader.readAsDataURL(file);
+let lbImages = [];
+let lbIndex = 0;
+
+function isLightboxOpen() {
+    const lb = document.getElementById('imgLightbox');
+    return !!(lb && lb.classList.contains('open'));
 }
 
-tradeImgInput.addEventListener('change', function(e) { handleImageFile(e.target.files[0]); });
+function renderLightboxState() {
+    const imgEl = document.getElementById('imgLbImg');
+    const cntEl = document.getElementById('imgLbCounter');
+    const prevBtn = document.getElementById('imgLbPrev');
+    const nextBtn = document.getElementById('imgLbNext');
+    const thumbsEl = document.getElementById('imgLbThumbs');
+    if (!imgEl || lbImages.length === 0) return;
 
-pasteImgBtn.addEventListener('click', async function() {
+    imgEl.src = lbImages[lbIndex];
+    const multi = lbImages.length > 1;
+    if (cntEl) cntEl.textContent = multi ? `${lbIndex + 1} / ${lbImages.length}` : '';
+    if (prevBtn) prevBtn.style.display = multi ? 'inline-flex' : 'none';
+    if (nextBtn) nextBtn.style.display = multi ? 'inline-flex' : 'none';
+    if (thumbsEl) {
+        thumbsEl.style.display = multi ? 'flex' : 'none';
+        thumbsEl.innerHTML = '';
+        if (multi) {
+            lbImages.forEach((src, i) => {
+                const th = document.createElement('img');
+                th.src = src;
+                th.alt = `Screenshot ${i + 1}`;
+                if (i === lbIndex) th.classList.add('active');
+                th.addEventListener('click', () => {
+                    lbIndex = i;
+                    renderLightboxState();
+                });
+                thumbsEl.appendChild(th);
+            });
+        }
+    }
+}
+
+function openImageLightbox(images, startIndex = 0, caption = '') {
+    const list = Array.isArray(images) ? images.filter(isSafeImgSrc) : [];
+    if (list.length === 0) return;
+    const lb = document.getElementById('imgLightbox');
+    const capEl = document.getElementById('imgLbCaption');
+    if (!lb) return;
+    lbImages = list;
+    lbIndex = Math.max(0, Math.min(startIndex, list.length - 1));
+    if (capEl) capEl.textContent = caption || '';
+    renderLightboxState();
+    lb.classList.add('open');
+}
+
+function closeImageLightbox() {
+    const lb = document.getElementById('imgLightbox');
+    if (lb) lb.classList.remove('open');
+    const imgEl = document.getElementById('imgLbImg');
+    if (imgEl) imgEl.src = '';
+    lbImages = [];
+    lbIndex = 0;
+}
+
+function stepLightbox(delta) {
+    if (lbImages.length <= 1) return;
+    lbIndex = (lbIndex + delta + lbImages.length) % lbImages.length;
+    renderLightboxState();
+}
+
+(function bindLightboxEvents() {
+    const lb = document.getElementById('imgLightbox');
+    const closeBtn = document.getElementById('imgLbClose');
+    const prevBtn = document.getElementById('imgLbPrev');
+    const nextBtn = document.getElementById('imgLbNext');
+    if (closeBtn) closeBtn.addEventListener('click', closeImageLightbox);
+    if (prevBtn) prevBtn.addEventListener('click', (e) => { e.stopPropagation(); stepLightbox(-1); });
+    if (nextBtn) nextBtn.addEventListener('click', (e) => { e.stopPropagation(); stepLightbox(1); });
+    if (lb) {
+        lb.addEventListener('click', (e) => {
+            if (e.target === lb || e.target.classList.contains('img-lightbox-stage')) {
+                closeImageLightbox();
+            }
+        });
+    }
+    document.addEventListener('keydown', (e) => {
+        if (!isLightboxOpen()) return;
+        if (e.key === 'Escape') { e.preventDefault(); closeImageLightbox(); }
+        else if (e.key === 'ArrowLeft') { e.preventDefault(); stepLightbox(-1); }
+        else if (e.key === 'ArrowRight') { e.preventDefault(); stepLightbox(1); }
+    });
+})();
+
+/* =====================================
+    MULTI-IMAGE HANDLING (FILES + PASTE + DRAG & DROP)
+    =====================================
+*/
+function readAndProcessImageFile(file) {
+    return new Promise((resolve) => {
+        if (!file || (file.type && !file.type.startsWith('image/'))) {
+            resolve(null);
+            return;
+        }
+        const reader = new FileReader();
+        reader.onerror = () => resolve(null);
+        reader.onload = function(event) {
+            const rawBase64 = event.target.result;
+            const imgQ = Number(appSettings.imageQuality ?? 1);
+            if (imgQ >= 1) {
+                resolve(isSafeImgSrc(rawBase64) ? rawBase64 : null);
+                return;
+            }
+            const img = new Image();
+            img.onerror = () => resolve(isSafeImgSrc(rawBase64) ? rawBase64 : null);
+            img.onload = function() {
+                const canvas = document.createElement('canvas');
+                const MAX_WIDTH = 1200;
+                const scaleSize = MAX_WIDTH / img.width;
+                if (scaleSize < 1) {
+                    canvas.width = MAX_WIDTH;
+                    canvas.height = Math.round(img.height * scaleSize);
+                } else {
+                    canvas.width = img.width;
+                    canvas.height = img.height;
+                }
+                const ctx = canvas.getContext('2d');
+                ctx.drawImage(img, 0, 0, canvas.width, canvas.height);
+                const compressed = canvas.toDataURL('image/jpeg', imgQ);
+                resolve(compressed.length < rawBase64.length ? compressed : rawBase64);
+            };
+            img.src = rawBase64;
+        };
+        reader.readAsDataURL(file);
+    });
+}
+
+function handleImageFile(file, callback = null) {
+    readAndProcessImageFile(file).then(base64 => {
+        if (!base64) return;
+        if (callback) callback(base64);
+        else {
+            currentImagesBase64.push(base64);
+            renderCreateImagePreviews();
+        }
+    });
+}
+
+async function handleImageFiles(fileList, onAdd) {
+    const files = Array.from(fileList || []).filter(f => f && (!f.type || f.type.startsWith('image/')));
+    if (files.length === 0) return 0;
+    const processed = await Promise.all(files.map(readAndProcessImageFile));
+    const valid = processed.filter(isSafeImgSrc);
+    if (valid.length > 0 && typeof onAdd === 'function') {
+        onAdd(valid);
+    }
+    return valid.length;
+}
+
+async function pasteImagesFromClipboard(onAdd) {
     try {
+        if (!navigator.clipboard || !navigator.clipboard.read) {
+            alert(appSettings.language === 'en'
+                ? 'Clipboard image API unavailable. Press Ctrl+V directly inside the modal or use Files.'
+                : 'Tento prohlížeč nepodporuje tlačítko Paste. Použij přímo Ctrl+V v modalu nebo tlačítko Files.');
+            return;
+        }
         const clipboardItems = await navigator.clipboard.read();
-        let foundImage = false;
+        const blobs = [];
         for (const item of clipboardItems) {
             const imageType = item.types.find(type => type.startsWith('image/'));
             if (imageType) {
                 const blob = await item.getType(imageType);
-                handleImageFile(blob);
-                foundImage = true;
-                break;
+                blobs.push(blob);
             }
         }
-        if (!foundImage) alert('Ve schránce nebyl nalezen žádný obrázek.');
-    } catch (err) { console.error(err); alert('Nepodařilo se načíst schránku. Zkontrolujte oprávnění prohlížeče nebo použijte tlačítko Upload.'); }
+        if (blobs.length === 0) {
+            alert(appSettings.language === 'en' ? 'No image found in clipboard.' : 'Ve schránce nebyl nalezen žádný obrázek.');
+            return;
+        }
+        const added = await handleImageFiles(blobs, onAdd);
+        if (added > 0 && typeof showSettingsToast === 'function') {
+            showSettingsToast(appSettings.language === 'en'
+                ? `Added ${added} screenshot(s)`
+                : `Přidáno ${added} ${added === 1 ? 'obrázek' : (added < 5 ? 'obrázky' : 'obrázků')}`);
+        }
+    } catch (err) {
+        console.error(err);
+        alert(appSettings.language === 'en'
+            ? 'Could not read clipboard. Try pressing Ctrl+V directly or use Files.'
+            : 'Nepodařilo se načíst schránku. Zkus přímo Ctrl+V nebo tlačítko Files.');
+    }
+}
+
+function bindImageDropzone(zoneEl, onAdd) {
+    if (!zoneEl) return;
+    let dragDepth = 0;
+    zoneEl.addEventListener('dragenter', (e) => {
+        e.preventDefault();
+        dragDepth++;
+        zoneEl.classList.add('drag-over');
+    });
+    zoneEl.addEventListener('dragover', (e) => {
+        e.preventDefault();
+        if (e.dataTransfer) e.dataTransfer.dropEffect = 'copy';
+    });
+    zoneEl.addEventListener('dragleave', () => {
+        dragDepth = Math.max(0, dragDepth - 1);
+        if (dragDepth === 0) zoneEl.classList.remove('drag-over');
+    });
+    zoneEl.addEventListener('drop', async (e) => {
+        e.preventDefault();
+        dragDepth = 0;
+        zoneEl.classList.remove('drag-over');
+        if (e.dataTransfer && e.dataTransfer.files && e.dataTransfer.files.length > 0) {
+            await handleImageFiles(e.dataTransfer.files, onAdd);
+        }
+    });
+}
+
+function renderImagePreviewGrid(containerEl, imagesArr, opts = {}) {
+    if (!containerEl) return;
+    const { onRemove, countEl, clearBtnEl, caption = '' } = opts;
+    const list = Array.isArray(imagesArr) ? imagesArr : [];
+    containerEl.innerHTML = '';
+    containerEl.classList.toggle('has-images', list.length > 0);
+    if (countEl) countEl.textContent = list.length > 0 ? `(${list.length})` : '';
+    if (clearBtnEl) clearBtnEl.style.display = list.length > 0 ? 'inline-flex' : 'none';
+
+    list.forEach((src, idx) => {
+        const tile = document.createElement('div');
+        tile.className = 'preview-thumb';
+
+        const img = document.createElement('img');
+        img.src = src;
+        img.alt = `Screenshot ${idx + 1}`;
+        img.title = appSettings.language === 'en' ? 'Click to enlarge' : 'Klikni pro zvětšení';
+        img.addEventListener('click', (e) => {
+            e.stopPropagation();
+            openImageLightbox(list, idx, caption);
+        });
+
+        const badge = document.createElement('span');
+        badge.className = 'preview-thumb-idx';
+        badge.textContent = `#${idx + 1}`;
+
+        const delBtn = document.createElement('button');
+        delBtn.type = 'button';
+        delBtn.className = 'remove-img-btn';
+        delBtn.title = appSettings.language === 'en' ? 'Remove screenshot' : 'Odstranit obrázek';
+        delBtn.innerHTML = '<i class="fa-solid fa-xmark"></i>';
+        delBtn.addEventListener('click', (e) => {
+            e.stopPropagation();
+            if (typeof onRemove === 'function') onRemove(idx);
+        });
+
+        tile.appendChild(img);
+        tile.appendChild(badge);
+        tile.appendChild(delBtn);
+        containerEl.appendChild(tile);
+    });
+}
+
+function addCreateImages(newImgs) {
+    currentImagesBase64.push(...newImgs);
+    renderCreateImagePreviews();
+}
+
+function renderCreateImagePreviews() {
+    renderImagePreviewGrid(previewContainer, currentImagesBase64, {
+        countEl: tradeImgsCount,
+        clearBtnEl: clearCreateImgsBtn,
+        caption: modalDate ? `New trade (${modalDate})` : 'New trade',
+        onRemove: (idx) => {
+            currentImagesBase64.splice(idx, 1);
+            renderCreateImagePreviews();
+        }
+    });
+}
+
+tradeImgInput.addEventListener('change', async function(e) {
+    await handleImageFiles(e.target.files, addCreateImages);
+    tradeImgInput.value = '';
 });
 
-removeImgBtn.addEventListener('click', function() {
-    currentImageBase64 = null;
-    tradeImgInput.value = '';
-    previewContainer.classList.remove('has-image');
+pasteImgBtn.addEventListener('click', async function() {
+    activeEditPasteCallback = null;
+    await pasteImagesFromClipboard(addCreateImages);
+});
+
+if (clearCreateImgsBtn) {
+    clearCreateImgsBtn.addEventListener('click', function() {
+        currentImagesBase64 = [];
+        tradeImgInput.value = '';
+        renderCreateImagePreviews();
+    });
+}
+
+bindImageDropzone(tradeImgDropzone, addCreateImages);
+
+// Focus inside left-form directs Ctrl+V back to the new trade form
+const leftFormEl = document.querySelector('#dayModal .left-form');
+if (leftFormEl) {
+    leftFormEl.addEventListener('mousedown', () => { activeEditPasteCallback = null; });
+    leftFormEl.addEventListener('focusin', () => { activeEditPasteCallback = null; });
+}
+
+// Global Ctrl+V / Cmd+V image paste while day modal is open
+document.addEventListener('paste', async (e) => {
+    if (!modalBackdrop || modalBackdrop.style.display !== 'flex' || isLightboxOpen()) return;
+    const items = e.clipboardData && e.clipboardData.items;
+    if (!items) return;
+    const imgFiles = [];
+    for (const item of items) {
+        if (item.kind === 'file' && item.type.startsWith('image/')) {
+            const f = item.getAsFile();
+            if (f) imgFiles.push(f);
+        }
+    }
+    if (imgFiles.length === 0) return;
+    e.preventDefault();
+    const targetFn = typeof activeEditPasteCallback === 'function' ? activeEditPasteCallback : addCreateImages;
+    const added = await handleImageFiles(imgFiles, targetFn);
+    if (added > 0 && typeof showSettingsToast === 'function') {
+        showSettingsToast(appSettings.language === 'en'
+            ? `Pasted ${added} screenshot(s)`
+            : `Vloženo ${added} ${added === 1 ? 'obrázek' : (added < 5 ? 'obrázky' : 'obrázků')}`);
+    }
 });
 
 /* =====================================
@@ -6579,8 +7126,9 @@ function openDayModal(iso, focusTradeId = null){
   formMistakesPicker.refresh();
   formNotes.value = '';
   formRisk.value = '';
-  currentImageBase64 = null;
-  previewContainer.classList.remove('has-image');
+  activeEditPasteCallback = null;
+  currentImagesBase64 = [];
+  renderCreateImagePreviews();
   tradeImgInput.value = '';
   document.querySelectorAll('#riskPresetsContainer .risk-btn, #rrPresetsContainer .risk-btn').forEach(b => b.classList.remove('active'));
 
@@ -6599,6 +7147,7 @@ function openDayModal(iso, focusTradeId = null){
 function closeDayModal(){
   modalBackdrop.style.display = 'none';
   modalDate = null;
+  activeEditPasteCallback = null;
 }
 
 function setDir(dir){
@@ -6653,12 +7202,15 @@ saveDayTradeBtn.addEventListener('click', ()=>{
     mistakeNote: finalMistakeNote,
     right: composeTagField(finalRightTags, finalRightNote),
     mistakes: composeTagField(finalMistakeTags, finalMistakeNote),
-    notes: formNotes.value || '',
-    image: currentImageBase64 || null
+    notes: formNotes.value || ''
   };
+  setTradeImages(payload, currentImagesBase64);
 
   trades.push(payload);
-  saveTrades();
+  if (!saveTrades()) {
+    trades.pop();
+    return;
+  }
   const syncedCnt = propagateTradeCreate(currentProfileId, payload);
   if (syncedCnt > 0) {
     showSettingsToast(appSettings.language === 'en' ? `Trade synced to ${syncedCnt} other profile(s)` : `Obchod synchronizován do ${syncedCnt} ${syncedCnt === 1 ? 'dalšího účtu' : 'dalších účtů'}`);
@@ -6676,8 +7228,8 @@ saveDayTradeBtn.addEventListener('click', ()=>{
   formMistakesPicker.refresh();
   formNotes.value = '';
   formRisk.value = '';
-  currentImageBase64 = null;
-  previewContainer.classList.remove('has-image');
+  currentImagesBase64 = [];
+  renderCreateImagePreviews();
   tradeImgInput.value = '';
   document.querySelectorAll('#riskPresetsContainer .risk-btn, #rrPresetsContainer .risk-btn').forEach(b => b.classList.remove('active'));
   selectedDir = null;
@@ -6712,7 +7264,10 @@ function renderDayTradesList(focusTradeId = null){
     const mTags = getTradeTags(t, 'mistakes');
     const rNote = getTradeCleanNote(t, 'right');
     const mNote = getTradeCleanNote(t, 'mistakes');
-    const attachmentIcon = t.image ? '<i class="fa-solid fa-paperclip has-attachment-icon"></i>' : '';
+    const tradeImgs = getTradeImages(t);
+    const attachmentIcon = tradeImgs.length > 0
+      ? `<span class="attachment-badge" title="${tradeImgs.length} screenshot(s)"><i class="fa-solid fa-paperclip has-attachment-icon"></i>${tradeImgs.length > 1 ? `<span class="attachment-count">${tradeImgs.length}</span>` : ''}</span>`
+      : '';
 
     const rightSectionHtml = (rTags.length || rNote) ? `
       <div style="display:flex;flex-direction:column;gap:5px;">
@@ -6728,7 +7283,7 @@ function renderDayTradesList(focusTradeId = null){
         ${mNote ? `<div style="font-size:13px;color:var(--text);">${escapeHtml(mNote)}</div>` : ''}
       </div>` : '';
 
-    const hasDetail = !!(t.image || rightSectionHtml || mistakesSectionHtml || t.notes);
+    const hasDetail = !!(tradeImgs.length > 0 || rightSectionHtml || mistakesSectionHtml || t.notes);
 
     card.innerHTML = `
       <div class="card-top">
@@ -6746,7 +7301,7 @@ function renderDayTradesList(focusTradeId = null){
       </div>
       
       <div class="card-detail" id="detail-${t.id}" style="${hasDetail ? '' : 'display:none;'}">
-        ${t.image ? `<img src="${t.image}" class="card-image-thumb" onclick="window.open('${t.image}')" />` : ''}
+        ${tradeImgs.length > 0 ? `<div class="card-images-grid ${tradeImgs.length === 1 ? 'single' : ''}">${tradeImgs.map((src, idx) => `<img src="${src}" class="card-image-thumb" data-lb-idx="${idx}" alt="Screenshot ${idx + 1}" />`).join('')}</div>` : ''}
         ${rightSectionHtml}
         ${mistakesSectionHtml}
         ${t.notes ? `<div><b>Pozn.:</b> ${escapeHtml(t.notes)}</div>` : ''}
@@ -6800,11 +7355,22 @@ function renderDayTradesList(focusTradeId = null){
             <textarea class="edit-input" id="edit-notes-${t.id}" rows="2">${escapeHtml(t.notes || '')}</textarea>
          </div>
          <div>
-            <div class="edit-label">Image</div>
-             <div style="display:flex; gap:10px; align-items:center">
-                 ${t.image ? `<img src="${t.image}" style="height:40px; border-radius:4px;"> <button class="btn-cancel" id="btn-del-img-${t.id}" style="font-size:11px; padding:4px 8px">Remove</button>` : '<span style="font-size:12px;color:var(--muted)">No image</span>'}
-                 <input type="file" id="edit-file-${t.id}" style="font-size:12px">
-             </div>
+            <div class="edit-label" style="display:flex;justify-content:space-between;align-items:center;">
+                <span>Screenshots <span id="edit-img-count-${t.id}" class="img-count-pill"></span></span>
+                <button type="button" class="btn-cancel" id="edit-clear-imgs-${t.id}" style="display:none;font-size:11px;padding:2px 8px;">Smazat vše</button>
+            </div>
+            <div class="image-upload-area edit-img-dropzone" id="edit-dropzone-${t.id}">
+                <div class="upload-buttons">
+                    <input type="file" id="edit-file-${t.id}" accept="image/*" multiple class="hidden-file-input">
+                    <label for="edit-file-${t.id}" class="upload-btn" style="padding:6px 10px;font-size:12px;">
+                        <i class="fa-solid fa-folder-open"></i> Files
+                    </label>
+                    <button type="button" class="upload-btn" id="edit-paste-${t.id}" style="padding:6px 10px;font-size:12px;">
+                        <i class="fa-solid fa-paste"></i> Paste
+                    </button>
+                </div>
+                <div class="preview-grid" id="edit-img-grid-${t.id}"></div>
+            </div>
          </div>
          <div class="edit-actions">
             <button class="btn-cancel" id="btn-cancel-${t.id}">Cancel</button>
@@ -6844,40 +7410,92 @@ function renderDayTradesList(focusTradeId = null){
         setTags: (next) => { editMistakeTags = next; }
     });
 
+    // Lightbox click on trade card thumbnails
+    const tradeCaption = `${t.symbol} ${String(t.dir || '').toUpperCase()} (${t.date})`;
+    card.querySelectorAll('.card-image-thumb[data-lb-idx]').forEach(imgEl => {
+        imgEl.addEventListener('click', (e) => {
+            e.stopPropagation();
+            openImageLightbox(tradeImgs, Number(imgEl.dataset.lbIdx) || 0, tradeCaption);
+        });
+    });
+
+    // Multi-image logic for inline edit
+    let editImages = [...tradeImgs];
+    const editImgGrid = card.querySelector(`#edit-img-grid-${t.id}`);
+    const editImgCount = card.querySelector(`#edit-img-count-${t.id}`);
+    const editClearImgsBtn = card.querySelector(`#edit-clear-imgs-${t.id}`);
+    const editDropzone = card.querySelector(`#edit-dropzone-${t.id}`);
+    const editPasteBtn = card.querySelector(`#edit-paste-${t.id}`);
+    const fileInput = card.querySelector(`#edit-file-${t.id}`);
+
+    const renderEditImages = () => {
+        renderImagePreviewGrid(editImgGrid, editImages, {
+            countEl: editImgCount,
+            clearBtnEl: editClearImgsBtn,
+            caption: tradeCaption,
+            onRemove: (idx) => {
+                editImages.splice(idx, 1);
+                renderEditImages();
+            }
+        });
+    };
+    const addEditImages = (newImgs) => {
+        editImages.push(...newImgs);
+        renderEditImages();
+    };
+    renderEditImages();
+
+    editPanel.addEventListener('mousedown', () => { activeEditPasteCallback = addEditImages; });
+    editPanel.addEventListener('focusin', () => { activeEditPasteCallback = addEditImages; });
+
+    fileInput.addEventListener('change', async (e) => {
+        activeEditPasteCallback = addEditImages;
+        await handleImageFiles(e.target.files, addEditImages);
+        fileInput.value = '';
+    });
+    if (editPasteBtn) {
+        editPasteBtn.addEventListener('click', async () => {
+            activeEditPasteCallback = addEditImages;
+            await pasteImagesFromClipboard(addEditImages);
+        });
+    }
+    if (editClearImgsBtn) {
+        editClearImgsBtn.addEventListener('click', () => {
+            editImages = [];
+            fileInput.value = '';
+            renderEditImages();
+        });
+    }
+    bindImageDropzone(editDropzone, addEditImages);
+
     // Toggle Edit
     btnEdit.addEventListener('click', () => {
         const isOpen = editPanel.classList.contains('open');
         if(isOpen) {
             editPanel.classList.remove('open');
             detailPanel.style.display = hasDetail ? 'flex' : 'none';
+            if (activeEditPasteCallback === addEditImages) activeEditPasteCallback = null;
         } else {
             editPanel.classList.add('open');
             detailPanel.style.display = 'none';
+            activeEditPasteCallback = addEditImages;
         }
     });
 
     btnCancel.addEventListener('click', () => {
+        editImages = [...tradeImgs];
+        renderEditImages();
         editPanel.classList.remove('open');
         detailPanel.style.display = hasDetail ? 'flex' : 'none';
+        if (activeEditPasteCallback === addEditImages) activeEditPasteCallback = null;
     });
 
     if (focusTradeId && focusTradeId === t.id) {
         editPanel.classList.add('open');
         detailPanel.style.display = 'none';
+        activeEditPasteCallback = addEditImages;
         requestAnimationFrame(() => card.scrollIntoView({ behavior: 'smooth', block: 'nearest' }));
     }
-
-    // Image logic for edit
-    let editNewImage = null;
-    let keepOldImage = !!t.image;
-    const btnDelImg = card.querySelector(`#btn-del-img-${t.id}`);
-    if(btnDelImg) {
-        btnDelImg.addEventListener('click', ()=>{ keepOldImage = false; btnDelImg.parentElement.innerHTML = '<span style="font-size:12px;color:var(--negative)">Marked for removal</span>'; });
-    }
-    const fileInput = card.querySelector(`#edit-file-${t.id}`);
-    fileInput.addEventListener('change', (e)=>{
-        handleImageFile(e.target.files[0], (base64) => { editNewImage = base64; });
-    });
 
     // SAVE
     btnSave.addEventListener('click', () => {
@@ -6899,6 +7517,8 @@ function renderDayTradesList(focusTradeId = null){
 
         const tradeIdx = trades.findIndex(x => x.id === t.id);
         if(tradeIdx !== -1) {
+            const prevSnapshot = Object.assign({}, trades[tradeIdx]);
+            if (Array.isArray(trades[tradeIdx].images)) prevSnapshot.images = [...trades[tradeIdx].images];
             trades[tradeIdx].pnl = Number(newPnl);
             trades[tradeIdx].rr = newRR ? Number(newRR) : null;
             trades[tradeIdx].symbol = newSym;
@@ -6910,11 +7530,13 @@ function renderDayTradesList(focusTradeId = null){
             trades[tradeIdx].mistakes = composeTagField(finalMTags, cleanMNote);
             trades[tradeIdx].right = composeTagField(finalRTags, cleanRNote);
             trades[tradeIdx].notes = newNotes;
+            setTradeImages(trades[tradeIdx], editImages);
             
-            if(editNewImage) trades[tradeIdx].image = editNewImage;
-            else if(!keepOldImage) trades[tradeIdx].image = null;
-            
-            saveTrades();
+            if (!saveTrades()) {
+                trades[tradeIdx] = prevSnapshot;
+                return;
+            }
+            if (activeEditPasteCallback === addEditImages) activeEditPasteCallback = null;
             propagateTradeUpdate(currentProfileId, trades[tradeIdx]);
             refreshAll();
             renderDayTradesList();
@@ -6923,6 +7545,7 @@ function renderDayTradesList(focusTradeId = null){
 
     btnDel.addEventListener('click', ()=>{
       if(!confirm(`Opravdu smazat ${t.symbol}?`)) return;
+      if (activeEditPasteCallback === addEditImages) activeEditPasteCallback = null;
       trades = trades.filter(x => x.id !== t.id);
       saveTrades();
       propagateTradeDelete(currentProfileId, [t]);
@@ -7268,7 +7891,7 @@ function renderJournalingView() {
         journalTrades = journalTrades.filter(t => t.symbol === jnFilterState.symbol);
     }
     if (jnFilterState.onlyImage) {
-        journalTrades = journalTrades.filter(t => !!t.image);
+        journalTrades = journalTrades.filter(t => hasTradeImages(t));
     }
 
     // Multi-hashtag square chip filtering (all selected tags + scope)
@@ -7375,6 +7998,7 @@ function renderJournalingView() {
         const card = document.createElement('div');
         card.className = `journal-card ${res}`;
         const pnlCls = res === 'win' ? 'pos' : (res === 'loss' ? 'neg' : 'neutral');
+        const cardImgs = getTradeImages(t);
         const metaParts = [];
         if (t.rr !== null && t.rr !== undefined && t.rr !== '') metaParts.push(`R:R ${t.rr}`);
         if (t.risk !== null && t.risk !== undefined && t.risk !== '') metaParts.push(`Risk ${t.risk}%`);
@@ -7391,7 +8015,7 @@ function renderJournalingView() {
                 <span><i class="fa-regular fa-calendar" style="margin-right:5px;opacity:0.7;"></i>${escapeHtml(t.date)}</span>
                 <span>${metaParts.join(' • ')}</span>
             </div>
-            ${t.image ? `<img src="${t.image}" class="jn-card-image" loading="lazy">` : ''}
+            ${cardImgs.length > 0 ? `<div class="jn-card-image-wrap"><img src="${cardImgs[0]}" class="jn-card-image" loading="lazy" alt="Screenshot">${cardImgs.length > 1 ? `<span class="jn-img-count-badge"><i class="fa-regular fa-images"></i> ${cardImgs.length}</span>` : ''}</div>` : ''}
             ${(rTags.length || mTags.length) ? `
                 <div class="jn-card-tags">
                     ${renderTagChipsHtml(rTags, 'correction', true)}
@@ -7543,9 +8167,24 @@ function openSlideDetail(t) {
         </div>`;
     }
     if (t.notes) html += `<div class="detail-row"><div class="detail-label">Notes</div><div class="detail-content">${escapeHtml(t.notes)}</div></div>`;
-    if (t.image) html += `<div class="detail-row"><div class="detail-label">Screenshot</div><img src="${t.image}" style="width:100%; border-radius:10px; border:1px solid var(--border-light); cursor:pointer;" onclick="window.open('${t.image}')"></div>`;
+    const slideImgs = getTradeImages(t);
+    if (slideImgs.length > 0) {
+        const lbl = slideImgs.length > 1 ? `Screenshots (${slideImgs.length})` : 'Screenshot';
+        const subGrid = slideImgs.length > 1
+            ? `<div class="slide-gallery-sub">${slideImgs.slice(1).map((src, i) => `<img src="${src}" class="slide-gallery-img" data-lb-idx="${i + 1}" alt="Screenshot ${i + 2}">`).join('')}</div>`
+            : '';
+        html += `<div class="detail-row"><div class="detail-label">${lbl}</div><img src="${slideImgs[0]}" class="slide-gallery-img" data-lb-idx="0" style="width:100%; border-radius:10px; border:1px solid var(--border-light); cursor:zoom-in; display:block;" alt="Screenshot 1">${subGrid}</div>`;
+    }
 
     slideBody.innerHTML = html;
+    if (slideImgs.length > 0) {
+        const slideCaption = `${t.symbol} ${dirUpper} (${t.date})`;
+        slideBody.querySelectorAll('.slide-gallery-img').forEach(imgEl => {
+            imgEl.addEventListener('click', () => {
+                openImageLightbox(slideImgs, Number(imgEl.dataset.lbIdx) || 0, slideCaption);
+            });
+        });
+    }
     slideBackdrop.style.display = 'block';
     requestAnimationFrame(() => {
         slidePanel.classList.add('open');
@@ -9660,10 +10299,11 @@ function calcStorageMetrics() {
                 const arr = JSON.parse(v);
                 if (Array.isArray(arr)) {
                     arr.forEach(tr => {
-                        if (tr && tr.image && typeof tr.image === 'string') {
-                            totalImgCount++;
-                            if (k === STORAGE_PREFIX + currentProfileId) profileImgCount++;
-                            imgBytes += tr.image.length * 2;
+                        const imgs = getTradeImages(tr);
+                        if (imgs.length > 0) {
+                            totalImgCount += imgs.length;
+                            if (k === STORAGE_PREFIX + currentProfileId) profileImgCount += imgs.length;
+                            imgs.forEach(src => { imgBytes += src.length * 2; });
                         }
                     });
                 }
@@ -10216,13 +10856,19 @@ async function compressAllSavedImages() {
         try { arr = JSON.parse(localStorage.getItem(key) || '[]'); } catch (e) { continue; }
         let changed = false;
         for (const tr of arr) {
-            if (tr && tr.image && typeof tr.image === 'string') {
-                tr.image = await recompressOne(tr.image);
-                processed++;
+            const imgs = getTradeImages(tr);
+            if (imgs.length > 0) {
+                const nextImgs = [];
+                for (const src of imgs) {
+                    const outSrc = await recompressOne(src);
+                    nextImgs.push(outSrc.length < src.length ? outSrc : src);
+                    processed++;
+                }
+                setTradeImages(tr, nextImgs);
                 changed = true;
             }
         }
-        if (changed) localStorage.setItem(key, JSON.stringify(arr));
+        if (changed) safeSetStorageItem(key, JSON.stringify(arr));
     }
 
     loadTradesForCurrentProfile();
@@ -10563,11 +11209,13 @@ function initSettingsListeners() {
         cleanOldBtn.addEventListener('click', () => {
             const cutoff = new Date();
             cutoff.setDate(cutoff.getDate() - 60);
+            const cutoffIso = isoFromYMD(cutoff.getFullYear(), cutoff.getMonth() + 1, cutoff.getDate());
             let removed = 0;
             trades.forEach(tr => {
-                if (tr.image && tr.date && new Date(tr.date) < cutoff) {
-                    tr.image = null;
-                    removed++;
+                const imgs = getTradeImages(tr);
+                if (imgs.length > 0 && tr.date && tr.date < cutoffIso) {
+                    setTradeImages(tr, []);
+                    removed += imgs.length;
                 }
             });
             if (removed === 0) {
@@ -10584,13 +11232,13 @@ function initSettingsListeners() {
     const clearImgsBtn = document.getElementById('stClearProfileImgsBtn');
     if (clearImgsBtn) {
         clearImgsBtn.addEventListener('click', () => {
-            const count = trades.filter(t => t.image).length;
+            const count = trades.reduce((sum, t) => sum + getTradeImages(t).length, 0);
             if (count === 0) {
                 showSettingsToast(appSettings.language === 'en' ? 'No screenshots in this profile' : 'V tomto profilu nejsou žádné obrázky');
                 return;
             }
             if (!confirm(appSettings.language === 'en' ? `Delete all ${count} screenshots in the active profile? (Trade PnL & notes will remain intact.)` : `Smazat všech ${count} screenshotů v aktivním profilu? (PnL a poznámky zůstanou zachovány.)`)) return;
-            trades.forEach(t => { t.image = null; });
+            trades.forEach(t => setTradeImages(t, []));
             saveTrades();
             refreshAll();
             updateStorageUI();
